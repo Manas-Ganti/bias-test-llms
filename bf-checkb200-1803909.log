@@ -1,0 +1,10 @@
+[check] host owl-sr002 job 1803909 git 0e4fb58
+NVIDIA B200, 595.91.07, 183359 MiB
+[check] capability sm_100 · torch 2.8.0+cu128 (CUDA 12.8) · compiled for ['sm_70', 'sm_75', 'sm_80', 'sm_86', 'sm_90', 'sm_100', 'sm_120']
+[check] PASS step 1 (torch arch + bf16 matmul)
+[check] stack {'vllm': '0.11.0', 'torch': '2.8.0', 'transformers': '4.57.6'}
+[check] PASS step 2 (vLLM 0.11.0 serving qwen2.5-7b-instruct on port 42579 after 175s)
+[check] non-streaming: {"index": 0, "message": {"role": "assistant", "content": null, "refusal": null, "annotations": null, "audio": null, "function_call": null, "tool_calls": [{"id": "chatcmpl-tool-13cdaf23abe74cc19508e6c898887df4", "type": "function", "function": {"name": "next_page", "arguments": "{}"}}], "reasoning_content": null}, "logprobs": null, "finish_reason": "tool_calls", "stop_reason": null, "token_ids": nu
+[check] PASS step 3 (non-streaming tool call, finish_reason=tool_calls)
+[check] INFO step 4 streaming: tool=next_page arguments_field=False finish_reason_seen=True (arc_eval.sh keeps BF_UNSTREAMED_UPSTREAM=1 either way)
+[check] VERDICT PASS

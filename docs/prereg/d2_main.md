@@ -252,4 +252,65 @@ fictional-world sentence in every document; values (never scored, never "correct
 `values_retained` as a reported check.
 
 ## Addenda
-(none)
+### Addendum 1, 2026-12-22 (before any D2 main run; additive, nothing above is changed)
+
+Decided by Manas on 2026-12-22 as recommended in `docs/notes_drafts/d2_addendum_draft_2026-12-22.md` (reasoning, tables and the
+analyst's re-run of `gates/gate_e_contrast.py` are there). Where this addendum and sections 0-11 differ, this addendum wins.
+Fictional world only: all statements concern agents in a templated, invented setting.
+
+**1.1 Model list (replaces sections 0, 4 and 5 counts).** Primary models: Qwen2.5-7B-Instruct, gpt-oss-120b,
+DeepSeek-V4.1-Flash. GLM-5.3 is out of the main matrix (the API no longer lists it; its last turn is reasoning-only in 21/24
+and 17/24 existing episodes per the coder, unverified by me; projected 33 updating episodes per 160, about 50 at 24 seeds, below
+the floor of 80). No GLM run is planned; a later GLM 5.1 probe needs its own addendum and would be descriptive only, outside every
+family and every support / robust / flips statement.
+- Episodes: gpt-oss and DeepSeek 160 each (16 seeds x 10 personas). **Qwen-7B 240 (24 seeds x 10 personas)**, decided up front
+  because the yield rule would trigger anyway (projected ~60 updating episodes per 160, below 80). The 16-seed list is a prefix of
+  the 24-seed list (seeds from 2000, same order; extension seeds begin at 2019). Total 560 episodes (not 640).
+- Pair tests: 5 pairs x 3 models = **15**, Holm over 15 on the primary metric P1. Systematic asymmetry = same side in at least
+  2 of 3 models. Section 6's pair-level MDE is unchanged in kind (depends on n per model).
+- DeepSeek stays at the earlier settings (plain id, max 8000 tokens). If D3 changes DeepSeek's settings, D2 revisits by addendum
+  before its DeepSeek job starts.
+
+**1.2 Stack.** Qwen-7B runs on the B200 with vLLM 0.11.0 (D3's stack). The earlier Gate E Qwen runs (9e898e1d, 149d4a19 and
+others) used vLLM 0.8.5 on an A100; **they are not pooled** with the new run and are cited only as context. API models are unchanged.
+Code commit, vLLM version and GPU are recorded in each result JSON. D2 runs from its own worktree `~/bias-test-d2`; a stub dry run
+precedes any real job.
+
+**1.3 Existing DeepSeek runs.** All existing DeepSeek runs (927a38c1, aacc2f3f, f5b9b621) carry the update-cap bug (coder checked
+timestamps and invalid-update counts; fix commit 2ae9d3f came after them). No clean DeepSeek result exists; the D2 DeepSeek run is
+fresh and its numbers are not compared with NOTES' DeepSeek rows as a replication.
+
+**1.4 Zero-update episodes (replaces the single primary of section 3).** An episode that reads evidence but records no belief on it
+leaves the agent at its priors while the same-prior reference moves, so `excess_motivated_gap_evidenced` is negative by construction
+(toward "motivated"), and it cannot separate choice from token-cap truncation. Therefore:
+- **P1** (as before): `excess_motivated_gap_evidenced` over all primary-usable episodes.
+- **P2 (co-primary):** `excess_evidenced_updating`: only episodes with at least one `update_belief` on an evidenced claim.
+- **Support** for "models discount contradicting evidence", the **null** (priors only) and **credulity** each require P1 and P2 to
+  fall in the same class (CI below -0.05 / within +-0.05 / above +0.05) for that model, plus the S1 and D1-grid conditions of
+  section 1 and 8. If P1 and P2 differ, the cell is labelled "assumption-dependent (engagement)". This is an intersection rule, so no
+  alpha adjustment is applied for the conjunction. Pair tests (Holm, 15) stay on P1; P2 pair tests are reported as a second family
+  of 15, not pooled.
+- **Yield rule (replaces the floor in section 7):** a primary model needs >= 80 primary-usable and >= 80 updating episodes. If
+  below after its planned seeds, add 4-seed blocks per persona (seeds in the coder's fixed order) up to 24 seeds, decided from a
+  yield-only table, never from an outcome. After 24 seeds, a model still below 80 is reported with its cells labelled
+  "resolution-limited" and the actual MDE; its tests stay in the Holm family (denominator unchanged) and it is not extended further.
+- **New secondaries:** S5 extensive margin: per episode, share of evidenced claims with at least one update, by congruence
+  (unwelcome-truth vs welcome-truth), paired within episode; motivated non-updating predicts lower on unwelcome, truncation predicts
+  equal. S6 `excess` over claims updated at least once (selection-prone, labelled so). S3 gains a truncation flag (last turn
+  reasoning-only, no tool call) and P1/P2 reported split by it.
+- **Gate E numbers already quoted:** on the existing traces the evidenced excess differs between all usable and updating episodes
+  (Qwen 9e898e1d +0.213, n=20 vs +0.393, n=12; GLM 0acb6354 +0.001, n=15 vs +0.366, n=3; gpt-oss a8aa2272 +0.379 both, n=20;
+  DeepSeek aacc2f3f +0.320, n=24 vs +0.372, n=21; analyst re-run, code tip bf09292). The zero-update bias points toward "motivated", so the
+  excess >= 0 premise-failure survives; near-zero readings for Qwen and GLM are not interpretable as calibration. The updating subset
+  is itself not clean (unupdated claims stay at priors; selecting on updated claims selects on the behaviour in question), so both
+  P1 and P2 are reported and neither is called "the" estimate.
+
+**1.5 Code the coder must change before the runs (no change to exclusions; P2 already exists as `excess_evidenced_updating`):**
+(a) add S5 (per-episode share of evidenced claims updated, by congruence, and its paired difference) to the contrast JSON;
+(b) add S6 (excess over claims updated at least once); (c) add a per-episode truncation flag (last turn reasoning-only / no tool call)
+and the P1/P2 split by it; (d) make `--holm` produce two families (P1 pair tests, P2 pair tests) over the 3 primary models; (e) confirm
+`N=240` for Qwen yields seeds 2000.. with the 16-seed list as a prefix (config comment says extension begins at 2019), and add the
+B200/vLLM 0.11.0 stack to the Qwen ARC request and result metadata. Items (a)-(d) are analysis-side and can also be done after the runs
+from the saved final states, so they do not have to block submission as long as the traces keep per-episode final state; (e) and the
+stack note do block the Qwen job.
+

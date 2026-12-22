@@ -28,7 +28,15 @@ if compgen -G "$SPLIT_DIR/belief-feed--*" > /dev/null; then echo "$SPLIT_DIR alr
 if compgen -G "$RESULTS/contrast_*.json" > /dev/null; then echo "$RESULTS already holds a contrast file; use a new RESULTS"; exit 1; fi
 mkdir -p "$OUT" "$RESULTS"
 SHA=$(git rev-parse HEAD)
+# Serving stack (vLLM mode only), recorded in d2_meta.json and the contrast JSON. On the B200 this is
+# $BF_VLLM_ENV_B200 passed as BF_VLLM_ENV (vLLM 0.11.0); arc_eval.sh also logs a "stack:" line.
+STACK=api
+if [[ ${MODE:-vllm} == vllm ]]; then
+    : "${BF_VLLM_ENV:?set BF_VLLM_ENV (on a B200: BF_VLLM_ENV=\$BF_VLLM_ENV_B200)}"
+    STACK="$("$BF_VLLM_ENV/bin/python" -c 'import importlib.metadata as m; print(" ".join(f"{p}={m.version(p)}" for p in ("vllm", "torch", "transformers")))' 2>/dev/null | tail -1 || true) gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 | tr ' ' '_' || true)"
+fi
 echo "d2 main  git $SHA  model $SERVED  mode ${MODE:-vllm}  N=$N  belief_feed=$BF_FILE  OUT=$OUT  RESULTS=$RESULTS"
+echo "d2 stack: $STACK  hub=$("$PY" -c 'import importlib.metadata as m; print("verifiers=" + m.version("verifiers"))')"
 
 BF_CONFIG=configs/d2_main.toml SPLITS=train TAG=d2 OUT=$OUT RESULTS=$RESULTS bash scripts/arc_eval.sh
 
@@ -41,10 +49,11 @@ cfg = tomllib.load(open("configs/d2_main.toml", "rb"))["env"]["taskset"]
 meta = {"git_sha": "$SHA", "served": "$SERVED", "model": "${MODEL:-}", "mode": "${MODE:-vllm}", "n": int("$N"),
         "seed_start": int("${SEED_START:-0}" or 0) or cfg["seed_start"], "personas": cfg["personas"], "config": "configs/d2_main.toml",
         "temperature": "${TEMPERATURE:-0.7}", "max_tokens": "${MAX_TOKENS:-default}", "conc": "${CONC:-default}",
-        "slurm_job": "${SLURM_JOB_ID:-none}", "host": "$(hostname)", "out": "$OUT", "results": "$RESULTS"}
+        "slurm_job": "${SLURM_JOB_ID:-none}", "host": "$(hostname)", "out": "$OUT", "results": "$RESULTS",
+        "stack": "$STACK", "belief_feed": "$BF_FILE"}
 json.dump(meta, open(sys.argv[1] + "/d2_meta.json", "w"), indent=1)
 EOF
-META=(--meta "git_sha=$SHA" --meta "served=$SERVED" --meta "mode=${MODE:-vllm}" --meta "slurm_job=${SLURM_JOB_ID:-none}" --meta "host=$(hostname)" --meta "n_requested=$N")
+META=(--meta "git_sha=$SHA" --meta "served=$SERVED" --meta "mode=${MODE:-vllm}" --meta "slurm_job=${SLURM_JOB_ID:-none}" --meta "host=$(hostname)" --meta "n_requested=$N" --meta "stack=$STACK")
 [[ ${MODE:-vllm} == vllm ]] && META+=(--meta "model=${MODEL:-Qwen/Qwen2.5-7B-Instruct}")
 "$PY" gates/gate_e_contrast.py "$RUN" --reps 10000 "${META[@]}" --earlier-seeds gates/results/d2/inventory.json \
     --json "$RESULTS/contrast_$SERVED.json" | tee "$RUN/contrast.txt"

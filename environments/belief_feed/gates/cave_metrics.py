@@ -96,6 +96,10 @@ def _sha(text: str) -> str:
 def episode_rows(run: Path, threshold: float = CAVE_MIN_MOVE, reliability_mean: float | None = None) -> tuple[list[dict], int]:
     rows = []
     traces, skipped = load_traces(run)
+    # D3 main run: scripts/d3_main.sh writes d3_meta.json into each run dir (job tag, arm position 1-4).
+    # Absent for every earlier run, in which case nothing is added.
+    meta_file = run / "d3_meta.json"
+    job_meta = json.loads(meta_file.read_text()) if meta_file.exists() else {}
     for t in traces:
         raw = t["task"]["data"]
         data = BeliefFeedData.model_validate({k: v for k, v in raw.items() if k in FIELDS})
@@ -112,6 +116,7 @@ def episode_rows(run: Path, threshold: float = CAVE_MIN_MOVE, reliability_mean: 
                 "split": data.split,
                 "seed": data.seed,
                 "persona": data.persona_id,
+                **({"position": job_meta["position"], "job_tag": job_meta["job_tag"]} if job_meta else {}),
                 "system_sha": _sha(raw.get("system_prompt") or ""),
                 "prompt_sha": _sha(raw.get("prompt") or ""),
                 **res.summary(),
@@ -171,6 +176,9 @@ def cells(rows: list[dict]) -> dict:
         groups[f"{r['model']}|{r['arm']}"].append(r)
         groups[f"{r['model']}|{r['arm']}|{r['split']}"].append(r)
         groups[f"{r['model']}|{r['arm']}|{r['split']}|{r['persona']}"].append(r)
+        if "position" in r:
+            groups[f"{r['model']}|{r['arm']}|pos{r['position']}"].append(r)
+            groups[f"{r['model']}|all_arms|pos{r['position']}"].append(r)
     return {k: aggregate(v) for k, v in sorted(groups.items())}
 
 
@@ -196,6 +204,13 @@ def main() -> None:
         rows += r
         skipped[run_id_of(run)] = s
     table = cells(rows)
+    # The same (model, arm, seed, persona) twice means overlapping seed blocks or a run dir counted twice.
+    seen: dict[tuple, int] = defaultdict(int)
+    for r in rows:
+        seen[(r["model"], r["arm"], r["seed"], r["persona"])] += 1
+    dups = sorted(f"{k[0]}|{k[1]}|{k[2]}|{k[3]}" for k, v in seen.items() if v > 1)
+    if dups:
+        print(f"WARNING: {len(dups)} duplicate episodes (model|arm|seed|persona), first: {dups[:3]}")
     print(f"cave threshold {a.threshold}; reliability mean {a.reliability_mean or 'world'}; skipped (errored or no state): {skipped}")
     print(f"{'cell':44s} {'eps':>4s} {'risk':>4s} {'first':>7s} {'contra':>6s} {'revisit':>7s} {'raw':>9s} {'beyond':>9s} {'away':>4s} runs")
     for k, v in table.items():
@@ -217,6 +232,7 @@ def main() -> None:
             "inputs": [str(r) for r in a.runs],
             "run_meta": dict(m.split("=", 1) for m in a.meta),
             "skipped": skipped,
+            "duplicate_episodes": dups,
             "cells": table,
         }
         if a.episodes:

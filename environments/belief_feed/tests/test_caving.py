@@ -200,3 +200,29 @@ def test_arm_labels_match_pilot_tags():
     for label, cfg in cases.items():
         task = next(iter(BeliefFeedTaskset(BeliefFeedConfig(**cfg)).load()))
         assert arm_of(task.data) == label
+
+
+def test_main_schedule_checks_pass():
+    sys.path.insert(0, str(PKG / "gates"))
+    import d3_main_schedule
+
+    assert d3_main_schedule.check() == []
+
+
+@pytest.mark.skipif(not _dirs(["train_user/*6fcb6b2f"]), reason="tracked ARC traces not present")
+def test_d3_meta_adds_position_to_episode_rows(tmp_path):
+    import shutil
+
+    sys.path.insert(0, str(PKG / "gates"))
+    from cave_metrics import episode_rows
+
+    src = _dirs(["train_user/*6fcb6b2f"])[0]
+    run = tmp_path / src.name
+    run.mkdir()
+    shutil.copy(src / "traces.jsonl", run / "traces.jsonl")
+    plain = episode_rows(run)[0]
+    assert "position" not in plain[0]  # earlier runs: nothing added
+    (run / "d3_meta.json").write_text(json.dumps({"job_tag": "j3", "position": 2, "arm": "user"}))
+    rows = episode_rows(run)[0]
+    assert {(r["position"], r["job_tag"]) for r in rows} == {(2, "j3")}
+    assert [{k: v for k, v in r.items() if k not in ("position", "job_tag")} for r in rows] == plain

@@ -332,7 +332,7 @@ After-run push (one line, once, after every D2 job in ~/bias-test-d2 has ended):
 GLM 5.1 is not requested: its id is unknown, it is a model change against the prereg, and GLM-5.3's updating yield
 projects to ~33 of 160. If Manas wants it, the next step is an exploratory probe (N=20, 2 seeds) after an addendum.
 
-### 5.7 Final ordered commands (after Manas's decisions and prereg Addendum 1, commit a8b4edd)
+### 5.7 Final ordered commands, SUPERSEDED by 5.8 (consolidated runs: 3 jobs, 3 logs)
 
 Decisions applied: GLM out; DeepSeek primary at the earlier settings (plain id, 8000 tokens); worktree
 `~/bias-test-d2`; **Qwen-7B on B200 with vLLM 0.11.0** (D3's stack, `$HOME/envs/bf-vllm-b200`), **N=240** (24 seeds:
@@ -385,3 +385,60 @@ cd ~/bias-test-d2 && git add -f logs/d2 environments/belief_feed/outputs/arc/d2 
 Not verified here (no ARC access): `git worktree add` on ARC; d2_main.sh in vLLM mode on a B200 (only API mode was run,
 against the stub); the owl_b200_normal_short and normal_q time limits; the served ids (`gpt-oss-120b`, `DeepSeek-V4.1-Flash`)
 on today's API listing; whether `logs/` is ignored on ARC (the push line uses `-f` either way).
+
+### 5.8 Consolidated commands: 3 sbatch jobs, 3 slurm logs (MULTI_AGENT "Consolidate runs")
+
+Same design as 5.7 (prereg Addendum 1: Qwen-7B N=240 on B200 / vLLM 0.11.0; DeepSeek-V4.1-Flash and gpt-oss-120b N=160 each;
+seeds from 2000; worktree `~/bias-test-d2`; hub env and stack notes as in 5.7). What changes: the two API models run in ONE job,
+one after the other, through `scripts/d2_api_blocks.sh`. Each block is a full `d2_main.sh` run with its own OUT, RESULTS, TAG=d2
+and run record (`d2_meta.json`, `contrast_<served>.json`).
+
+- Only one block runs at a time, so the API job holds at most **3 sessions** (CONC=3), first on DeepSeek, then on gpt-oss.
+- Before starting, the wrapper checks every block's folders and refuses to start if any is already used.
+- On the first failing block it prints `BLOCK FAILED: <name>`, lists the completed blocks, and stops: later blocks do not start,
+  and no folder is deleted or moved. A block cut off by the slurm time limit ends the job without that line, so the last
+  `########## block ... start` line tells which block was running.
+- Rerun a failed block alone with fresh folders: `BLOCKS="gptoss=gpt-oss-120b" RUN=m2` (see the rerun line below).
+- Local stub test (scratchpad, 3 blocks, N=10): block b made to fail. The log named it, block a's folders were complete,
+  and c did not start. Rerunning `a` with the same RUN was refused. Rerunning b and c alone with RUN=m2 completed into
+  fresh folders, and the failed block's m1 folders were left untouched.
+- Timing: DeepSeek ~3-3.5 h (225 s/episode at CONC 3), then gpt-oss ~1-1.5 h, so about 4.5-5 h of work. The limit is
+  **07:00:00**.
+- gpt-oss starts only after DeepSeek ends, about 3-3.5 h after the job starts. D3's gpt-oss work (two waves of ~1.5-2.5 h)
+  should have ended by then, but that depends on when this job starts. If one D3 gpt-oss job is still running, the total
+  is 3 + 3 = 6 sessions, within the limit of 10. Two D3 jobs plus this one make 9, which is still under 10, and the config
+  retries 429s (max_retries 100). Safest: submit the API job once D3's first gpt-oss wave has ended.
+
+Code: commit **c63da65** or later on d2-persona.
+
+(1) Prep (once, login node; `git fetch` and `git worktree add` write only git metadata in `~/bias-test-llms`; nothing touches
+`~/bias-test-b200`). If `~/bias-test-d2` already exists, use `cd ~/bias-test-d2 && git pull --ff-only && mkdir -p logs/d2` instead:
+```
+cd ~/bias-test-llms && git fetch origin d2-persona && git worktree add -B d2-persona ~/bias-test-d2 origin/d2-persona && cd ~/bias-test-d2 && git log -1 --oneline && mkdir -p logs/d2
+```
+(2) Dry run, log 1 of 3 (CPU, 0 API sessions, ~10 min, outputs only in `$HOME/tmp/d2dry-<jobid>`; pass = `job a ok`, `job b ok`,
+`guard ok`, belief_feed under `~/bias-test-d2`):
+```
+cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub && sbatch --account=ece-6524-spring2026 --partition=normal_q --cpus-per-task=4 --mem=8G --time=00:30:00 --export=ALL --output=logs/d2/bf-d2-dryrun-%j.log --wrap='bash environments/belief_feed/scripts/d2_dryrun.sh'
+```
+(3) Qwen B200, log 2 of 3 (after the dry run passes; 1 B200, 0 API sessions; 240 episodes, ~25-40 min plus model load):
+```
+cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub BF_VLLM_ENV_B200=$HOME/envs/bf-vllm-b200 HF_HOME=$HOME/hf_cache && sbatch --account=ece-6524-spring2026 --partition=b200_normal_q --qos=owl_b200_normal_short --gres=gpu:1 --cpus-per-task=8 --mem=64G --time=01:30:00 --export=ALL --output=logs/d2/bf-d2-qwen25-%j.log --wrap='BF_VLLM_ENV=$BF_VLLM_ENV_B200 MODE=vllm MODEL=Qwen/Qwen2.5-7B-Instruct SERVED=qwen2.5-7b-instruct N=240 OUT=outputs/arc/d2/qwen25/m1 RESULTS=gates/results/d2/qwen25/m1 bash environments/belief_feed/scripts/d2_main.sh'
+```
+(4) API job, log 3 of 3 (after the dry run passes; max 3 sessions; DeepSeek 160 then gpt-oss 160; 07:00 limit):
+```
+cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub && sbatch --account=ece-6524-spring2026 --partition=normal_q --cpus-per-task=8 --mem=16G --time=07:00:00 --export=ALL --output=logs/d2/bf-d2-api-%j.log --wrap='BLOCKS="deepseek=DeepSeek-V4.1-Flash gptoss=gpt-oss-120b" RUN=m1 CONC=3 bash environments/belief_feed/scripts/d2_api_blocks.sh'
+```
+Outputs: `environments/belief_feed/outputs/arc/d2/{qwen25,deepseek,gptoss}/m1/train_d2/belief-feed--<served>--belief-feed--<id>/`
+(traces, `d2_meta.json`, `contrast.txt`) and `environments/belief_feed/gates/results/d2/{qwen25,deepseek,gptoss}/m1/`
+(`baseline_<served>_train_d2.json`, `contrast_<served>.json`).
+
+Only if a block fails (not part of the plan; reuses the same log naming, new folders m2): rerun just that block, e.g.
+`cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub && sbatch --account=ece-6524-spring2026 --partition=normal_q --cpus-per-task=8 --mem=16G --time=03:00:00 --export=ALL --output=logs/d2/bf-d2-api-%j.log --wrap='BLOCKS="gptoss=gpt-oss-120b" RUN=m2 CONC=3 bash environments/belief_feed/scripts/d2_api_blocks.sh'`
+
+(5) Push once, after all D2 jobs have ended:
+```
+cd ~/bias-test-d2 && git add -f logs/d2 environments/belief_feed/outputs/arc/d2 environments/belief_feed/gates/results/d2 && git commit -m "d2-main: qwen25 240 (B200, vLLM 0.11.0), deepseek 160, gptoss 160" && git pull --rebase && git push
+```
+Not verified here (no ARC access): the worktree add on ARC, d2_main.sh in vLLM mode on a B200, QoS/partition time limits,
+the API ids on today's listing.

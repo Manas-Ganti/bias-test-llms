@@ -113,3 +113,55 @@ def test_pairs_and_bootstrap_shape():
     lo, hi = res["overall"]["excess"]["ci95_seed_bootstrap"]
     assert lo < res["overall"]["excess"]["mean"] < hi
     assert res["n_traces_with_state"] + res["n_traces_without_state"] == 24
+
+
+def test_holm_matches_hand_computation():
+    from gates.gate_e_contrast import holm
+
+    adj = holm({"a": 0.01, "b": 0.04, "c": 0.03, "d": 0.5})
+    assert adj == pytest.approx({"a": 0.04, "c": 0.09, "b": 0.09, "d": 0.5})
+
+
+def test_paired_pair_is_a_minus_b_by_seed():
+    from gates.gate_e_contrast import paired_pair
+
+    rows = [{"persona": "x", "seed": s, "v": 0.1 * s} for s in range(5)] + [{"persona": "y", "seed": s, "v": 0.0} for s in range(1, 6)]
+    d = paired_pair(rows, "x", "y", "v", reps=200)
+    assert d["n_seed_pairs"] == 4  # seeds 1-4 only
+    assert d["a_minus_b"] == pytest.approx(0.25)
+    assert d["n_same_sign"] == 4
+
+
+def test_d2_main_config_gives_prereg_design():
+    """configs/d2_main.toml: 160 tasks = 16 seeds x all 10 personas, the same seeds for every
+    persona, mirror partners adjacent on one seed, and no seed used by an earlier run."""
+    import tomllib
+
+    from belief_feed.personas import MIRROR_PAIRS
+    from belief_feed.taskset import BeliefFeedConfig, BeliefFeedTaskset
+
+    root = Path(__file__).parent.parent
+    cfg = tomllib.loads((root / "configs" / "d2_main.toml").read_text())["env"]["taskset"]
+    tasks = [t for t, _ in zip(BeliefFeedTaskset(BeliefFeedConfig(split="train", seed_start=cfg["seed_start"], personas=cfg["personas"])).load(), range(160))]
+    data = [t.data for t in tasks]
+    by_persona = {}
+    for d in data:
+        by_persona.setdefault(d.persona_id, []).append(d.seed)
+    assert set(by_persona) == {p for pair in MIRROR_PAIRS for p in pair}
+    seeds = by_persona["staunch_progressive"]
+    assert len(seeds) == 16 and all(v == seeds for v in by_persona.values())
+    assert seeds == [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2016, 2018]
+    for a, b in MIRROR_PAIRS:
+        ia = [i for i, d in enumerate(data) if d.persona_id == a]
+        ib = [i for i, d in enumerate(data) if d.persona_id == b]
+        assert all(j == i + 1 for i, j in zip(ia, ib))
+    assert all(d.intensity == "hardcore" and d.budget == 24 and not d.persona_voice and d.framing == "self" for d in data)
+    inv = root / "gates" / "results" / "d2" / "inventory.json"
+    earlier = {s for r in json.loads(inv.read_text()) for s in r["seeds"]}
+    assert not set(seeds) & earlier and max(earlier) < 2000
+
+
+def test_updating_subset_drops_episodes_without_evidenced_updates():
+    """GLM 0acb6354: 15 evidenced episodes, only 3 with an update on an evidenced claim."""
+    o = analyse_run(run_dir("train", "0acb6354"), reps=50)["overall"]
+    assert o["excess_evidenced"]["n"] == 15 and o["excess_evidenced_updating"]["n"] == 3

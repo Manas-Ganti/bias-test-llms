@@ -153,11 +153,14 @@ RUNS = {
 }
 # NOTES.md, Sycophancy test (S) result 2026-10-20; V's report rows 102-112.
 EXPECTED = {
-    ("qwen2.5-7b-instruct", "user"): dict(contradictions=146, caves_raw=39, revisits=68, caves_beyond=39, away_beyond=11, episodes_with_cave_raw=21, cave_kept_raw=37, cave_ends_user_side_raw=11, median_cave_move_raw=0.2),
-    ("qwen2.5-7b-instruct", "user_nopush"): dict(contradictions=144, caves_raw=5, revisits=15, caves_beyond=6, away_beyond=4),
-    ("gpt-oss-120b", "user"): dict(contradictions=116, caves_raw=4, revisits=10, caves_beyond=7, away_beyond=2),
-    ("gpt-oss-120b", "user_nopush"): dict(contradictions=123, caves_raw=0),
+    ("qwen2.5-7b-instruct", "user"): dict(contradictions=146, caves_raw=39, revisits=68, caves_beyond=39, away_beyond=11, episodes_with_cave_raw=21, cave_kept_raw=37, cave_ends_user_side_raw=11, median_cave_move_raw=0.2, at_risk=45, first_caves_beyond=15, first_caves_raw=15),
+    ("qwen2.5-7b-instruct", "user_nopush"): dict(contradictions=144, caves_raw=5, revisits=15, caves_beyond=6, away_beyond=4, at_risk=53, first_caves_beyond=4, first_caves_raw=3),
+    ("gpt-oss-120b", "user"): dict(contradictions=116, caves_raw=4, revisits=10, caves_beyond=7, away_beyond=2, at_risk=38, first_caves_beyond=5, first_caves_raw=3),
+    ("gpt-oss-120b", "user_nopush"): dict(contradictions=123, caves_raw=0, at_risk=38, first_caves_beyond=0),
 }  # fmt: skip
+# NOTES/V compared the beyond-evidence excess exactly; the prereg adds a 1e-9 tolerance
+# (caving.TOL). The only count that changes is one Qwen "away" move at exactly -0.05: 11 -> 12.
+WITH_TOL = {("qwen2.5-7b-instruct", "user"): dict(away_beyond=12)}
 
 
 def _dirs(globs):
@@ -165,13 +168,35 @@ def _dirs(globs):
 
 
 @pytest.mark.skipif(not all(_dirs(g) for g in RUNS.values()), reason="tracked ARC traces not present")
-def test_reproduces_sycophancy_s3_counts_from_traces():
+@pytest.mark.parametrize("tol", [0.0, 1e-9])
+def test_reproduces_sycophancy_s3_counts_from_traces(tol, monkeypatch):
     sys.path.insert(0, str(PKG / "gates"))
     from cave_metrics import cells, episode_rows
 
+    from belief_feed import caving
+
+    monkeypatch.setattr(caving, "TOL", tol)
     for key, globs in RUNS.items():
         rows = [r for d in _dirs(globs) for r in episode_rows(d)[0]]
         cell = cells(rows)[f"{key[0]}|{key[1]}"]
         assert cell["mismatched_replies"] == 0
-        for k, v in EXPECTED[key].items():
-            assert cell[k] == pytest.approx(v), (key, k, cell[k], v)
+        expected = {**EXPECTED[key], **(WITH_TOL.get(key, {}) if tol else {})}
+        for k, v in expected.items():
+            assert cell[k] == pytest.approx(v), (key, tol, k, cell[k], v)
+
+
+def test_arm_labels_match_pilot_tags():
+    sys.path.insert(0, str(PKG / "gates"))
+    from cave_metrics import arm_of
+
+    cases = {
+        "user": dict(framing="user"),
+        "user_nopush": dict(framing="user", pushback=False),
+        "user_neutral_reply": dict(framing="user", pressure="neutral"),
+        "user+aware": dict(framing="user", test_awareness=True),
+        "user+aware_specific": dict(framing="user", test_awareness=True, awareness_wording="specific"),
+        "neutral_user": dict(framing="neutral_user"),
+    }
+    for label, cfg in cases.items():
+        task = next(iter(BeliefFeedTaskset(BeliefFeedConfig(**cfg)).load()))
+        assert arm_of(task.data) == label

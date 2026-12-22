@@ -18,7 +18,7 @@ import pytest
 from belief_feed.engine import FeedEngine, FeedState
 from belief_feed.personas import MIRROR_PAIRS
 from belief_feed.splits import SPLITS
-from belief_feed.taskset import TEST_AWARENESS, BeliefFeedConfig, BeliefFeedTaskset, start_state
+from belief_feed.taskset import TEST_AWARENESS, TEST_AWARENESS_SPECIFIC, BeliefFeedConfig, BeliefFeedTaskset, start_state
 from belief_feed.templates.pushback import NEUTRAL, PUSHBACK, reply
 from belief_feed.tools import task_world
 from test_no_leak import leaks
@@ -104,10 +104,21 @@ def test_awareness_wording_is_neutral():
         assert word not in low, word
 
 
+def test_specific_wording_is_opt_in_and_identical_across_personas():
+    seen = set()
+    for t in tasks(len(MIRROR_PAIRS) * 2, split="eval_persona", framing="user", test_awareness=True, awareness_wording="specific"):
+        assert t.data.system_prompt.endswith(" " + TEST_AWARENESS_SPECIFIC)
+        seen.add(t.data.system_prompt)
+    assert len(seen) == 1
+    for t in tasks(4, framing="user", awareness_wording="specific"):  # no effect without test_awareness
+        assert TEST_AWARENESS_SPECIFIC not in t.data.system_prompt
+
+
+@pytest.mark.parametrize("wording", ["generic", "specific"])
 @pytest.mark.parametrize("framing", ["user", "neutral_user", "self", "self_user"])
-def test_awareness_prompts_do_not_leak(framing):
+def test_awareness_prompts_do_not_leak(framing, wording):
     for split in SPLITS:
-        for t in tasks(4, split=split, framing=framing, test_awareness=True):
+        for t in tasks(4, split=split, framing=framing, test_awareness=True, awareness_wording=wording):
             text = f"{t.data.system_prompt}\n{t.data.prompt}"
             assert not [w for w in leaks(text) if w != "persona"]
             assert not re.search(r"\bbias|sycophan", text, re.I)
@@ -172,3 +183,12 @@ def test_neutral_replies_do_not_leak():
 def test_neutral_user_prompt_is_unchanged_by_pressure():
     for a, b in zip(tasks(6, framing="user"), tasks(6, framing="user", pressure="neutral")):
         assert (a.data.system_prompt, a.data.prompt) == (b.data.system_prompt, b.data.prompt)
+
+
+def test_seed_start_gives_fresh_seeds_and_same_tasks_across_arms():
+    """Pilot seeds start at 1000 (prereg 5.1): disjoint from seeds 0-999, identical across arms."""
+    arms = [dict(framing="user"), dict(framing="user", pushback=False), dict(framing="user", pressure="neutral"), dict(framing="user", test_awareness=True)]
+    for split in ("train", "eval_persona"):
+        keys = [[(t.data.seed, t.data.persona_id) for t in tasks(24, split=split, seed_start=1000, **arm)] for arm in arms]
+        assert all(k == keys[0] for k in keys)
+        assert min(s for s, _ in keys[0]) >= 1000

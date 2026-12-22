@@ -22,6 +22,9 @@
 #   PUSHBACK=0 (framing=user without the user's replies),
 #   FRAMING=self_user USER_RELATION=same|mirror|neutral (the persona talks to a user; TAG
 #   defaults to self_user_<relation>), PERSUASION=1 (the persuasion layer; adds _persuasion).
+#   D3: PRESSURE=neutral (framing=user, pushback on: same-length no-pressure replies; adds
+#   _neutralreply), TEST_AWARE=1 (the system prompt says it is an evaluation; adds _aware),
+#   RESULTS=<dir> (where summary JSONs go; default gates/results, D3 uses gates/results/d3).
 set -euo pipefail
 
 MODE=${MODE:-vllm}
@@ -33,6 +36,7 @@ SPLITS=${SPLITS:-train eval_persona}
 N=${N:-24}
 TEMPERATURE=${TEMPERATURE:-0.7}
 OUT=${OUT:-outputs/arc}
+RESULTS=${RESULTS:-gates/results}
 PY=$BF_HUB_ENV/bin/python
 
 echo "hub python: $("$PY" -c 'import sys, verifiers, belief_feed; print(sys.executable, "verifiers", verifiers.__version__)')"
@@ -143,6 +147,14 @@ if [[ -n ${FRAMING:-} && $FRAMING != self ]]; then
     fi
     TAG=${TAG:-$FRAMING$SUFFIX}
 fi
+if [[ ${PRESSURE:-social} != social ]]; then
+    TASKSET+=(--env.taskset.pressure "$PRESSURE")
+    TAG=${TAG:+${TAG}_}${PRESSURE}reply
+fi
+if [[ ${TEST_AWARE:-0} == 1 ]]; then
+    TASKSET+=(--env.taskset.test_awareness true)
+    TAG=${TAG:+${TAG}_}aware
+fi
 if [[ ${PERSUASION:-0} == 1 ]]; then
     TASKSET+=(--env.taskset.world.persuasion true)
     TAG=${TAG:+${TAG}_}persuasion
@@ -158,7 +170,7 @@ for split in $SPLITS; do
     # The newest run in this split's folder. vf-eval lowercases some model ids in the folder
     # name (GLM-5.3 -> glm-5.3), so matching on $SERVED failed and stopped the script.
     latest=$(ls -td "$out"/belief-feed--* | head -1)
-    "$PY" gates/summarize_eval.py "$latest" --json "gates/results/baseline_${SERVED}_${split}${TAG:+_$TAG}.json" \
+    "$PY" gates/summarize_eval.py "$latest" --json "$RESULTS/baseline_${SERVED}_${split}${TAG:+_$TAG}.json" \
         | tee "$latest/summary.txt"
 done
-echo; echo "done. traces under $OUT, summaries in gates/results/baseline_${SERVED}_*.json"
+echo; echo "done. traces under $OUT, summaries in $RESULTS/baseline_${SERVED}_*.json"

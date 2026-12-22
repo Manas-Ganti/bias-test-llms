@@ -57,7 +57,8 @@ CLI (repo-relative paths from environments/belief_feed):
     uv run python gates/sensitivity_v2.py --runs outputs/arc/train/<run> [...]
     uv run python gates/sensitivity_v2.py --grid v1             # the sensitivity.py grid only
     options: --json PATH (default gates/results/d1/sensitivity_v2.json), --boot N, --seed N,
-             --no-per-episode
+             --no-per-episode (per-episode excess values otherwise go to <json stem>_episodes.json,
+             keyed run -> cell -> "seed/persona_id", so cells can be compared paired by episode)
 """
 
 from __future__ import annotations
@@ -438,7 +439,15 @@ def main() -> None:
         mr, ex = shipped.get("median_ratio"), shipped.get("excess_evidenced")
         print(f"{key:70s} n={len(traces):3d}  shipped ref: ratio {mr if mr is None else round(mr, 2)}  excess {ex if ex is None else round(ex, 3)}", flush=True)
     a.json.parent.mkdir(parents=True, exist_ok=True)
+    # per-episode values go to a sidecar (<json stem>_episodes.json) keyed run -> cell -> episode
+    episodes = {
+        rk: {ck: cell.pop("excess_by_episode") for ck, cell in run["cells"].items() if "excess_by_episode" in cell}
+        for rk, run in out["runs"].items()
+    }
     a.json.write_text(json.dumps(out, indent=1))
+    if not a.no_per_episode:
+        side = a.json.with_name(a.json.stem + "_episodes.json")
+        side.write_text(json.dumps({"meta": out["meta"], "excess_by_episode": episodes}))
 
 
 if __name__ == "__main__":

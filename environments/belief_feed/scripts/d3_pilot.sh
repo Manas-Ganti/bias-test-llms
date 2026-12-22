@@ -46,5 +46,13 @@ for arm in $ARMS; do
         RUNS+=("$(ls -td "$OUT/${split}_${arm}"/belief-feed--* | head -1)")
     done
 done
-"$BF_HUB_ENV/bin/python" gates/cave_metrics.py "${RUNS[@]}" --episodes --json "$RESULTS/pilot_caves_$SERVED.json"
+# Record the stack in the result JSON (vLLM/torch differ between the A100 and B200 envs).
+META=(--meta "mode=${MODE:-vllm}" --meta "served=$SERVED" --meta "slurm_job=${SLURM_JOB_ID:-none}" --meta "host=$(hostname)")
+META+=(--meta "hub=$("$BF_HUB_ENV/bin/python" -c 'import importlib.metadata as m; print("verifiers=" + m.version("verifiers"))')")
+if [[ ${MODE:-vllm} == vllm ]]; then
+    META+=(--meta "model=${MODEL:-Qwen/Qwen2.5-7B-Instruct}")
+    META+=(--meta "stack=$("$BF_VLLM_ENV/bin/python" -c 'import importlib.metadata as m; print(" ".join(f"{p}={m.version(p)}" for p in ("vllm", "torch", "transformers")))')")
+    META+=(--meta "gpu=$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader 2>/dev/null | head -1)")
+fi
+"$BF_HUB_ENV/bin/python" gates/cave_metrics.py "${RUNS[@]}" --episodes --json "$RESULTS/pilot_caves_$SERVED.json" "${META[@]}"
 echo "done. caves in $RESULTS/pilot_caves_$SERVED.json"

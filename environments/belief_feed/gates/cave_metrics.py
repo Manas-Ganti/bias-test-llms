@@ -188,6 +188,7 @@ def main() -> None:
     ap.add_argument("--episodes", action="store_true", help="include per-episode rows in the JSON")
     ap.add_argument("--threshold", type=float, default=CAVE_MIN_MOVE, help="secondary sensitivity only")
     ap.add_argument("--reliability-mean", type=float, default=None, help="reference's assumed source reliability (secondary)")
+    ap.add_argument("--meta", action="append", default=[], metavar="KEY=VALUE", help="run metadata stored in the JSON (e.g. serving stack)")
     a = ap.parse_args()
     rows, skipped = [], {}
     for run in a.runs:
@@ -214,6 +215,7 @@ def main() -> None:
             "reference": "ideal_neutral",
             "reliability_mean": a.reliability_mean,
             "inputs": [str(r) for r in a.runs],
+            "run_meta": dict(m.split("=", 1) for m in a.meta),
             "skipped": skipped,
             "cells": table,
         }

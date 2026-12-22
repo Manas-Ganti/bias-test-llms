@@ -63,6 +63,14 @@ vllm)
     QUIET=()
     [[ $VLLM_VER == 0.[0-9].* ]] && QUIET=(--disable-log-requests)
     nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
+    # Record the serving stack (the D3 pilot reads this line), and stop early on a B200 if the vLLM
+    # env's torch has no sm_100 kernels (vLLM 0.8.5 / torch 2.6 does not; use BF_VLLM_ENV=$BF_VLLM_ENV_B200,
+    # built by arc_setup_b200.sh). A100 jobs only get the extra log line.
+    echo "stack: $("$BF_VLLM_ENV/bin/python" -c 'import importlib.metadata as m; print(" ".join(f"{p}={m.version(p)}" for p in ("vllm", "torch", "transformers")))' 2>/dev/null | tail -1) gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1 | tr ' ' '_')"
+    if nvidia-smi -L | grep -q B200; then
+        "$BF_VLLM_ENV/bin/python" -c 'import torch; c = torch.cuda.get_device_capability(0); a = f"sm_{c[0]}{c[1]}"; assert a in torch.cuda.get_arch_list(), (a, torch.__version__)' \
+            || { echo "B200 GPU but $BF_VLLM_ENV has no sm_100 torch kernels: set BF_VLLM_ENV=\$BF_VLLM_ENV_B200 (scripts/arc_setup_b200.sh)"; exit 1; }
+    fi
     LOG=${OUT}/vllm-${SLURM_JOB_ID:-local}.log
     mkdir -p "$OUT"
     # belief-feed is tool-call only, so the server must parse tool calls (hermes = Qwen2.5's

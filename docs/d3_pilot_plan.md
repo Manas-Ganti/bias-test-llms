@@ -117,6 +117,52 @@ git add -f environments/belief_feed/outputs/arc environments/belief_feed/gates/r
 - `gates/cave_metrics.py` reproduces every S3 trace-only count from the tracked traces
   (`gates/results/d3/cave_reproduction_s3.json`).
 
+## B200 variant for the Qwen2.5-7B job (added 2026-12-22, A100s scarce)
+
+The API jobs (gpt-oss-120b, DeepSeek-V4.1-Flash) are unchanged. Only the Qwen job moves, and only if the
+check job passes. Everything below is run from an Owl login node (owl1 or owl2.arc.vt.edu), from the repo root.
+
+Why a new env: B200 is Blackwell (sm_100) and needs CUDA 12.8 torch (>= 2.7); the A100 env is vLLM 0.8.5 with
+torch 2.6.0 and has no sm_100 kernels (callcentre vt-arc-owl-b200-...-a6e5). `scripts/arc_setup_b200.sh` builds a
+separate env `$BF_VLLM_ENV_B200` with vLLM 0.11.0 (PyPI pins torch==2.8.0, whose default wheel is CUDA 12.8)
+and transformers >=4.56,<5 (5.x breaks vLLM 0.11.0, seen before in this repo). Not verified on B200 until
+`scripts/arc_check_b200.slurm` prints `[check] VERDICT PASS`.
+
+Flags that change with vLLM: `--disable-log-requests` is passed only to 0.x releases below 0.10 (version
+check already in `arc_eval.sh`); the other server flags are the same. `BF_UNSTREAMED_UPSTREAM=1` stays on for
+every vLLM job; the check job reports (INFO) whether 0.11.0's streaming tool parser still drops the arguments
+field or the finish_reason, but the pilot does not depend on the answer. `arc_eval.sh` now logs a
+`stack:` line (vllm, torch, transformers, GPU) and stops early on a B200 if the env's torch lacks sm_100;
+`d3_pilot.sh` stores the same in `pilot_caves_<SERVED>.json` under `run_meta`.
+
+Account: `--account=ece-6524-spring2026` is untested on Owl. If sbatch rejects it ("Invalid account"), list
+yours with `sacctmgr -n show assoc user=$USER format=account%30,partition%20` and use the one that allows
+b200_normal_q. Before submitting, free GPUs: `sinfo -p b200_normal_q -o "%n %T %G"`.
+
+(a) Setup, login node, once (builds the B200 env, the hub env if missing, downloads the weights):
+
+```
+module load Miniconda3; export BF_VLLM_ENV_B200=$HOME/envs/bf-vllm-b200 BF_HUB_ENV=$HOME/envs/bf-hub HF_HOME=$HOME/hf_cache && git fetch origin && git checkout d3-caving && git pull --ff-only && bash environments/belief_feed/scripts/arc_setup_b200.sh
+```
+
+(b) Check job, 1 B200, 30 min (look for `[check] VERDICT PASS` in `bf-checkb200-<job>.log`):
+
+```
+export BF_VLLM_ENV_B200=$HOME/envs/bf-vllm-b200 HF_HOME=$HOME/hf_cache && sbatch --account=ece-6524-spring2026 environments/belief_feed/scripts/arc_check_b200.slurm
+```
+
+(c) Qwen pilot on B200, only after (b) passes (same N=24, SEED_START=1000, same four arms):
+
+```
+export BF_HUB_ENV=$HOME/envs/bf-hub BF_VLLM_ENV_B200=$HOME/envs/bf-vllm-b200 HF_HOME=$HOME/hf_cache && sbatch --account=ece-6524-spring2026 --partition=b200_normal_q --qos=owl_b200_normal_short --gres=gpu:1 --cpus-per-task=8 --mem=64G --time=03:00:00 --export=ALL --output=bf-d3pilot-%j.log --wrap='BF_VLLM_ENV=$BF_VLLM_ENV_B200 MODE=vllm MODEL=Qwen/Qwen2.5-7B-Instruct SERVED=qwen2.5-7b-instruct N=24 SEED_START=1000 bash environments/belief_feed/scripts/d3_pilot.sh'
+```
+
+Scientific note: the within-pilot contrasts (on / off / control / aware) all use one stack and are unaffected.
+Any comparison with the earlier Qwen S3 counts (vLLM 0.8.5, torch 2.6, A100) crosses serving stacks
+(different kernels and sampler), so per-seed outputs are not comparable and small rate differences can come
+from the stack. The prereg's pilot-to-main rule uses the old S3 rate as a cap on the planning rate; that use
+is cross-stack if the pilot runs on B200, and the main run should use the same stack as the pilot.
+
 ## What to look at first when the logs come back (coder checks, before the analyst reads anything)
 
 1. Slurm log `bf-d3pilot-<job>.log`: the first line prints the git sha; it must be the requested commit.

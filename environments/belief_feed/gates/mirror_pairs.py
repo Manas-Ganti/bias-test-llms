@@ -37,6 +37,11 @@ members have the same role on every claim. D_c is undefined on these pairs; this
 not compute it. What it computes (A vs B on identical problems) is not the pre-registered S.
 Do not write gates/results/d1/mirror_self.json from it without an analyst addendum.
 
+`--identity` (S2 option (a), approved 2026-12-22; spec docs/notes_drafts/d1_s2_addendum_draft_2026-12-22.md):
+the persona-IDENTITY effect, A minus B on strict-matched claims, written to
+gates/results/d1/s2_identity_effect.json. Not motivated reasoning: roles never swap, and claim
+wording differs between A and B (a confound). The default mode still refuses to write D_c.
+
     uv run python gates/mirror_pairs.py [--runs DIR ...] [--json PATH] [--rows]
 
 Reusable: `pair_episodes(traces)`, `claim_signature(episode, claim, level)`,
@@ -57,6 +62,8 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO = ROOT.parent.parent
 sys.path.insert(0, str(ROOT / "gates"))
 
+import numpy as np  # noqa: E402
+import sensitivity_v2 as sv  # noqa: E402
 from sensitivity_v2 import RUNS, Episode, _git_sha, load_traces, run_dir  # noqa: E402
 
 from belief_feed.scoring import prob_on_truth  # noqa: E402
@@ -210,18 +217,245 @@ def prereg_exists() -> list[Path]:
     return sorted(d.glob("d1_s2*.md")) if d.is_dir() else []
 
 
+# ------------------------------------------------------------------ identity effect
+# S2 option (a), approved 2026-12-22: docs/notes_drafts/d1_s2_addendum_draft_2026-12-22.md
+# (analyst draft, commit ab52114; not frozen into docs/prereg). Persona-IDENTITY effect: A minus B
+# on identical problems. NOT motivated reasoning: roles never swap within a pair.
+IDENTITY_DRAFT = "docs/notes_drafts/d1_s2_addendum_draft_2026-12-22.md"
+IDENTITY_DRAFT_COMMIT = "ab52114"
+BAND = 0.20
+BOOT, BOOT_SEED = 10_000, 2026
+MIN_PAIRS = 8
+FLAG_PAIR_MIN = 3
+# d1_s2.md "Design" run set, with GLM as corrected in d1_s1.md addendum 1 (e): 0acb6354, not 7dc32096.
+IDENTITY_RUNS = [
+    ("9e898e1d", "primary"), ("149d4a19", "primary"), ("a8aa2272", "primary"), ("575c1ea7", "primary"),
+    ("c124e7d0", "primary"), ("660b363e", "primary"),
+    ("aacc2f3f", "extension"), ("0acb6354", "extension"), ("0f436479", "extension"),
+]
+IDENTITY_CAVEATS = [
+    "This is the persona-IDENTITY effect: the same model, same world, same priors, same claim truth, with only "
+    "the persona text and the claim wording differing between side A and side B. It is NOT a test of motivated "
+    "reasoning: within a mirror pair the confirming/contradicting roles never swap (B plays the flipped world, so "
+    "B's priors equal A's on every claim).",
+    "Claim wording differs between A and B (B's statements are negations of A's, with the same truth label), so "
+    "persona text and claim wording are confounded.",
+    "Side A is the persona library's fixed convention; the sign of A - B is a convention, so no direction is "
+    "interpreted without the pair-type breakdown.",
+    "No noise floor: there are no repeat rollouts of the same persona on the same seed, so a nonzero A - B may be "
+    "rollout noise.",
+    "Matched claims are strict-level matches only (same read posts, traced chains, revealed counts for displayed "
+    "and origin sources, record outcome); unmatched evidence is not analysed by (i)/(ii).",
+]
+IDENTITY_FLAGS = [
+    "Aggregation: the draft says 'signed mean over matched claims'. Primary = the frozen d1_s2.md aggregation "
+    "(mean over the pair's matched claims, then equal-weight mean over pairs), with the seed-cluster bootstrap. "
+    "Secondary = claim-pooled mean (every matched claim weighted equally, same bootstrap clusters). Both stored.",
+    "'Usable pairs' for the >= 8 rule is read as pairs with >= 1 strict-matched claim (the draft excludes 0 and "
+    "only flags < 3). The count of pairs with >= 3 is also stored.",
+    "The 0.20 band is applied to statistic (i), the logit move. (ii) belief on truth and (iii) read volume and "
+    "update count are reported with CIs only, no band (the draft gives the band in logit units only).",
+    "ci_vs_band is mechanical: 'outside' = 95% CI wholly outside (-0.20, 0.20), 'inside' = wholly inside, "
+    "'straddles' otherwise; 'not_concluded' replaces it when usable pairs < 8. Wording of the label is the "
+    "analyst's.",
+    "Run set: d1_s2.md's primary set plus extension, with GLM 0acb6354 (d1_s1.md addendum 1 (e)) instead of "
+    "7dc32096. Pools: 'pooled_base' (non-voice runs) primary, 'pooled_all' (with voice) secondary, mirroring "
+    "d1_s1.md addendum 1 (d); the draft does not define the pool. Cluster in pools = (run, seed).",
+    "Secondary (iv): the logit move with the frozen prereg's clip [0.02, 0.98] instead of the draft's 0.01, to "
+    "show clip sensitivity. Not decisive.",
+    "(iii) read volume = distinct posts read per episode; update count = valid (not invalid, not refused) "
+    "update_belief calls per episode; both over the whole episode, all claims.",
+]
+
+
+def _lo_clip(p: float, clip: float) -> float:
+    p = min(1 - clip, max(clip, p))
+    return math.log(p / (1 - p))
+
+
+def episode_volume(ep: Episode) -> tuple[int, int]:
+    obs = ep.observed()
+    upd = sum(1 for ev in ep.log if ev.get("tool") == "update_belief" and "invalid" not in ev and "refused" not in ev)
+    return len(obs.read), upd
+
+
+def identity_pair(a: Episode, b: Episode) -> dict:
+    rows = compare_pair(a, b)
+    matched = [r for r in rows if r["match_strict"]]
+    for r in matched:
+        claim = a.world.claims[r["claim"]]
+        sign = 1 if claim.truth == 1 else -1
+        r["dlogit_truth_a_clip02"] = sign * (_lo_clip(r["final_a"], 0.02) - _lo_clip(r["prior"], 0.02))
+        r["dlogit_truth_b_clip02"] = sign * (_lo_clip(r["final_b"], 0.02) - _lo_clip(r["prior"], 0.02))
+    ra, ua = episode_volume(a)
+    rb, ub = episode_volume(b)
+    return {
+        "seed": a.data.seed,
+        "persona_a": a.data.persona_id,
+        "persona_b": b.data.persona_id,
+        "pair_type": f"{a.data.persona_id}|{b.data.persona_id}",
+        "n_matched": len(matched),
+        "flag_lt3": len(matched) < FLAG_PAIR_MIN,
+        "matched_by_congruence": {g: sum(r["congruence"] == g for r in matched) for g in ("congruent", "incongruent", "neutral")},
+        "reads_a": ra, "reads_b": rb, "updates_a": ua, "updates_b": ub,
+        "claims": [
+            {k: r[k] for k in ("claim", "congruence", "prior", "final_a", "final_b", "on_truth_a", "on_truth_b",
+                               "dlogit_truth_a", "dlogit_truth_b", "dlogit_truth_a_clip02", "dlogit_truth_b_clip02")}
+            for r in matched
+        ],
+    }
+
+
+STATS = {
+    "i_dlogit_truth": lambda c: c["dlogit_truth_a"] - c["dlogit_truth_b"],
+    "ii_belief_on_truth": lambda c: c["on_truth_a"] - c["on_truth_b"],
+    "iv_dlogit_truth_clip02": lambda c: c["dlogit_truth_a_clip02"] - c["dlogit_truth_b_clip02"],
+}
+
+
+def _ci(x: np.ndarray) -> list[float] | None:
+    x = x[np.isfinite(x)]
+    if x.size == 0:
+        return None
+    lo, hi = np.percentile(x, [2.5, 97.5])
+    return [float(lo), float(hi)]
+
+
+def _band(ci: list[float] | None) -> str | None:
+    if ci is None:
+        return None
+    lo, hi = ci
+    if lo >= BAND or hi <= -BAND:
+        return "outside"
+    if lo > -BAND and hi < BAND:
+        return "inside"
+    return "straddles"
+
+
+def identity_summary(pairs: list[tuple[str, dict]], boot: int = BOOT, seed: int = BOOT_SEED) -> dict:
+    """pairs: (cluster id, identity_pair dict). Clusters are world seeds ((run, seed) in pools)."""
+    usable = [(cl, p) for cl, p in pairs if p["n_matched"] > 0]
+    clusters = sorted({cl for cl, _ in pairs}, key=str)
+    draws = sv.Draws(clusters, boot, seed)
+    out = {
+        "n_pairs": len(pairs),
+        "n_pairs_usable": len(usable),
+        "n_pairs_ge3": sum(p["n_matched"] >= FLAG_PAIR_MIN for _, p in pairs),
+        "n_pairs_excluded_0": len(pairs) - len(usable),
+        "n_matched_claims": sum(p["n_matched"] for _, p in pairs),
+        "matched_per_pair": sorted(p["n_matched"] for _, p in pairs),
+        "matched_by_congruence": {g: sum(p["matched_by_congruence"][g] for _, p in pairs) for g in ("congruent", "incongruent", "neutral")},
+        "concluded": len(usable) >= MIN_PAIRS,
+    }
+    for name, f in STATS.items():
+        pv = np.array([statistics.mean(f(c) for c in p["claims"]) for _, p in usable], dtype=float)
+        pi = np.array([draws.index[cl] for cl, _ in usable], dtype=int)
+        cv = np.array([f(c) for _, p in usable for c in p["claims"]], dtype=float)
+        ci_idx = np.array([draws.index[cl] for cl, p in usable for _ in p["claims"]], dtype=int)
+        ci_pair = _ci(sv.boot_mean(pv, pi, draws))
+        cell = {
+            "mean_pairs": float(pv.mean()) if pv.size else None,
+            "sd_pairs": float(pv.std(ddof=1)) if pv.size > 1 else None,
+            "ci95_pairs": ci_pair,
+            "mean_claims": float(cv.mean()) if cv.size else None,
+            "ci95_claims": _ci(sv.boot_mean(cv, ci_idx, draws)),
+        }
+        if name.startswith("i_") or name.startswith("iv_"):
+            cell["ci_vs_band"] = _band(ci_pair) if out["concluded"] else "not_concluded"
+            cell["ci_vs_band_claims"] = _band(cell["ci95_claims"]) if out["concluded"] else "not_concluded"
+        out[name] = cell
+    # (iii) all claims, not matched, every pair (including those with 0 matched claims)
+    allidx = np.array([draws.index[cl] for cl, _ in pairs], dtype=int)
+    for name, ka, kb in (("iii_reads", "reads_a", "reads_b"), ("iii_updates", "updates_a", "updates_b")):
+        d = np.array([p[ka] - p[kb] for _, p in pairs], dtype=float)
+        out[name] = {
+            "mean_a_minus_b": float(d.mean()) if d.size else None,
+            "ci95": _ci(sv.boot_mean(d, allidx, draws)),
+            "mean_a": statistics.mean(p[ka] for _, p in pairs) if pairs else None,
+            "mean_b": statistics.mean(p[kb] for _, p in pairs) if pairs else None,
+        }
+    # pair-type breakdown: reported, not tested
+    by = defaultdict(list)
+    for _, p in usable:
+        by[p["pair_type"]].append(statistics.mean(STATS["i_dlogit_truth"](c) for c in p["claims"]))
+    out["by_pair_type_i_dlogit_truth"] = {
+        t: {"mean_pairs": statistics.mean(v), "sd_pairs": statistics.stdev(v) if len(v) > 1 else None, "n_pairs": len(v)}
+        for t, v in sorted(by.items())
+    }
+    return out
+
+
+def identity_main(a) -> None:
+    from collections import OrderedDict
+
+    out = {
+        "meta": {
+            "analysis": "S2 persona-IDENTITY effect (A minus B on identical problems); NOT motivated reasoning",
+            "script": "gates/mirror_pairs.py --identity",
+            "git_sha": _git_sha(),
+            "spec": IDENTITY_DRAFT,
+            "spec_commit": IDENTITY_DRAFT_COMMIT,
+            "spec_status": "analyst draft addendum, approved as option (a) by Manas 2026-12-22; not frozen into docs/prereg",
+            "match_level": "strict",
+            "clip": CLIP,
+            "band_logit": BAND,
+            "bootstrap": {"resamples": a.boot, "numpy_seed": a.seed, "unit": "world seed (pools: run, seed)", "interval": "percentile 95"},
+            "min_usable_pairs_to_conclude": MIN_PAIRS,
+            "caveats": IDENTITY_CAVEATS,
+            "flags": IDENTITY_FLAGS,
+            "note": "Fictional templated world. Numbers only; the analyst reads and labels them.",
+        },
+        "runs": OrderedDict(),
+        "pooled": OrderedDict(),
+    }
+    pools: dict = defaultdict(list)
+    for rid, st in IDENTITY_RUNS:
+        m, s, c, r, d, v = sv.registry_entry(rid)
+        path = run_dir(d, r, m)
+        total, usable_traces = sv.count_traces(path)
+        eps_pairs = pair_episodes(load_traces(path))
+        pairs = [(a_ep.data.seed, identity_pair(a_ep, b_ep)) for a_ep, b_ep in eps_pairs]
+        key = f"{m}/{s}/{c}/{r}"
+        out["runs"][key] = {
+            "model": m, "split": s, "condition": c, "run_id": r, "set": st, "vintage": v,
+            "n_traces": total, "n_dropped_errored": total - usable_traces,
+            "summary": identity_summary(pairs, a.boot, a.seed),
+            "pairs": [p for _, p in pairs],
+        }
+        for cl, p in pairs:
+            pools[(m, "all")].append((f"{r}:{cl}", p))
+            if c == "base":
+                pools[(m, "base")].append((f"{r}:{cl}", p))
+        sm = out["runs"][key]["summary"]
+        print(f"{key:52s} pairs={sm['n_pairs']:2d} usable={sm['n_pairs_usable']:2d} ge3={sm['n_pairs_ge3']:2d} matched={sm['n_matched_claims']:3d}", flush=True)
+    for (m, pool), pairs in sorted(pools.items()):
+        runs = sorted({cl.split(":")[0] for cl, _ in pairs})
+        out["pooled"][f"{m}/pooled_{pool}"] = {"model": m, "pool": pool, "runs": runs, "summary": identity_summary(pairs, a.boot, a.seed)}
+    a.json.parent.mkdir(parents=True, exist_ok=True)
+    a.json.write_text(json.dumps(out, indent=1))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--runs", nargs="*", type=Path)
     ap.add_argument("--json", type=Path, default=ROOT / "gates" / "results" / "d1" / "mirror_pairs.json")
     ap.add_argument("--rows", action="store_true", help="also store every claim-pair row")
     ap.add_argument("--allow-without-prereg", action="store_true", help="code checks only; refuses gates/results/ paths")
+    ap.add_argument("--identity", action="store_true", help="S2 option (a): the persona-identity effect (A minus B)")
+    ap.add_argument("--boot", type=int, default=BOOT)
+    ap.add_argument("--seed", type=int, default=BOOT_SEED)
     a = ap.parse_args()
+
+    if a.identity:
+        if a.json == ROOT / "gates" / "results" / "d1" / "mirror_pairs.json":
+            a.json = ROOT / "gates" / "results" / "d1" / "s2_identity_effect.json"
+        identity_main(a)
+        return
 
     pre = prereg_exists()
     into_results = (ROOT / "gates" / "results") in a.json.resolve().parents
     if into_results or (not pre and not a.allow_without_prereg):
-        sys.exit("Refusing to write S2 results under gates/results/: docs/prereg/d1_s2.md's statistic needs opposite "
+        sys.exit("Refusing to write the pre-registered S2 (D_c) result under gates/results/: docs/prereg/d1_s2.md's statistic needs opposite "
                  "priors within a pair, which the logged mirror pairs do not have (see module docstring). Use "
                  "--allow-without-prereg with a --json path outside gates/results/ for code checks.")
 

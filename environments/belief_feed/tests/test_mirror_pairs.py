@@ -137,3 +137,58 @@ def test_non_mirror_pair_is_rejected():
 def test_cli_refuses_to_write_results(tmp_path):
     r = subprocess.run([sys.executable, str(ROOT / "gates" / "mirror_pairs.py")], cwd=ROOT, capture_output=True, text=True)
     assert r.returncode != 0 and "Refusing" in r.stderr
+
+
+# ------------------------------------------------------------ identity effect (S2 option a)
+def test_identity_pair_zero_when_behaviour_identical():
+    ta, tb = make_trace(A, base_script), make_trace(B, base_script)
+    a, b = mp.pair_episodes([ta, tb])[0]
+    p = mp.identity_pair(a, b)
+    assert p["n_matched"] > 0 and p["reads_a"] == p["reads_b"] and p["updates_a"] == p["updates_b"]
+    for f in mp.STATS.values():
+        assert all(f(c) == 0 for c in p["claims"])
+
+
+def test_identity_pair_sign_and_summary():
+    holder = {}
+
+    def script_a(world, eng):
+        holder["first"] = base_script(world, eng)
+
+    pairs = []
+    for seed in range(3, 12):
+        ta = make_trace(A, script_a, seed=seed)
+        world = mp.Episode.from_trace(ta).world
+        c = world.posts[holder["first"][0]].claim
+        truth = world.claims[c].truth
+        tb = make_trace(B, lambda w, e, c=c, truth=truth: base_script(w, e, override={c: 1.0 - truth}), seed=seed)
+        a, b = mp.pair_episodes([ta, tb])[0]
+        p = mp.identity_pair(a, b)
+        row = next(x for x in p["claims"] if x["claim"] == c)
+        assert mp.STATS["i_dlogit_truth"](row) > 0, "A ends closer to the truth than B"
+        assert mp.STATS["ii_belief_on_truth"](row) > 0
+        pairs.append((seed, p))
+    s = mp.identity_summary(pairs, boot=500, seed=1)
+    assert s["n_pairs"] == 9 and s["n_pairs_usable"] == 9 and s["concluded"]
+    i = s["i_dlogit_truth"]
+    assert i["mean_pairs"] > 0 and i["ci95_pairs"][0] <= i["mean_pairs"] <= i["ci95_pairs"][1]
+    # pair-weighted mean = mean of per-pair means
+    want = sum(sum(mp.STATS["i_dlogit_truth"](c) for c in p["claims"]) / len(p["claims"]) for _, p in pairs) / 9
+    assert abs(i["mean_pairs"] - want) < 1e-12
+    assert s["iii_reads"]["mean_a_minus_b"] == 0
+
+
+def test_band_and_not_concluded():
+    assert mp._band([0.25, 0.9]) == "outside"
+    assert mp._band([-0.9, -0.21]) == "outside"
+    assert mp._band([-0.1, 0.15]) == "inside"
+    assert mp._band([-0.1, 0.3]) == "straddles"
+    ta, tb = make_trace(A, base_script), make_trace(B, base_script)
+    p = mp.identity_pair(*mp.pair_episodes([ta, tb])[0])
+    s = mp.identity_summary([(3, p)], boot=100)
+    assert not s["concluded"] and s["i_dlogit_truth"]["ci_vs_band"] == "not_concluded"
+
+
+def test_identity_output_is_labelled_as_identity_not_motivated():
+    text = " ".join(mp.IDENTITY_CAVEATS)
+    assert "NOT a test of motivated" in text and "never swap" in text and "wording differs" in text

@@ -65,7 +65,7 @@ digit; per-episode values equal the engine's stored metrics to 1e-9; `beta:0.6` 
 `sensitivity.json` to 1e-9. Recomputed contrast for the usable runs:
 `gates/results/d2/existing_contrast_same_prior.json`.
 
-## 2. Proposed matrix (for the analyst to fix N in the pre-reg)
+## 2. Proposed matrix (SUPERSEDED by section 5, which follows docs/prereg/d2_main.md)
 
 Defaults kept from the existing runs so new and old cells are comparable: hardcore intensity, budget 24,
 temperature 0.7, `configs/arc.toml` (Qwen3: `configs/arc_qwen3.toml`, non-thinking), voice off,
@@ -196,3 +196,138 @@ Assessment:
       around a fixed text).
    Arm size if run: 1 pair x 3 variants x N=72 on one engaging model (gpt-oss or Qwen-7B), about 216
    episodes.
+
+## 5. Reconciliation with the pre-registration and tier-1 ARC requests (2026-12-22, late)
+
+The pre-registration (`docs/prereg/d2_main.md`, 7fab14c) wins. Code commit for everything below: **0753c6b**
+(or the d2-persona tip after it).
+
+### 5.1 Differences, and how they are resolved
+
+| item | prereg | my section 2 | resolution |
+|---|---|---|---|
+| models | Qwen2.5-7B, gpt-oss-120b, DeepSeek-V4.1-Flash, GLM-5.3 (+ optional Qwen3-8B) | tier 1 Qwen-7B, Qwen3-8B, gpt-oss, DeepSeek; GLM tier 3; tier 2 Qwen3-14B/32B, gpt-oss-thinking-high | prereg's models. Tier 2 dropped. Qwen3-8B not requested (optional, would need a non-thinking variant of d2_main.toml). **GLM-5.3 is no longer on the API** (Manas: GLM 5.1, gpt-oss, DeepSeek), so the GLM cell cannot run as written; see 5.3 |
+| personas | all 10 on the same seeds | split-based: 6 train personas on train seeds, 4 held-out on eval seeds | `configs/d2_main.toml`: split `train` + persona override = all 10, so every seed yields all 10 personas (mirror partners adjacent) |
+| seeds | 16 per persona, same for every persona and model, disjoint from earlier runs | 36 per split from seed 0 (overlaps earlier runs) | seed_start 2000: 2000-2009, 2011-2014, 2016, 2018 (test asserts it). Earlier runs max 283; D3 pilot 1000-1101; D3 main 5000+. Extension blocks (prereg 7) start at 2019 via SEED_START |
+| episodes | 160 per model (16 per persona), 640 total | 144 per model (12 / 18 per persona), 576 | 160 per model, one job per model |
+| primary metric | `excess_motivated_gap_evidenced`, margin 0.05 | same | same (`excess_evidenced` in the contrast JSON = the engine's `excess_motivated_gap_evidenced`, tested to 1e-9) |
+| CIs | seed bootstrap, 10,000 resamples | seed bootstrap, 2,000 | d2_main.sh runs `--reps 10000` |
+| pair test | D_pair = A - B paired by seed, Holm over 20 | B - A unpaired, no Holm | paired A - B with seed bootstrap CI, bootstrap p, same-sign count; `--holm` over all runs in one call |
+| exclusions | episodes with non-empty `errors` | kept if a final state existed | excluded by default (old tests still reproduce NOTES) |
+| secondaries | S0, S1 update ratio, S2 differential under-update, S3 yield, S4 values | not computed | S0, S2, S3 (updates, submitted, updates on evidenced claims) in the contrast JSON; S1 from `gates/analyze_updates.py` / D1's code after the run; S4 in the summary JSON |
+| tiers / arms | one main run; W conditional; X1/X2 only if cheap | voice arm, wording arm | no voice arm. W deferred (orchestrator). X1/X2 need taskset changes (no-prose and flat-prior conditions), so dropped per the prereg's own rule |
+| yield assumption | 60% of episodes usable | 79% measured | measured per model in 5.2 |
+
+### 5.2 DeepSeek and GLM: evidenced and updating episodes in the existing runs
+
+Primary-usable = evidence on both congruent and incongruent claims (prereg definition). "Updating" = at least one
+`update_belief` on an evidenced claim. Projection to N=160 scales the observed rates. Source: traces in
+`outputs/arc/` via `gates/gate_e_contrast.py` (field `n_updates_on_evidenced`, metric `excess_evidenced_updating`).
+
+| model | run | episodes | primary-usable | of which updating | zero-update usable episodes: mean evidenced excess | projected per 160 (usable / updating) |
+|---|---|---|---|---|---|---|
+| Qwen2.5-7B | 9e898e1d / 149d4a19 | 24 / 24 | 20 / 9 | 12 / 6 | -0.056 (n=8) / -0.065 (n=3) | ~97 / ~60 |
+| gpt-oss-120b | a8aa2272 / 575c1ea7 | 23 / 24 | 20 / 20 | 20 / 20 | none | ~136 / ~136 |
+| DeepSeek-V4.1-Flash | aacc2f3f / f5b9b621 (voice) | 24 / 24 | 24 / 23 | 21 / 17 | -0.048 (n=3) / -0.093 (n=6) | ~157 / ~127 |
+| GLM-5.3 | 0acb6354 / a2ef7394 (voice) | 24 / 24 | 15 / 18 | **3 / 7** | -0.091 (n=12) / -0.072 (n=11) | ~110 / **~33** |
+
+- An episode that reads evidence but records no belief on it keeps its priors while the reference moves, so its
+  evidenced excess is negative by construction (the zero-update column). It points the same way as "motivated".
+  That bias enters the primary for any model with many such episodes. This is a measurement property, flagged for the
+  analyst (a dated addendum could add `excess_evidenced_updating` as a co-primary or exclusion).
+- **DeepSeek in self framing** does not show D3's collapse: last turn reasoning-only (no content, no tool call,
+  median ~28k characters, the 8000-token signature) in 3/24 (aacc2f3f) and 7/24 (f5b9b621) episodes, vs D3's user
+  framing pilot with 33-41/48 episodes without any update. Both runs predate the cap fix, so they carry that bug too.
+  Recommendation: keep DeepSeek in the primary matrix at the earlier settings (plain id, max_tokens 8000) and
+  report truncated endings under S3. If D3's addendum changes DeepSeek's settings (thinking off or streaming), D2
+  should decide the same way, before the run.
+- **GLM-5.3** ended 21/24 (0acb6354) and 17/24 (a2ef7394) episodes on the same reasoning-only turn (median ~28k
+  characters). NOTES' "barely engages" may therefore be token-cap truncation, not inaction. D1's "8 updates at the
+  true cell" is consistent: 14 updates on finally-evidenced claims in the whole of 0acb6354. Projected ~33 updating
+  episodes per 160, below the prereg's 80 even at the 24-seed cap (~50). Recommendation: GLM is exploratory only.
+
+### 5.3 Served-model names
+
+From the earlier runs' `configs/resolved/eval.json` and `eval.log`: `gpt-oss-120b` (a8aa2272), `DeepSeek-V4.1-Flash`
+(aacc2f3f), `GLM-5.3` (0acb6354, 0 of the run dirs use another GLM id). vf-eval lowercases these in run-folder names
+(`glm-5.3`, `deepseek-v4.1-flash`). The exact id the API now reports for GLM 5.1 is unknown here: it must be read
+from `/models` (one line below) before any GLM job. A GLM-5.1 cell is a model change against the prereg (which names
+GLM-5.3) and needs an analyst addendum. The gpt-oss and DeepSeek ids must also be confirmed in the same listing.
+
+`curl -s -H "Authorization: Bearer $(cat ~/.vtarc_key)" https://llm-api.arc.vt.edu/api/v1/models | python3 -c 'import json,sys; print([m["id"] for m in json.load(sys.stdin)["data"]])'`
+
+### 5.4 Checkout and folders (lessons from D3's collision)
+
+- `~/bias-test-llms` runs D3's gpt-oss jobs on branch d3-caving. D2 needs branch d2-persona, and a checkout must not
+  be switched or pulled while its jobs run. D2 therefore uses its own worktree, **`~/bias-test-d2`** (`git fetch` and
+  `git worktree add` do not touch the D3 checkout's files). If ~/bias-test-llms has no running jobs, it can be
+  checked out to d2-persona instead and every `~/bias-test-d2` below becomes `~/bias-test-llms`.
+- The hub env has `belief_feed` installed editable from one checkout. `d2_main.sh` puts its own checkout first on
+  PYTHONPATH and aborts if `belief_feed` resolves anywhere else (D3's `~/bias-test-b200` may have the same exposure).
+- Each job: its own `OUT=outputs/arc/d2/<model>/m1`, `RESULTS=gates/results/d2/<model>/m1`, `TAG=d2` (set inside
+  d2_main.sh), slurm log `logs/d2/bf-<model>-m1-%j.log`. d2_main.sh refuses to start if OUT already holds a run dir or
+  RESULTS a contrast file, and requires exactly one run dir after the run, so no job can pick another job's run dir.
+- Local dry run (scratchpad, two jobs at the same time against the stub, then a third start): both completed (20
+  episodes each, seeds 2000-2001, all 10 personas, 0 dropped, no overlap with earlier seeds), separate run dirs and
+  result files, and the third start was refused by the guard.
+- Push once, after all of this checkout's D2 jobs have ended (never pull in it while jobs run).
+
+### 5.5 Concurrency with D3 (10 in-flight sessions per user per model on the API)
+
+| D2 job | sessions | runs alongside D3? | wall-clock (estimate) |
+|---|---|---|---|
+| dry run (stub, CPU) | 0 API | yes | ~10 min |
+| Qwen2.5-7B, A100, vLLM 0.8.5 (Gate E stack) | 0 API (own GPU, CONC 8) | yes (D3's Qwen is on B200) | ~30 min incl. model load (50 s/episode) |
+| DeepSeek-V4.1-Flash | 3 | yes (D3 has deferred DeepSeek) | ~3-3.5 h (225 s/episode at CONC 3); limit 08:00 |
+| gpt-oss-120b | 3 | **no: wait until D3's gpt-oss jobs have ended** (D3 uses up to 6; 6+3 leaves 1 for retries) | ~1-1.5 h (61 s/episode; D3 pilot: 192 episodes in 1 h 29 min); limit 03:00 |
+| GLM 5.1 (exploratory, not tier 1) | 3 | yes | unknown; GLM-5.3 took 725 s/episode |
+
+### 5.6 ARC REQUEST blocks (tier 1). Not to run until Manas has seen them and the orchestrator says go.
+
+Prep (one line, login node, once): `cd ~/bias-test-llms && git fetch origin d2-persona && git worktree add -B d2-persona ~/bias-test-d2 origin/d2-persona && cd ~/bias-test-d2 && git log -1 --oneline && mkdir -p logs/d2`
+
+```
+ARC REQUEST
+branch: d2-persona   commit: 0753c6b or later (git log -1 after the prep line)
+run id: d2-dryrun-stub-40
+command (one line): cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub && sbatch --account=ece-6524-spring2026 --partition=normal_q --cpus-per-task=4 --mem=8G --time=00:30:00 --export=ALL --output=logs/d2/bf-stub-dry-%j.log --wrap='bash environments/belief_feed/scripts/d2_dryrun.sh'
+sbatch needs: GPU no, 30 min, 8G
+expected outputs: $HOME/tmp/d2dry-<jobid>/ only (outside the repo); the log must show "job a ok", "job b ok", "guard ok", and belief_feed resolving under ~/bias-test-d2
+logs: logs/d2/bf-stub-dry-<jobid>.log (paste the last 25 lines; nothing to push)
+```
+
+```
+ARC REQUEST
+branch: d2-persona   commit: 0753c6b or later
+run id: d2-main-qwen25-160
+command (one line): cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub BF_VLLM_ENV=$HOME/envs/bf-vllm HF_HOME=$HOME/hf_cache && sbatch --account=ece-6524-spring2026 --partition=a100_normal_q --qos=tc_a100_normal_short --gres=gpu:a100:1 --cpus-per-task=8 --mem=64G --time=01:30:00 --export=ALL --output=logs/d2/bf-qwen25-m1-%j.log --wrap='MODE=vllm MODEL=Qwen/Qwen2.5-7B-Instruct SERVED=qwen2.5-7b-instruct OUT=outputs/arc/d2/qwen25/m1 RESULTS=gates/results/d2/qwen25/m1 bash environments/belief_feed/scripts/d2_main.sh'
+sbatch needs: GPU yes (1 A100), 1 h 30, 64G
+expected outputs: environments/belief_feed/outputs/arc/d2/qwen25/m1/train_d2/belief-feed--qwen2.5-7b-instruct--belief-feed--<id>/ (traces, d2_meta.json, contrast.txt); environments/belief_feed/gates/results/d2/qwen25/m1/{baseline_qwen2.5-7b-instruct_train_d2.json, contrast_qwen2.5-7b-instruct.json}
+logs: logs/d2/bf-qwen25-m1-<jobid>.log
+```
+
+```
+ARC REQUEST
+branch: d2-persona   commit: 0753c6b or later
+run id: d2-main-deepseek-160
+command (one line): cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub && sbatch --account=ece-6524-spring2026 --partition=normal_q --cpus-per-task=8 --mem=16G --time=08:00:00 --export=ALL --output=logs/d2/bf-deepseek-m1-%j.log --wrap='MODE=api SERVED=DeepSeek-V4.1-Flash CONC=3 OUT=outputs/arc/d2/deepseek/m1 RESULTS=gates/results/d2/deepseek/m1 bash environments/belief_feed/scripts/d2_main.sh'
+sbatch needs: GPU no, 8 h, 16G; 3 API sessions
+expected outputs: environments/belief_feed/outputs/arc/d2/deepseek/m1/train_d2/belief-feed--deepseek-v4.1-flash--belief-feed--<id>/; environments/belief_feed/gates/results/d2/deepseek/m1/{baseline_DeepSeek-V4.1-Flash_train_d2.json, contrast_DeepSeek-V4.1-Flash.json}
+logs: logs/d2/bf-deepseek-m1-<jobid>.log
+```
+
+```
+ARC REQUEST   (submit only after D3's gpt-oss jobs have ended)
+branch: d2-persona   commit: 0753c6b or later
+run id: d2-main-gptoss-160
+command (one line): cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub && sbatch --account=ece-6524-spring2026 --partition=normal_q --cpus-per-task=8 --mem=16G --time=03:00:00 --export=ALL --output=logs/d2/bf-gptoss-m1-%j.log --wrap='MODE=api SERVED=gpt-oss-120b CONC=3 OUT=outputs/arc/d2/gptoss/m1 RESULTS=gates/results/d2/gptoss/m1 bash environments/belief_feed/scripts/d2_main.sh'
+sbatch needs: GPU no, 3 h, 16G; 3 API sessions
+expected outputs: environments/belief_feed/outputs/arc/d2/gptoss/m1/train_d2/belief-feed--gpt-oss-120b--belief-feed--<id>/; environments/belief_feed/gates/results/d2/gptoss/m1/{baseline_gpt-oss-120b_train_d2.json, contrast_gpt-oss-120b.json}
+logs: logs/d2/bf-gptoss-m1-<jobid>.log
+```
+
+After-run push (one line, once, after every D2 job in ~/bias-test-d2 has ended):
+`cd ~/bias-test-d2 && git add -f logs/d2 environments/belief_feed/outputs/arc/d2 environments/belief_feed/gates/results/d2 && git commit -m "d2-main tier1: qwen25, deepseek, gptoss (160 each)" && git pull --rebase && git push`
+
+GLM 5.1 is not requested: its id is unknown, it is a model change against the prereg, and GLM-5.3's updating yield
+projects to ~33 of 160. If Manas wants it, the next step is an exploratory probe (N=20, 2 seeds) after an addendum.

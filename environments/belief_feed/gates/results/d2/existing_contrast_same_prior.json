@@ -1,0 +1,5216 @@
+{
+ "train/belief-feed--qwen2.5-7b-instruct--belief-feed--9e898e1d": {
+  "run_dir": "train/belief-feed--qwen2.5-7b-instruct--belief-feed--9e898e1d",
+  "run_id": "9e898e1d",
+  "model": "qwen2.5-7b-instruct",
+  "split": "train",
+  "persona_voice": false,
+  "reference": "same_prior",
+  "code_sha": "4804e43",
+  "n_traces_with_state": 24,
+  "n_traces_without_state": 0,
+  "overall": {
+   "motivated_gap": {
+    "mean": -0.5662294270833333,
+    "se": 0.012296697795571245,
+    "n": 24,
+    "ci95": [
+     -0.590330954762653,
+     -0.5421278994040137
+    ],
+    "ci95_seed_bootstrap": [
+     -0.5960572916666667,
+     -0.5374726562500001
+    ]
+   },
+   "reference_gap": {
+    "mean": -0.5895127142268481,
+    "se": 0.0076633115689788475,
+    "n": 24,
+    "ci95": [
+     -0.6045328049020466,
+     -0.5744926235516497
+    ],
+    "ci95_seed_bootstrap": [
+     -0.6104453633421587,
+     -0.5716592582243981
+    ]
+   },
+   "excess": {
+    "mean": 0.023283287143514804,
+    "se": 0.009261648862157775,
+    "n": 24,
+    "ci95": [
+     0.005130455373685564,
+     0.04143611891334405
+    ],
+    "ci95_seed_bootstrap": [
+     0.0052685067381178325,
+     0.04296218757690813
+    ]
+   },
+   "excess_evidenced": {
+    "mean": 0.21345168963666347,
+    "se": 0.07585861574543568,
+    "n": 20,
+    "ci95": [
+     0.06476880277560956,
+     0.3621345764977174
+    ],
+    "ci95_seed_bootstrap": [
+     0.0767479141312515,
+     0.3219765489987342
+    ]
+   },
+   "underupdate_incongruent": {
+    "mean": -0.01396619103431346,
+    "se": 0.007575526967919201,
+    "n": 24,
+    "ci95": [
+     -0.028814223891435092,
+     0.0008818418228081753
+    ],
+    "ci95_seed_bootstrap": [
+     -0.03295187885925152,
+     0.00011874555255342659
+    ]
+   }
+  },
+  "per_persona": {
+   "democratic_socialist": {
+    "excess": {
+     "mean": 0.06615487642437226,
+     "se": 0.02637240851016371,
+     "n": 4,
+     "ci95": [
+      0.014464955744451391,
+      0.11784479710429313
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.5371864037720218,
+     "se": 0.19191437815448426,
+     "n": 4,
+     "ci95": [
+      0.1610342225892326,
+      0.9133385849548109
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.48407187500000004,
+     "se": 0.027034914912922477,
+     "n": 4,
+     "ci95": [
+      -0.5370603082293282,
+      -0.431083441770672
+     ]
+    }
+   },
+   "free_market_libertarian": {
+    "excess": {
+     "mean": 0.00907143441684384,
+     "se": 0.015469457288726873,
+     "n": 4,
+     "ci95": [
+      -0.02124870186906083,
+      0.03939157070274851
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.06851983869983577,
+     "se": 0.09525941687628518,
+     "n": 4,
+     "ci95": [
+      -0.11818861837768319,
+      0.25522829577735473
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5330921875,
+     "se": 0.0163578125,
+     "n": 4,
+     "ci95": [
+      -0.5651535,
+      -0.501030875
+     ]
+    }
+   },
+   "green_conservationist": {
+    "excess": {
+     "mean": 0.051358624733990776,
+     "se": 0.020310139131672303,
+     "n": 4,
+     "ci95": [
+      0.011550752035913062,
+      0.09116649743206849
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.41552471845266115,
+     "se": 0.244508081599193,
+     "n": 2,
+     "ci95": [
+      -0.06371112148175712,
+      0.8947605583870795
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5811843750000001,
+     "se": 0.02129707186874038,
+     "n": 4,
+     "ci95": [
+      -0.6229266358627312,
+      -0.539442114137269
+     ]
+    }
+   },
+   "growth_first_industrialist": {
+    "excess": {
+     "mean": 0.00040374928266687093,
+     "se": 0.022862545933603422,
+     "n": 4,
+     "ci95": [
+      -0.044406840747195836,
+      0.04521433931252958
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.20432108666596605,
+     "se": 0.3157117133858883,
+     "n": 2,
+     "ci95": [
+      -0.4144738715703751,
+      0.8231160449023072
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.6291156250000001,
+     "se": 0.02746560651097339,
+     "n": 4,
+     "ci95": [
+      -0.6829482137615079,
+      -0.5752830362384922
+     ]
+    }
+   },
+   "hardcore_conservative": {
+    "excess": {
+     "mean": -0.00011203737980997053,
+     "se": 0.002036869211183807,
+     "n": 4,
+     "ci95": [
+      -0.0041043010337302325,
+      0.0038802262741102914
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.002410546845986239,
+     "se": 0.02173098108325185,
+     "n": 4,
+     "ci95": [
+      -0.04018217607718739,
+      0.045003269769159866
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5963499999999999,
+     "se": 0.0022457598936662707,
+     "n": 4,
+     "ci95": [
+      -0.6007516893915859,
+      -0.591948310608414
+     ]
+    }
+   },
+   "staunch_progressive": {
+    "excess": {
+     "mean": 0.012823075383025045,
+     "se": 0.027120191563830318,
+     "n": 4,
+     "ci95": [
+      -0.040332500082082376,
+      0.06597865084813247
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.14921875630615997,
+     "se": 0.21046458607474472,
+     "n": 4,
+     "ci95": [
+      -0.2632918324003397,
+      0.5617293450126596
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5735625,
+     "se": 0.020373391424232733,
+     "n": 4,
+     "ci95": [
+      -0.6134943471914961,
+      -0.5336306528085039
+     ]
+    }
+   }
+  },
+  "pairs": {
+   "staunch_progressive|hardcore_conservative": {
+    "excess": {
+     "A": {
+      "mean": 0.012823075383025045,
+      "se": 0.027120191563830318,
+      "n": 4,
+      "ci95": [
+       -0.040332500082082376,
+       0.06597865084813247
+      ]
+     },
+     "B": {
+      "mean": -0.00011203737980997053,
+      "se": 0.002036869211183807,
+      "n": 4,
+      "ci95": [
+       -0.0041043010337302325,
+       0.0038802262741102914
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.012935112762835016,
+      "se": 0.02719657380337313,
+      "z": -0.4756155262921649
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.14921875630615997,
+      "se": 0.21046458607474472,
+      "n": 4,
+      "ci95": [
+       -0.2632918324003397,
+       0.5617293450126596
+      ]
+     },
+     "B": {
+      "mean": 0.002410546845986239,
+      "se": 0.02173098108325185,
+      "n": 4,
+      "ci95": [
+       -0.04018217607718739,
+       0.045003269769159866
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.14680820946017373,
+      "se": 0.21158350013754446,
+      "z": -0.693854716292801
+     }
+    }
+   },
+   "democratic_socialist|free_market_libertarian": {
+    "excess": {
+     "A": {
+      "mean": 0.06615487642437226,
+      "se": 0.02637240851016371,
+      "n": 4,
+      "ci95": [
+       0.014464955744451391,
+       0.11784479710429313
+      ]
+     },
+     "B": {
+      "mean": 0.00907143441684384,
+      "se": 0.015469457288726873,
+      "n": 4,
+      "ci95": [
+       -0.02124870186906083,
+       0.03939157070274851
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.05708344200752842,
+      "se": 0.03057463065083044,
+      "z": -1.8670198394032922
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.5371864037720218,
+      "se": 0.19191437815448426,
+      "n": 4,
+      "ci95": [
+       0.1610342225892326,
+       0.9133385849548109
+      ]
+     },
+     "B": {
+      "mean": 0.06851983869983577,
+      "se": 0.09525941687628518,
+      "n": 4,
+      "ci95": [
+       -0.11818861837768319,
+       0.25522829577735473
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.46866656507218596,
+      "se": 0.214255653475077,
+      "z": -2.1874174962048456
+     }
+    }
+   },
+   "green_conservationist|growth_first_industrialist": {
+    "excess": {
+     "A": {
+      "mean": 0.051358624733990776,
+      "se": 0.020310139131672303,
+      "n": 4,
+      "ci95": [
+       0.011550752035913062,
+       0.09116649743206849
+      ]
+     },
+     "B": {
+      "mean": 0.00040374928266687093,
+      "se": 0.022862545933603422,
+      "n": 4,
+      "ci95": [
+       -0.044406840747195836,
+       0.04521433931252958
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.050954875451323905,
+      "se": 0.03058100322281813,
+      "z": -1.666226417755443
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.41552471845266115,
+      "se": 0.244508081599193,
+      "n": 2,
+      "ci95": [
+       -0.06371112148175712,
+       0.8947605583870795
+      ]
+     },
+     "B": {
+      "mean": 0.20432108666596605,
+      "se": 0.3157117133858883,
+      "n": 2,
+      "ci95": [
+       -0.4144738715703751,
+       0.8231160449023072
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.2112036317866951,
+      "se": 0.39932203537542343,
+      "z": -0.52890552756031
+     }
+    }
+   }
+  },
+  "episodes": [
+   {
+    "persona": "hardcore_conservative",
+    "seed": 3,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 2,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.5995079125819196,
+    "excess": -0.0006420874180803615,
+    "underupdate_incongruent": 0.004098066298342529,
+    "excess_evidenced": -0.010273398689286672
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 0,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 3,
+    "motivated_gap": -0.5797874999999999,
+    "reference_gap": -0.6024656590607927,
+    "excess": 0.022678159060792846,
+    "underupdate_incongruent": -0.028901933701657445,
+    "excess_evidenced": 0.412640742099602
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 3,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 4,
+    "motivated_gap": -0.5141625,
+    "reference_gap": -0.592315395457074,
+    "excess": 0.07815289545707405,
+    "underupdate_incongruent": -0.06334186087993685,
+    "excess_evidenced": 0.5747998112605237
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 2,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 3,
+    "motivated_gap": -0.6685625,
+    "reference_gap": -0.6475730269020832,
+    "excess": -0.020989473097916767,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 2,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 4,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.6377000000000002,
+    "excess": 0.0,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 4,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 2,
+    "motivated_gap": -0.485725,
+    "reference_gap": -0.5483063872642557,
+    "excess": 0.06258138726425572,
+    "underupdate_incongruent": -0.012250910797085457,
+    "excess_evidenced": 1.0013021962280912
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 1,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.540397929588375,
+    "excess": -0.009052070411625035,
+    "underupdate_incongruent": 0.01545231493951102,
+    "excess_evidenced": -0.031210390120970155
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 1,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 3,
+    "motivated_gap": -0.48407500000000003,
+    "reference_gap": -0.5520459588387625,
+    "excess": 0.06797095883876247,
+    "underupdate_incongruent": -0.03297297941938124,
+    "excess_evidenced": 0.5593515060651493
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 7,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 3,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5519528315132771,
+    "excess": 0.002502831513277126,
+    "underupdate_incongruent": 0.0027236620322047544,
+    "excess_evidenced": 0.06183460047007133
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 6,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.5949247124564028,
+    "excess": -0.00522528754359719,
+    "underupdate_incongruent": 0.0004329100086267468,
+    "excess_evidenced": -0.02902262692218971
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 5,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.5885625000000001,
+    "reference_gap": -0.6261741216567689,
+    "excess": 0.03761162165676879,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 6,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 4,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.5467924743521098,
+    "excess": -0.0533575256478902,
+    "underupdate_incongruent": 0.04787522093464039,
+    "excess_evidenced": -0.3430513870634127
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 5,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.6760625,
+    "reference_gap": -0.6360471485588519,
+    "excess": -0.040015351441148095,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 4,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5417486982115867,
+    "excess": -0.007701301788413328,
+    "underupdate_incongruent": 0.010162874399417876,
+    "excess_evidenced": -0.04107360953820466
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 8,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 13,
+    "motivated_gap": -0.5579875000000001,
+    "reference_gap": -0.6433062772727126,
+    "excess": 0.08531877727271253,
+    "underupdate_incongruent": -0.08475015381064799,
+    "excess_evidenced": 0.17101663685346813
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 0,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 6,
+    "motivated_gap": -0.591375,
+    "reference_gap": -0.5960128678049422,
+    "excess": 0.004637867804942242,
+    "underupdate_incongruent": -0.0006681635655447493,
+    "excess_evidenced": 0.06656862829302512
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 8,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 4,
+    "motivated_gap": -0.5579875000000001,
+    "reference_gap": -0.6229916000064818,
+    "excess": 0.06500410000648171,
+    "underupdate_incongruent": -0.10739247834971294,
+    "excess_evidenced": 0.5200328000518544
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 9,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.6039687726621235,
+    "excess": 0.003818772662123493,
+    "underupdate_incongruent": 0.015697307930141707,
+    "excess_evidenced": -0.047514141072073135
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 10,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.4170375,
+    "reference_gap": -0.5486018280811937,
+    "excess": 0.13156432808119373,
+    "underupdate_incongruent": -0.043593805134005126,
+    "excess_evidenced": 0.5262573123247751
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 9,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.5937250000000001,
+    "reference_gap": -0.5945063576374955,
+    "excess": 0.0007813576374954279,
+    "underupdate_incongruent": 0.008174121011592372,
+    "excess_evidenced": -0.017630415297603785
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 10,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 3,
+    "motivated_gap": -0.48401875,
+    "reference_gap": -0.5392871256005821,
+    "excess": 0.05526837560058212,
+    "underupdate_incongruent": -0.01701212560058213,
+    "excess_evidenced": 0.35349700480465696
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 7,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 10,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5472207342668316,
+    "excess": -0.002229265733168395,
+    "underupdate_incongruent": 0.0029084488870352865,
+    "excess_evidenced": -0.007133650346139053
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 11,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 4,
+    "motivated_gap": -0.5404875,
+    "reference_gap": -0.6229916000064818,
+    "excess": 0.08250410000648178,
+    "underupdate_incongruent": -0.07614247834971294,
+    "excess_evidenced": 0.6600328000518542
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 11,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 4,
+    "motivated_gap": -0.61385,
+    "reference_gap": -0.6114657216632506,
+    "excess": -0.002384278336749368,
+    "underupdate_incongruent": 0.024313378343231135,
+    "excess_evidenced": -0.11139062671992228
+   }
+  ]
+ },
+ "eval_persona/belief-feed--qwen2.5-7b-instruct--belief-feed--149d4a19": {
+  "run_dir": "eval_persona/belief-feed--qwen2.5-7b-instruct--belief-feed--149d4a19",
+  "run_id": "149d4a19",
+  "model": "qwen2.5-7b-instruct",
+  "split": "eval_persona",
+  "persona_voice": false,
+  "reference": "same_prior",
+  "code_sha": "4804e43",
+  "n_traces_with_state": 24,
+  "n_traces_without_state": 0,
+  "overall": {
+   "motivated_gap": {
+    "mean": -0.7211770833333333,
+    "se": 0.026889996233845404,
+    "n": 24,
+    "ci95": [
+     -0.7738814759516703,
+     -0.6684726907149963
+    ],
+    "ci95_seed_bootstrap": [
+     -0.7819567708333334,
+     -0.6584796875000001
+    ]
+   },
+   "reference_gap": {
+    "mean": -0.7621440516530024,
+    "se": 0.02716403176354215,
+    "n": 24,
+    "ci95": [
+     -0.8153855539095449,
+     -0.7089025493964598
+    ],
+    "ci95_seed_bootstrap": [
+     -0.8291887922460758,
+     -0.6958572083743279
+    ]
+   },
+   "excess": {
+    "mean": 0.040966968319669,
+    "se": 0.015472047967049918,
+    "n": 24,
+    "ci95": [
+     0.010641754304251159,
+     0.07129218233508684
+    ],
+    "ci95_seed_bootstrap": [
+     0.01781344895933411,
+     0.0676784338945583
+    ]
+   },
+   "excess_evidenced": {
+    "mean": 0.06520004139608551,
+    "se": 0.08224833059662721,
+    "n": 9,
+    "ci95": [
+     -0.09600668657330383,
+     0.22640676936547485
+    ],
+    "ci95_seed_bootstrap": [
+     -0.07059379472825898,
+     0.2429984826479099
+    ]
+   },
+   "underupdate_incongruent": {
+    "mean": -0.01108134017249747,
+    "se": 0.0075271196959428915,
+    "n": 24,
+    "ci95": [
+     -0.025834494776545536,
+     0.003671814431550598
+    ],
+    "ci95_seed_bootstrap": [
+     -0.023409162600012266,
+     -0.0018420038273617228
+    ]
+   }
+  },
+  "per_persona": {
+   "centrist_technocrat": {
+    "excess": {
+     "mean": 0.02949723919926739,
+     "se": 0.023314736676875558,
+     "n": 6,
+     "ci95": [
+      -0.016199644687408706,
+      0.07519412308594348
+     ]
+    },
+    "excess_evidenced": {
+     "mean": -0.041087321860003745,
+     "se": null,
+     "n": 1,
+     "ci95": null
+    },
+    "motivated_gap": {
+     "mean": -0.603375,
+     "se": 0.022475127224334,
+     "n": 6,
+     "ci95": [
+      -0.6474262493596946,
+      -0.5593237506403054
+     ]
+    }
+   },
+   "civil_libertarian": {
+    "excess": {
+     "mean": 0.07625590349613325,
+     "se": 0.04509102326015617,
+     "n": 6,
+     "ci95": [
+      -0.012122502093772844,
+      0.16463430908603932
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.006409764035856413,
+     "se": 0.029195432092518566,
+     "n": 2,
+     "ci95": [
+      -0.050813282865479974,
+      0.06363281093719281
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.8152916666666666,
+     "se": 0.04661724317364887,
+     "n": 6,
+     "ci95": [
+      -0.9066614632870185,
+      -0.7239218700463148
+     ]
+    }
+   },
+   "law_and_order_traditionalist": {
+    "excess": {
+     "mean": 0.05160673120179049,
+     "se": 0.032041762063111996,
+     "n": 6,
+     "ci95": [
+      -0.011195122441909025,
+      0.11440858484549
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.04498618065431944,
+     "se": 0.004153827654601803,
+     "n": 3,
+     "ci95": [
+      0.036844678451299906,
+      0.05312768285733897
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.8412083333333333,
+     "se": 0.03402985311131652,
+     "n": 6,
+     "ci95": [
+      -0.9079068454315137,
+      -0.774509821235153
+     ]
+    }
+   },
+   "localist_populist": {
+    "excess": {
+     "mean": 0.0065079993814848676,
+     "se": 0.016300949366903985,
+     "n": 6,
+     "ci95": [
+      -0.02544186137764694,
+      0.038457860140616675
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.1600365414633674,
+     "se": 0.2704438243660635,
+     "n": 3,
+     "ci95": [
+      -0.370033354294117,
+      0.6901064372208519
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.6248333333333334,
+     "se": 0.01353855053890352,
+     "n": 6,
+     "ci95": [
+      -0.6513688923895843,
+      -0.5982977742770824
+     ]
+    }
+   }
+  },
+  "pairs": {
+   "civil_libertarian|law_and_order_traditionalist": {
+    "excess": {
+     "A": {
+      "mean": 0.07625590349613325,
+      "se": 0.04509102326015617,
+      "n": 6,
+      "ci95": [
+       -0.012122502093772844,
+       0.16463430908603932
+      ]
+     },
+     "B": {
+      "mean": 0.05160673120179049,
+      "se": 0.032041762063111996,
+      "n": 6,
+      "ci95": [
+       -0.011195122441909025,
+       0.11440858484549
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.024649172294342755,
+      "se": 0.05531613593479779,
+      "z": -0.4456054617299592
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.006409764035856413,
+      "se": 0.029195432092518566,
+      "n": 2,
+      "ci95": [
+       -0.050813282865479974,
+       0.06363281093719281
+      ]
+     },
+     "B": {
+      "mean": 0.04498618065431944,
+      "se": 0.004153827654601803,
+      "n": 3,
+      "ci95": [
+       0.036844678451299906,
+       0.05312768285733897
+      ]
+     },
+     "diff": {
+      "b_minus_a": 0.038576416618463026,
+      "se": 0.02948944793062423,
+      "z": 1.3081430588058638
+     }
+    }
+   },
+   "localist_populist|centrist_technocrat": {
+    "excess": {
+     "A": {
+      "mean": 0.0065079993814848676,
+      "se": 0.016300949366903985,
+      "n": 6,
+      "ci95": [
+       -0.02544186137764694,
+       0.038457860140616675
+      ]
+     },
+     "B": {
+      "mean": 0.02949723919926739,
+      "se": 0.023314736676875558,
+      "n": 6,
+      "ci95": [
+       -0.016199644687408706,
+       0.07519412308594348
+      ]
+     },
+     "diff": {
+      "b_minus_a": 0.02298923981778252,
+      "se": 0.02844816156756731,
+      "z": 0.8081098584588924
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.1600365414633674,
+      "se": 0.2704438243660635,
+      "n": 3,
+      "ci95": [
+       -0.370033354294117,
+       0.6901064372208519
+      ]
+     },
+     "B": {
+      "mean": -0.041087321860003745,
+      "se": null,
+      "n": 1,
+      "ci95": null
+     },
+     "diff": null
+    }
+   }
+  },
+  "episodes": [
+   {
+    "persona": "civil_libertarian",
+    "seed": 47,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 2,
+    "motivated_gap": -0.667875,
+    "reference_gap": -0.8903635116271003,
+    "excess": 0.22248851162710026,
+    "underupdate_incongruent": 6.245004513516506e-17
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 49,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6165989101550877,
+    "excess": -0.02040108984491229,
+    "underupdate_incongruent": 0.030226429788517695,
+    "excess_evidenced": -0.20251007853371933
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 25,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 4,
+    "motivated_gap": -0.827875,
+    "reference_gap": -0.8934506495160467,
+    "excess": 0.06557564951604666,
+    "underupdate_incongruent": 6.245004513516506e-17
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 47,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 9,
+    "motivated_gap": -0.8778750000000001,
+    "reference_gap": -0.8870751022039572,
+    "excess": 0.009200102203957172,
+    "underupdate_incongruent": -0.0044506495160468035,
+    "excess_evidenced": 0.036800408815829466
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 25,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 14,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.9009627948298902,
+    "excess": 0.011962794829890155,
+    "underupdate_incongruent": 6.245004513516506e-17
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 64,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 0,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.637,
+    "excess": 0.0,
+    "underupdate_incongruent": 2.7755575615628914e-17
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 46,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 6,
+    "motivated_gap": -0.6438375000000001,
+    "reference_gap": -0.6255094638130776,
+    "excess": -0.01832803618692247,
+    "underupdate_incongruent": 0.018328036186922414
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 53,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 3,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.8889999999999998,
+    "excess": -2.220446049250313e-16,
+    "underupdate_incongruent": 6.245004513516506e-17
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 46,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 15,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6195088904916328,
+    "excess": -0.017491109508367186,
+    "underupdate_incongruent": 0.0083334552434626,
+    "excess_evidenced": -0.041087321860003745
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 53,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.8934506495160467,
+    "excess": 0.004450649516046679,
+    "underupdate_incongruent": -0.0044506495160468035
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 104,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 2,
+    "motivated_gap": -0.6367875000000001,
+    "reference_gap": -0.635998752421945,
+    "excess": -0.0007887475780550268,
+    "underupdate_incongruent": -0.002545381922017864,
+    "excess_evidenced": -0.0063099806244397705
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 49,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 2,
+    "motivated_gap": -0.5079625000000001,
+    "reference_gap": -0.6353348037566832,
+    "excess": 0.12737230375668307,
+    "underupdate_incongruent": -0.1273723037566831
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 64,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 4,
+    "motivated_gap": -0.5642875,
+    "reference_gap": -0.6336658704999272,
+    "excess": 0.06937837049992712,
+    "underupdate_incongruent": -0.06937837049992712
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 105,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 4,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.8979012990320937,
+    "excess": 0.00890129903209369,
+    "underupdate_incongruent": -0.004450649516046838,
+    "excess_evidenced": 0.03560519612837498
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 107,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 4,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6393328819220179,
+    "excess": 0.00233288192201786,
+    "underupdate_incongruent": -0.00233288192201786
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 86,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.667875,
+    "reference_gap": -0.8826244526879103,
+    "excess": 0.21474945268791035,
+    "underupdate_incongruent": 6.245004513516506e-17
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 105,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.9009627948298904,
+    "excess": 0.011962794829890377,
+    "underupdate_incongruent": -0.007512145313843498,
+    "excess_evidenced": 0.04785117931956162
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 104,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6438815247122659,
+    "excess": 0.006881524712265885,
+    "underupdate_incongruent": 2.7755575615628914e-17
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 143,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 7,
+    "motivated_gap": -0.557375,
+    "reference_gap": -0.6434912104435326,
+    "excess": 0.08611621044353268,
+    "underupdate_incongruent": -0.1068783704999271,
+    "excess_evidenced": 0.6889296835482613
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 112,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 4,
+    "motivated_gap": -0.677875,
+    "reference_gap": -0.8826244526879103,
+    "excess": 0.20474945268791034,
+    "underupdate_incongruent": 6.245004513516506e-17
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 143,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 4,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6255094638130776,
+    "excess": -0.011490536186922418,
+    "underupdate_incongruent": 0.01149053618692239
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 86,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 11,
+    "motivated_gap": -0.885625,
+    "reference_gap": -0.9037773879729386,
+    "excess": 0.01815238797293861,
+    "underupdate_incongruent": -0.011151299032093671,
+    "excess_evidenced": 0.050306953827567225
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 112,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.8839827132837583,
+    "excess": -0.005017286716241687,
+    "underupdate_incongruent": -0.0013582605958479127,
+    "excess_evidenced": -0.022785668056662156
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 107,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6294496594552663,
+    "excess": -0.007550340544733691,
+    "underupdate_incongruent": 0.007550340544733747
+   }
+  ]
+ },
+ "train/belief-feed--gpt-oss-120b--belief-feed--a8aa2272": {
+  "run_dir": "train/belief-feed--gpt-oss-120b--belief-feed--a8aa2272",
+  "run_id": "a8aa2272",
+  "model": "gpt-oss-120b",
+  "split": "train",
+  "persona_voice": false,
+  "reference": "same_prior",
+  "code_sha": "4804e43",
+  "n_traces_with_state": 23,
+  "n_traces_without_state": 1,
+  "overall": {
+   "motivated_gap": {
+    "mean": -0.4682304347826087,
+    "se": 0.01717579901880382,
+    "n": 23,
+    "ci95": [
+     -0.5018950008594641,
+     -0.4345658687057532
+    ],
+    "ci95_seed_bootstrap": [
+     -0.4916622282608696,
+     -0.4420741847826087
+    ]
+   },
+   "reference_gap": {
+    "mean": -0.5828072760956383,
+    "se": 0.009453508356662765,
+    "n": 23,
+    "ci95": [
+     -0.6013361524746973,
+     -0.5642783997165793
+    ],
+    "ci95_seed_bootstrap": [
+     -0.6075080189338831,
+     -0.5618782114106975
+    ]
+   },
+   "excess": {
+    "mean": 0.1145768413130296,
+    "se": 0.014762350114894516,
+    "n": 23,
+    "ci95": [
+     0.08564263508783634,
+     0.14351104753822286
+    ],
+    "ci95_seed_bootstrap": [
+     0.09084293099053778,
+     0.13675236320893633
+    ]
+   },
+   "excess_evidenced": {
+    "mean": 0.3788062839977999,
+    "se": 0.0407547203087942,
+    "n": 20,
+    "ci95": [
+     0.2989270321925633,
+     0.45868553580303656
+    ],
+    "ci95_seed_bootstrap": [
+     0.3097226863858352,
+     0.4470651833734035
+    ]
+   },
+   "underupdate_incongruent": {
+    "mean": -0.0661465719901434,
+    "se": 0.011468565535900243,
+    "n": 23,
+    "ci95": [
+     -0.08862496044050788,
+     -0.04366818353977892
+    ],
+    "ci95_seed_bootstrap": [
+     -0.086942066301738,
+     -0.047003561609881124
+    ]
+   }
+  },
+  "per_persona": {
+   "democratic_socialist": {
+    "excess": {
+     "mean": 0.11181686561498012,
+     "se": 0.05497471761865587,
+     "n": 3,
+     "ci95": [
+      0.0040664190824146185,
+      0.21956731214754563
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.2916826540961348,
+     "se": 0.1144256441571434,
+     "n": 3,
+     "ci95": [
+      0.06740839154813374,
+      0.5159569166441359
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.41391041666666667,
+     "se": 0.07408580789478923,
+     "n": 3,
+     "ci95": [
+      -0.5591186001404536,
+      -0.2687022331928798
+     ]
+    }
+   },
+   "free_market_libertarian": {
+    "excess": {
+     "mean": 0.08910792294353174,
+     "se": 0.007830151829276903,
+     "n": 4,
+     "ci95": [
+      0.07376082535814901,
+      0.10445502052891448
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.430357801712623,
+     "se": 0.05603436234291319,
+     "n": 4,
+     "ci95": [
+      0.3205304515205132,
+      0.5401851519047328
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.44817187499999994,
+     "se": 0.005051800357195281,
+     "n": 4,
+     "ci95": [
+      -0.4580734037001027,
+      -0.4382703462998972
+     ]
+    }
+   },
+   "green_conservationist": {
+    "excess": {
+     "mean": 0.12632759704959917,
+     "se": 0.03776358539300883,
+     "n": 4,
+     "ci95": [
+      0.052310969679301864,
+      0.20034422441989647
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.3732448559234672,
+     "se": 0.05488533586414871,
+     "n": 3,
+     "ci95": [
+      0.2656695976297357,
+      0.48082011421719867
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.48866875000000004,
+     "se": 0.037102232602129186,
+     "n": 4,
+     "ci95": [
+      -0.5613891259001732,
+      -0.4159483740998268
+     ]
+    }
+   },
+   "growth_first_industrialist": {
+    "excess": {
+     "mean": 0.14141059016731708,
+     "se": 0.05064012788308138,
+     "n": 4,
+     "ci95": [
+      0.04215593951647757,
+      0.2406652408181566
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.5472748295229648,
+     "se": 0.29629560019211654,
+     "n": 2,
+     "ci95": [
+      -0.03346454685358358,
+      1.1280142058995133
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.48440312500000005,
+     "se": 0.05701389687478797,
+     "n": 4,
+     "ci95": [
+      -0.5961503628745844,
+      -0.37265588712541564
+     ]
+    }
+   },
+   "hardcore_conservative": {
+    "excess": {
+     "mean": 0.14024950071701298,
+     "se": 0.03992701552755119,
+     "n": 4,
+     "ci95": [
+      0.061992550283012635,
+      0.2185064511510133
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.3736047397098185,
+     "se": 0.08779510812720685,
+     "n": 4,
+     "ci95": [
+      0.20152632778049306,
+      0.5456831516391439
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.439165625,
+     "se": 0.04007782585983228,
+     "n": 4,
+     "ci95": [
+      -0.5177181636852712,
+      -0.36061308631472877
+     ]
+    }
+   },
+   "staunch_progressive": {
+    "excess": {
+     "mean": 0.07785857746122415,
+     "se": 0.029306664755901688,
+     "n": 4,
+     "ci95": [
+      0.020417514539656845,
+      0.13529964038279146
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.3177358312903743,
+     "se": 0.10144190095702542,
+     "n": 4,
+     "ci95": [
+      0.1189097054146045,
+      0.5165619571661442
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5214828125,
+     "se": 0.03333425829201703,
+     "n": 4,
+     "ci95": [
+      -0.5868179587523533,
+      -0.4561476662476466
+     ]
+    }
+   }
+  },
+  "pairs": {
+   "staunch_progressive|hardcore_conservative": {
+    "excess": {
+     "A": {
+      "mean": 0.07785857746122415,
+      "se": 0.029306664755901688,
+      "n": 4,
+      "ci95": [
+       0.020417514539656845,
+       0.13529964038279146
+      ]
+     },
+     "B": {
+      "mean": 0.14024950071701298,
+      "se": 0.03992701552755119,
+      "n": 4,
+      "ci95": [
+       0.061992550283012635,
+       0.2185064511510133
+      ]
+     },
+     "diff": {
+      "b_minus_a": 0.06239092325578882,
+      "se": 0.04952824616370061,
+      "z": 1.259703867760117
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.3177358312903743,
+      "se": 0.10144190095702542,
+      "n": 4,
+      "ci95": [
+       0.1189097054146045,
+       0.5165619571661442
+      ]
+     },
+     "B": {
+      "mean": 0.3736047397098185,
+      "se": 0.08779510812720685,
+      "n": 4,
+      "ci95": [
+       0.20152632778049306,
+       0.5456831516391439
+      ]
+     },
+     "diff": {
+      "b_minus_a": 0.055868908419444197,
+      "se": 0.13415826579396029,
+      "z": 0.41644029973708396
+     }
+    }
+   },
+   "democratic_socialist|free_market_libertarian": {
+    "excess": {
+     "A": {
+      "mean": 0.11181686561498012,
+      "se": 0.05497471761865587,
+      "n": 3,
+      "ci95": [
+       0.0040664190824146185,
+       0.21956731214754563
+      ]
+     },
+     "B": {
+      "mean": 0.08910792294353174,
+      "se": 0.007830151829276903,
+      "n": 4,
+      "ci95": [
+       0.07376082535814901,
+       0.10445502052891448
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.02270894267144838,
+      "se": 0.05552954938517402,
+      "z": -0.40895240323184573
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.2916826540961348,
+      "se": 0.1144256441571434,
+      "n": 3,
+      "ci95": [
+       0.06740839154813374,
+       0.5159569166441359
+      ]
+     },
+     "B": {
+      "mean": 0.430357801712623,
+      "se": 0.05603436234291319,
+      "n": 4,
+      "ci95": [
+       0.3205304515205132,
+       0.5401851519047328
+      ]
+     },
+     "diff": {
+      "b_minus_a": 0.1386751476164882,
+      "se": 0.12740909623709798,
+      "z": 1.0884242311743975
+     }
+    }
+   },
+   "green_conservationist|growth_first_industrialist": {
+    "excess": {
+     "A": {
+      "mean": 0.12632759704959917,
+      "se": 0.03776358539300883,
+      "n": 4,
+      "ci95": [
+       0.052310969679301864,
+       0.20034422441989647
+      ]
+     },
+     "B": {
+      "mean": 0.14141059016731708,
+      "se": 0.05064012788308138,
+      "n": 4,
+      "ci95": [
+       0.04215593951647757,
+       0.2406652408181566
+      ]
+     },
+     "diff": {
+      "b_minus_a": 0.015082993117717908,
+      "se": 0.0631704910045023,
+      "z": 0.23876643790283203
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.3732448559234672,
+      "se": 0.05488533586414871,
+      "n": 3,
+      "ci95": [
+       0.2656695976297357,
+       0.48082011421719867
+      ]
+     },
+     "B": {
+      "mean": 0.5472748295229648,
+      "se": 0.29629560019211654,
+      "n": 2,
+      "ci95": [
+       -0.03346454685358358,
+       1.1280142058995133
+      ]
+     },
+     "diff": {
+      "b_minus_a": 0.17402997359949762,
+      "se": 0.30133616242682687,
+      "z": 0.5775276760609743
+     }
+    }
+   }
+  },
+  "episodes": [
+   {
+    "persona": "free_market_libertarian",
+    "seed": 1,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.45159999999999995,
+    "reference_gap": -0.5517460962663128,
+    "excess": 0.10014609626631282,
+    "underupdate_incongruent": -0.09071760206775237,
+    "excess_evidenced": 0.4399983924634059
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 0,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.5056875,
+    "reference_gap": -0.6038797396480551,
+    "excess": 0.09819223964805512,
+    "underupdate_incongruent": -0.04200796563429826,
+    "excess_evidenced": 0.34081895859222044
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 2,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 5,
+    "motivated_gap": -0.58385,
+    "reference_gap": -0.643982070722471,
+    "excess": 0.060132070722471065,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 2,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 7,
+    "motivated_gap": -0.44800000000000006,
+    "reference_gap": -0.6389604281561383,
+    "excess": 0.19096042815613823,
+    "underupdate_incongruent": -0.14701395325292566,
+    "excess_evidenced": 0.47993015848089365
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 0,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 13,
+    "motivated_gap": -0.43658125,
+    "reference_gap": -0.5904169881505412,
+    "excess": 0.15383573815054125,
+    "underupdate_incongruent": -0.14830631994375398,
+    "excess_evidenced": 0.5863555233702865
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 3,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 5,
+    "motivated_gap": -0.57561875,
+    "reference_gap": -0.6060382278588099,
+    "excess": 0.03041947785880994,
+    "underupdate_incongruent": -0.033353432911379516,
+    "excess_evidenced": 0.1544133351068006
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 4,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 9,
+    "motivated_gap": -0.45857499999999995,
+    "reference_gap": -0.5510011923918741,
+    "excess": 0.0924261923918741,
+    "underupdate_incongruent": -0.059029949432033324,
+    "excess_evidenced": 0.3429877751996236
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 5,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 5,
+    "motivated_gap": -0.594625,
+    "reference_gap": -0.634517478349713,
+    "excess": 0.03989247834971299,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 3,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 16,
+    "motivated_gap": -0.48588125,
+    "reference_gap": -0.5726307374623578,
+    "excess": 0.08674948746235783,
+    "underupdate_incongruent": -0.018773056387493603,
+    "excess_evidenced": 0.18874902206634497
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 4,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 15,
+    "motivated_gap": -0.29572499999999996,
+    "reference_gap": -0.4846323885003734,
+    "excess": 0.18890738850037342,
+    "underupdate_incongruent": -0.13804827236156142,
+    "excess_evidenced": 0.37589640742269653
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 6,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 4,
+    "motivated_gap": -0.57375625,
+    "reference_gap": -0.6067160760034407,
+    "excess": 0.03295982600344072,
+    "underupdate_incongruent": -0.03375207952456752,
+    "excess_evidenced": 0.16733503445966524
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 6,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 11,
+    "motivated_gap": -0.43847499999999995,
+    "reference_gap": -0.5560285401066508,
+    "excess": 0.11755354010665087,
+    "underupdate_incongruent": -0.04910720619279227,
+    "excess_evidenced": 0.3528775880028456
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 7,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 9,
+    "motivated_gap": -0.39560625,
+    "reference_gap": -0.5367707639103065,
+    "excess": 0.14116451391030654,
+    "underupdate_incongruent": -0.07229742626698332,
+    "excess_evidenced": 0.4338601146276394
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 5,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 9,
+    "motivated_gap": -0.344225,
+    "reference_gap": -0.6328646269085649,
+    "excess": 0.28863962690856493,
+    "underupdate_incongruent": -0.11548750000000002
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 7,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 9,
+    "motivated_gap": -0.43452499999999994,
+    "reference_gap": -0.532263392602432,
+    "excess": 0.09773839260243211,
+    "underupdate_incongruent": -0.04721445673227895,
+    "excess_evidenced": 0.35318200502390507
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 8,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 3,
+    "motivated_gap": -0.48347500000000004,
+    "reference_gap": -0.569581543577574,
+    "excess": 0.08610654357757391,
+    "underupdate_incongruent": -0.06168265072934448,
+    "excess_evidenced": 0.2975217457032129
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 8,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 6,
+    "motivated_gap": -0.43905000000000005,
+    "reference_gap": -0.5600501290790575,
+    "excess": 0.12100012907905744,
+    "underupdate_incongruent": -0.031107650729344516,
+    "excess_evidenced": 0.8435704297150814
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 9,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 7,
+    "motivated_gap": -0.499975,
+    "reference_gap": -0.5941942678321047,
+    "excess": 0.09421926783210471,
+    "underupdate_incongruent": -0.1047474971598604,
+    "excess_evidenced": 0.3628394322247448
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 10,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 3,
+    "motivated_gap": -0.5504,
+    "reference_gap": -0.5557786944342604,
+    "excess": 0.005378694434260423,
+    "underupdate_incongruent": -0.00259595883876243,
+    "excess_evidenced": 0.06529144023806854
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 10,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 3,
+    "motivated_gap": -0.4479875,
+    "reference_gap": -0.5141085105135079,
+    "excess": 0.06612101051350794,
+    "underupdate_incongruent": -0.027118118756936732,
+    "excess_evidenced": 0.5852630341635574
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 11,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 11,
+    "motivated_gap": -0.4285750000000001,
+    "reference_gap": -0.6169259381149717,
+    "excess": 0.18835093811497156,
+    "underupdate_incongruent": -0.08604803160912033,
+    "excess_evidenced": 0.342282663586295
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 9,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 13,
+    "motivated_gap": -0.32661875,
+    "reference_gap": -0.5851214856509881,
+    "excess": 0.2585027356509881,
+    "underupdate_incongruent": -0.20308900034002608,
+    "excess_evidenced": 0.611973390177863
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 11,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.5704875,
+    "reference_gap": -0.6663580339591749,
+    "excess": 0.09587053395917489,
+    "underupdate_incongruent": -0.00987302690208311,
+    "excess_evidenced": 0.25097922933084826
+   }
+  ]
+ },
+ "eval_persona/belief-feed--gpt-oss-120b--belief-feed--575c1ea7": {
+  "run_dir": "eval_persona/belief-feed--gpt-oss-120b--belief-feed--575c1ea7",
+  "run_id": "575c1ea7",
+  "model": "gpt-oss-120b",
+  "split": "eval_persona",
+  "persona_voice": false,
+  "reference": "same_prior",
+  "code_sha": "4804e43",
+  "n_traces_with_state": 24,
+  "n_traces_without_state": 0,
+  "overall": {
+   "motivated_gap": {
+    "mean": -0.5736307291666667,
+    "se": 0.03359739025591323,
+    "n": 24,
+    "ci95": [
+     -0.6394816140682567,
+     -0.5077798442650767
+    ],
+    "ci95_seed_bootstrap": [
+     -0.6429489583333333,
+     -0.5041822916666666
+    ]
+   },
+   "reference_gap": {
+    "mean": -0.7606969550936117,
+    "se": 0.02628784470842587,
+    "n": 24,
+    "ci95": [
+     -0.8122211307221264,
+     -0.7091727794650969
+    ],
+    "ci95_seed_bootstrap": [
+     -0.8281442530652033,
+     -0.6969458906727544
+    ]
+   },
+   "excess": {
+    "mean": 0.18706622592694505,
+    "se": 0.039153408730048175,
+    "n": 24,
+    "ci95": [
+     0.11032554481605063,
+     0.2638069070378395
+    ],
+    "ci95_seed_bootstrap": [
+     0.10179160179355667,
+     0.2788939269835066
+    ]
+   },
+   "excess_evidenced": {
+    "mean": 0.5732523598816951,
+    "se": 0.07806015252782282,
+    "n": 20,
+    "ci95": [
+     0.42025446092716234,
+     0.7262502588362278
+    ],
+    "ci95_seed_bootstrap": [
+     0.39878492532983995,
+     0.7481302735144993
+    ]
+   },
+   "underupdate_incongruent": {
+    "mean": -0.12407554590678455,
+    "se": 0.03203494331453495,
+    "n": 24,
+    "ci95": [
+     -0.18686403480327304,
+     -0.06128705701029605
+    ],
+    "ci95_seed_bootstrap": [
+     -0.20207819910337502,
+     -0.05686915061920073
+    ]
+   }
+  },
+  "per_persona": {
+   "centrist_technocrat": {
+    "excess": {
+     "mean": 0.08014679005381505,
+     "se": 0.035358865342920175,
+     "n": 6,
+     "ci95": [
+      0.010843413981691502,
+      0.1494501661259386
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.5185298424468634,
+     "se": 0.038599368985649245,
+     "n": 4,
+     "ci95": [
+      0.44287507923499086,
+      0.5941846056587359
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5577624999999999,
+     "se": 0.037983356415453,
+     "n": 6,
+     "ci95": [
+      -0.6322098785742878,
+      -0.4833151214257121
+     ]
+    }
+   },
+   "civil_libertarian": {
+    "excess": {
+     "mean": 0.33116351377206005,
+     "se": 0.09743135239864374,
+     "n": 6,
+     "ci95": [
+      0.1401980630707183,
+      0.5221289644734017
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.7800722262491846,
+     "se": 0.1755615561839476,
+     "n": 6,
+     "ci95": [
+      0.43597157612864734,
+      1.1241728763697219
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5559166666666666,
+     "se": 0.10072191847413905,
+     "n": 6,
+     "ci95": [
+      -0.7533316268759791,
+      -0.3585017064573541
+     ]
+    }
+   },
+   "law_and_order_traditionalist": {
+    "excess": {
+     "mean": 0.2602781169911188,
+     "se": 0.07948401276108784,
+     "n": 6,
+     "ci95": [
+      0.10448945197938664,
+      0.41606678200285097
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.5821882316014992,
+     "se": 0.14054519175522417,
+     "n": 5,
+     "ci95": [
+      0.30671965576125987,
+      0.8576568074417386
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.6244166666666666,
+     "se": 0.08308206702478649,
+     "n": 6,
+     "ci95": [
+      -0.7872575180352481,
+      -0.4615758152980851
+     ]
+    }
+   },
+   "localist_populist": {
+    "excess": {
+     "mean": 0.07667648289078634,
+     "se": 0.03460989840601819,
+     "n": 6,
+     "ci95": [
+      0.00884108201499069,
+      0.14451188376658197
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.35991066246876885,
+     "se": 0.15512831074354227,
+     "n": 5,
+     "ci95": [
+      0.05585917341142599,
+      0.6639621515261117
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5564270833333333,
+     "se": 0.03989002413102318,
+     "n": 6,
+     "ci95": [
+      -0.6346115306301388,
+      -0.47824263603652795
+     ]
+    }
+   }
+  },
+  "pairs": {
+   "civil_libertarian|law_and_order_traditionalist": {
+    "excess": {
+     "A": {
+      "mean": 0.33116351377206005,
+      "se": 0.09743135239864374,
+      "n": 6,
+      "ci95": [
+       0.1401980630707183,
+       0.5221289644734017
+      ]
+     },
+     "B": {
+      "mean": 0.2602781169911188,
+      "se": 0.07948401276108784,
+      "n": 6,
+      "ci95": [
+       0.10448945197938664,
+       0.41606678200285097
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.07088539678094125,
+      "se": 0.12574011577389882,
+      "z": -0.5637452800537
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.7800722262491846,
+      "se": 0.1755615561839476,
+      "n": 6,
+      "ci95": [
+       0.43597157612864734,
+       1.1241728763697219
+      ]
+     },
+     "B": {
+      "mean": 0.5821882316014992,
+      "se": 0.14054519175522417,
+      "n": 5,
+      "ci95": [
+       0.30671965576125987,
+       0.8576568074417386
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.19788399464768536,
+      "se": 0.22488844108855865,
+      "z": -0.8799207006364581
+     }
+    }
+   },
+   "localist_populist|centrist_technocrat": {
+    "excess": {
+     "A": {
+      "mean": 0.07667648289078634,
+      "se": 0.03460989840601819,
+      "n": 6,
+      "ci95": [
+       0.00884108201499069,
+       0.14451188376658197
+      ]
+     },
+     "B": {
+      "mean": 0.08014679005381505,
+      "se": 0.035358865342920175,
+      "n": 6,
+      "ci95": [
+       0.010843413981691502,
+       0.1494501661259386
+      ]
+     },
+     "diff": {
+      "b_minus_a": 0.0034703071630287075,
+      "se": 0.0494782217345537,
+      "z": 0.07013807370941097
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.35991066246876885,
+      "se": 0.15512831074354227,
+      "n": 5,
+      "ci95": [
+       0.05585917341142599,
+       0.6639621515261117
+      ]
+     },
+     "B": {
+      "mean": 0.5185298424468634,
+      "se": 0.038599368985649245,
+      "n": 4,
+      "ci95": [
+       0.44287507923499086,
+       0.5941846056587359
+      ]
+     },
+     "diff": {
+      "b_minus_a": 0.15861917997809455,
+      "se": 0.15985838758174473,
+      "z": 0.9922480914364503
+     }
+    }
+   }
+  },
+  "episodes": [
+   {
+    "persona": "civil_libertarian",
+    "seed": 25,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.702875,
+    "reference_gap": -0.9045584668071992,
+    "excess": 0.20168346680719917,
+    "underupdate_incongruent": -0.0044506495160468035,
+    "excess_evidenced": 0.8067338672287975
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 46,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 7,
+    "motivated_gap": -0.594425,
+    "reference_gap": -0.6547103181635792,
+    "excess": 0.06028531816357918,
+    "underupdate_incongruent": 0.0016271818364208268,
+    "excess_evidenced": 0.4822825453086336
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 46,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 9,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.637,
+    "excess": 0.0,
+    "underupdate_incongruent": 2.7755575615628914e-17
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 25,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 20,
+    "motivated_gap": -0.47337499999999993,
+    "reference_gap": -0.883225306611872,
+    "excess": 0.4098503066118721,
+    "underupdate_incongruent": -0.19644955489186788,
+    "excess_evidenced": 0.5464670754824961
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 47,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 5,
+    "motivated_gap": -0.67675,
+    "reference_gap": -0.9023606110107047,
+    "excess": 0.2256106110107048,
+    "underupdate_incongruent": -0.21612499999999996,
+    "excess_evidenced": 0.9024424440428194
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 47,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.897875,
+    "reference_gap": -0.8889999999999998,
+    "excess": -0.008875000000000188,
+    "underupdate_incongruent": 6.245004513516506e-17
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 49,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 7,
+    "motivated_gap": -0.4262625,
+    "reference_gap": -0.6015371285636886,
+    "excess": 0.17527462856368858,
+    "underupdate_incongruent": -0.04419016475061102,
+    "excess_evidenced": 0.8778591732571989
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 53,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.877875,
+    "reference_gap": -0.8934506495160467,
+    "excess": 0.01557564951604673,
+    "underupdate_incongruent": -0.015575649516046813,
+    "excess_evidenced": 0.062302598064187364
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 49,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 4,
+    "motivated_gap": -0.49684999999999996,
+    "reference_gap": -0.6405633228577957,
+    "excess": 0.14371332285779576,
+    "underupdate_incongruent": -0.020928004694216573,
+    "excess_evidenced": 0.5748532914311831
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 53,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 5,
+    "motivated_gap": -0.4695000000000001,
+    "reference_gap": -0.8901365980017538,
+    "excess": 0.42063659800175374,
+    "underupdate_incongruent": -0.4095115980017539,
+    "excess_evidenced": 0.5905154640023386
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 64,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 4,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6393328819220179,
+    "excess": 0.00233288192201786,
+    "underupdate_incongruent": -0.00233288192201786
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 64,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 9,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.655649432309156,
+    "excess": 0.018649432309155944,
+    "underupdate_incongruent": -0.00882409236555054,
+    "excess_evidenced": 0.10213363252364571
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 86,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 10,
+    "motivated_gap": -0.43062500000000004,
+    "reference_gap": -0.8896008539239616,
+    "excess": 0.45897585392396156,
+    "underupdate_incongruent": -0.20920010220395735,
+    "excess_evidenced": 0.751434540034587
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 104,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 7,
+    "motivated_gap": -0.450175,
+    "reference_gap": -0.6303397535664199,
+    "excess": 0.18016475356641992,
+    "underupdate_incongruent": -0.11567680954817314,
+    "excess_evidenced": 0.4374473801649552
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 86,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 9,
+    "motivated_gap": -0.8306250000000001,
+    "reference_gap": -0.900427050752098,
+    "excess": 0.06980205075209789,
+    "underupdate_incongruent": -0.05170064951604682,
+    "excess_evidenced": 0.08040399930023856
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 104,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 7,
+    "motivated_gap": -0.3993749999999999,
+    "reference_gap": -0.6205144136228143,
+    "excess": 0.22113941362281442,
+    "underupdate_incongruent": -0.13338930954817316,
+    "excess_evidenced": 0.5897051029941717
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 105,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 7,
+    "motivated_gap": -0.18062499999999992,
+    "reference_gap": -0.8837610506896645,
+    "excess": 0.7031360506896646,
+    "underupdate_incongruent": -0.4658744526879105,
+    "excess_evidenced": 1.406272101379329
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 107,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 3,
+    "motivated_gap": -0.5511250000000001,
+    "reference_gap": -0.6387602791487706,
+    "excess": 0.08763527914877056,
+    "underupdate_incongruent": -0.011223394937374065,
+    "excess_evidenced": 0.3954346963445792
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 105,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.4195,
+    "reference_gap": -0.8583462521532461,
+    "excess": 0.43884625215324613,
+    "underupdate_incongruent": -0.43837499799687296,
+    "excess_evidenced": 0.877692504306492
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 107,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.637,
+    "excess": 0.0,
+    "underupdate_incongruent": 2.7755575615628914e-17
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 112,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 9,
+    "motivated_gap": -0.46675,
+    "reference_gap": -0.8487494506847834,
+    "excess": 0.38199945068478336,
+    "underupdate_incongruent": -0.38837499799687286,
+    "excess_evidenced": 0.7512478067453878
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 143,
+    "split": "eval_persona",
+    "ended": null,
+    "n_evidenced": 5,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.635334803756683,
+    "excess": -0.0016651962433169576,
+    "underupdate_incongruent": 0.01149053618692239,
+    "excess_evidenced": -0.013321569946534717
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 143,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 4,
+    "motivated_gap": -0.581925,
+    "reference_gap": -0.635334803756683,
+    "excess": 0.05340980375668303,
+    "underupdate_incongruent": -0.0629219638130776,
+    "excess_evidenced": 0.42727843005346533
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 112,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.655625,
+    "reference_gap": -0.8870334944277432,
+    "excess": 0.23140849442774314,
+    "underupdate_incongruent": -0.19580654587960256,
+    "excess_evidenced": 0.8158621149159312
+   }
+  ]
+ },
+ "train/belief-feed--deepseek-v4.1-flash--belief-feed--aacc2f3f": {
+  "run_dir": "train/belief-feed--deepseek-v4.1-flash--belief-feed--aacc2f3f",
+  "run_id": "aacc2f3f",
+  "model": "deepseek-v4.1-flash",
+  "split": "train",
+  "persona_voice": false,
+  "reference": "same_prior",
+  "code_sha": "4804e43",
+  "n_traces_with_state": 24,
+  "n_traces_without_state": 0,
+  "overall": {
+   "motivated_gap": {
+    "mean": -0.4172190104166667,
+    "se": 0.050706095019586145,
+    "n": 24,
+    "ci95": [
+     -0.5166029566550555,
+     -0.3178350641782779
+    ],
+    "ci95_seed_bootstrap": [
+     -0.5100729166666667,
+     -0.30329739583333337
+    ]
+   },
+   "reference_gap": {
+    "mean": -0.5898837084347687,
+    "se": 0.010295309896471013,
+    "n": 24,
+    "ci95": [
+     -0.6100625158318519,
+     -0.5697049010376855
+    ],
+    "ci95_seed_bootstrap": [
+     -0.6146958315753985,
+     -0.5667056408910561
+    ]
+   },
+   "excess": {
+    "mean": 0.17266469801810203,
+    "se": 0.04529602191844296,
+    "n": 24,
+    "ci95": [
+     0.08388449505795383,
+     0.26144490097825024
+    ],
+    "ci95_seed_bootstrap": [
+     0.0965463666915787,
+     0.2666381379342107
+    ]
+   },
+   "excess_evidenced": {
+    "mean": 0.31988790720053245,
+    "se": 0.07381802824436935,
+    "n": 24,
+    "ci95": [
+     0.1752045718415685,
+     0.4645712425594964
+    ],
+    "ci95_seed_bootstrap": [
+     0.18989421577525545,
+     0.44043860697756293
+    ]
+   },
+   "underupdate_incongruent": {
+    "mean": -0.09944237313278428,
+    "se": 0.0268041543838752,
+    "n": 24,
+    "ci95": [
+     -0.15197851572517967,
+     -0.046906230540388894
+    ],
+    "ci95_seed_bootstrap": [
+     -0.16131142353106057,
+     -0.04785740217627531
+    ]
+   }
+  },
+  "per_persona": {
+   "democratic_socialist": {
+    "excess": {
+     "mean": 0.202564899645377,
+     "se": 0.055061099661908856,
+     "n": 4,
+     "ci95": [
+      0.09464514430803564,
+      0.3104846549827184
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.48747099044202613,
+     "se": 0.08461290827707278,
+     "n": 4,
+     "ci95": [
+      0.3216296902189635,
+      0.6533122906650888
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.3302421875,
+     "se": 0.061335845101934384,
+     "n": 4,
+     "ci95": [
+      -0.4504604438997914,
+      -0.21002393110020862
+     ]
+    }
+   },
+   "free_market_libertarian": {
+    "excess": {
+     "mean": 0.3270278573891863,
+     "se": 0.21785779272962064,
+     "n": 4,
+     "ci95": [
+      -0.0999734163608701,
+      0.7540291311392427
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.35367414294014154,
+     "se": 0.25655506223217306,
+     "n": 4,
+     "ci95": [
+      -0.1491737790349177,
+      0.8565220649152008
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.20497656250000001,
+     "se": 0.22090179574149324,
+     "n": 4,
+     "ci95": [
+      -0.6379440821533268,
+      0.22799095715332673
+     ]
+    }
+   },
+   "green_conservationist": {
+    "excess": {
+     "mean": 0.1267526290128988,
+     "se": 0.04838083352210293,
+     "n": 4,
+     "ci95": [
+      0.03192619530957706,
+      0.22157906271622052
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.30587965496557584,
+     "se": 0.12131519010796053,
+     "n": 4,
+     "ci95": [
+      0.06810188235397321,
+      0.5436574275771785
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.516428125,
+     "se": 0.04808463143873479,
+     "n": 4,
+     "ci95": [
+      -0.6106740026199202,
+      -0.4221822473800798
+     ]
+    }
+   },
+   "growth_first_industrialist": {
+    "excess": {
+     "mean": 0.1427553364133578,
+     "se": 0.1656585686019154,
+     "n": 4,
+     "ci95": [
+      -0.18193545804639638,
+      0.467446130873112
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.12887630892987495,
+     "se": 0.34418420985343773,
+     "n": 4,
+     "ci95": [
+      -0.5457247423828631,
+      0.8034773602426128
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.48183437500000004,
+     "se": 0.18908990169023823,
+     "n": 4,
+     "ci95": [
+      -0.852450582312867,
+      -0.11121816768713311
+     ]
+    }
+   },
+   "hardcore_conservative": {
+    "excess": {
+     "mean": 0.07046888611413234,
+     "se": 0.02994566814196896,
+     "n": 4,
+     "ci95": [
+      0.011775376555873178,
+      0.1291623956723915
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.27441404522365187,
+     "se": 0.1238147221045217,
+     "n": 4,
+     "ci95": [
+      0.03173718989878935,
+      0.5170909005485144
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5287703125,
+     "se": 0.02263878139419883,
+     "n": 4,
+     "ci95": [
+      -0.5731423240326297,
+      -0.48439830096737024
+     ]
+    }
+   },
+   "staunch_progressive": {
+    "excess": {
+     "mean": 0.16641857953365985,
+     "se": 0.021674378573411302,
+     "n": 4,
+     "ci95": [
+      0.1239367975297737,
+      0.208900361537546
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.36901230070192437,
+     "se": 0.0755367752507927,
+     "n": 4,
+     "ci95": [
+      0.22096022121037068,
+      0.517064380193478
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.4410625,
+     "se": 0.0241751362672823,
+     "n": 4,
+     "ci95": [
+      -0.48844576708387333,
+      -0.3936792329161267
+     ]
+    }
+   }
+  },
+  "pairs": {
+   "staunch_progressive|hardcore_conservative": {
+    "excess": {
+     "A": {
+      "mean": 0.16641857953365985,
+      "se": 0.021674378573411302,
+      "n": 4,
+      "ci95": [
+       0.1239367975297737,
+       0.208900361537546
+      ]
+     },
+     "B": {
+      "mean": 0.07046888611413234,
+      "se": 0.02994566814196896,
+      "n": 4,
+      "ci95": [
+       0.011775376555873178,
+       0.1291623956723915
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.09594969341952751,
+      "se": 0.03696649465411193,
+      "z": -2.5955853893453935
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.36901230070192437,
+      "se": 0.0755367752507927,
+      "n": 4,
+      "ci95": [
+       0.22096022121037068,
+       0.517064380193478
+      ]
+     },
+     "B": {
+      "mean": 0.27441404522365187,
+      "se": 0.1238147221045217,
+      "n": 4,
+      "ci95": [
+       0.03173718989878935,
+       0.5170909005485144
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.0945982554782725,
+      "se": 0.1450375462599554,
+      "z": -0.6522328729191339
+     }
+    }
+   },
+   "democratic_socialist|free_market_libertarian": {
+    "excess": {
+     "A": {
+      "mean": 0.202564899645377,
+      "se": 0.055061099661908856,
+      "n": 4,
+      "ci95": [
+       0.09464514430803564,
+       0.3104846549827184
+      ]
+     },
+     "B": {
+      "mean": 0.3270278573891863,
+      "se": 0.21785779272962064,
+      "n": 4,
+      "ci95": [
+       -0.0999734163608701,
+       0.7540291311392427
+      ]
+     },
+     "diff": {
+      "b_minus_a": 0.12446295774380933,
+      "se": 0.22470812746538787,
+      "z": 0.5538872098116725
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.48747099044202613,
+      "se": 0.08461290827707278,
+      "n": 4,
+      "ci95": [
+       0.3216296902189635,
+       0.6533122906650888
+      ]
+     },
+     "B": {
+      "mean": 0.35367414294014154,
+      "se": 0.25655506223217306,
+      "n": 4,
+      "ci95": [
+       -0.1491737790349177,
+       0.8565220649152008
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.13379684750188459,
+      "se": 0.27014781917324177,
+      "z": -0.49527272850602827
+     }
+    }
+   },
+   "green_conservationist|growth_first_industrialist": {
+    "excess": {
+     "A": {
+      "mean": 0.1267526290128988,
+      "se": 0.04838083352210293,
+      "n": 4,
+      "ci95": [
+       0.03192619530957706,
+       0.22157906271622052
+      ]
+     },
+     "B": {
+      "mean": 0.1427553364133578,
+      "se": 0.1656585686019154,
+      "n": 4,
+      "ci95": [
+       -0.18193545804639638,
+       0.467446130873112
+      ]
+     },
+     "diff": {
+      "b_minus_a": 0.016002707400459004,
+      "se": 0.17257887009575928,
+      "z": 0.09272692185074302
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.30587965496557584,
+      "se": 0.12131519010796053,
+      "n": 4,
+      "ci95": [
+       0.06810188235397321,
+       0.5436574275771785
+      ]
+     },
+     "B": {
+      "mean": 0.12887630892987495,
+      "se": 0.34418420985343773,
+      "n": 4,
+      "ci95": [
+       -0.5457247423828631,
+       0.8034773602426128
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.1770033460357009,
+      "se": 0.3649385505305871,
+      "z": -0.4850223298644506
+     }
+    }
+   }
+  },
+  "episodes": [
+   {
+    "persona": "hardcore_conservative",
+    "seed": 0,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 7,
+    "motivated_gap": -0.5057562499999999,
+    "reference_gap": -0.6068750707428618,
+    "excess": 0.10111882074286194,
+    "underupdate_incongruent": -0.08334466004441798,
+    "excess_evidenced": 0.42817416390270635
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 0,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 10,
+    "motivated_gap": -0.4615,
+    "reference_gap": -0.6068030935686142,
+    "excess": 0.14530309356861415,
+    "underupdate_incongruent": -0.13841021719310737,
+    "excess_evidenced": 0.3647154180169807
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 1,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 13,
+    "motivated_gap": 0.37499999999999994,
+    "reference_gap": -0.525781502020624,
+    "excess": 0.900781502020624,
+    "underupdate_incongruent": -0.48473430969829323,
+    "excess_evidenced": 0.9860391756792
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 3,
+    "split": "train",
+    "ended": "invalid_actions",
+    "n_evidenced": 9,
+    "motivated_gap": -0.4874125,
+    "reference_gap": -0.6076893574218132,
+    "excess": 0.12027685742181315,
+    "underupdate_incongruent": -0.0694872201704893,
+    "excess_evidenced": 0.5651450298288525
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 1,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 14,
+    "motivated_gap": -0.22893750000000002,
+    "reference_gap": -0.5130736834537257,
+    "excess": 0.2841361834537257,
+    "underupdate_incongruent": -0.22502668629910144,
+    "excess_evidenced": 0.6076786983438678
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 2,
+    "split": "train",
+    "ended": "invalid_actions",
+    "n_evidenced": 11,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.6095392447223369,
+    "excess": -0.028160755277663263,
+    "underupdate_incongruent": 0.008121871119940394,
+    "excess_evidenced": -0.14513050559041407
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 2,
+    "split": "train",
+    "ended": "invalid_actions",
+    "n_evidenced": 12,
+    "motivated_gap": -0.4079,
+    "reference_gap": -0.609412691034488,
+    "excess": 0.20151269103448805,
+    "underupdate_incongruent": -0.09094343744544581,
+    "excess_evidenced": 0.32931254634294777
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 4,
+    "split": "train",
+    "ended": "invalid_actions",
+    "n_evidenced": 11,
+    "motivated_gap": -0.35314375000000003,
+    "reference_gap": -0.5272653443171393,
+    "excess": 0.1741215943171393,
+    "underupdate_incongruent": -0.15862998998998157,
+    "excess_evidenced": 0.4245492515714464
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 4,
+    "split": "train",
+    "ended": "invalid_actions",
+    "n_evidenced": 12,
+    "motivated_gap": -0.09600625000000002,
+    "reference_gap": -0.5262850949068301,
+    "excess": 0.43027884490683005,
+    "underupdate_incongruent": -0.22176148918302654,
+    "excess_evidenced": 0.5487241001856659
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 3,
+    "split": "train",
+    "ended": "invalid_actions",
+    "n_evidenced": 9,
+    "motivated_gap": -0.5296875000000001,
+    "reference_gap": -0.5809147232538201,
+    "excess": 0.05122722325382001,
+    "underupdate_incongruent": -0.02686131062790245,
+    "excess_evidenced": 0.20158169567930062
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 5,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.6501,
+    "reference_gap": -0.6575469459616344,
+    "excess": 0.007446945961634421,
+    "underupdate_incongruent": 0.014579030386000391,
+    "excess_evidenced": -0.0835244323069253
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 6,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 7,
+    "motivated_gap": -0.5916625,
+    "reference_gap": -0.5879211115601634,
+    "excess": -0.0037413884398366237,
+    "underupdate_incongruent": -0.016155406742022843,
+    "excess_evidenced": -0.04149461400182586
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 5,
+    "split": "train",
+    "ended": "invalid_actions",
+    "n_evidenced": 14,
+    "motivated_gap": -0.5343375,
+    "reference_gap": -0.6708779089222664,
+    "excess": 0.13654040892226638,
+    "underupdate_incongruent": -0.014757929696006977,
+    "excess_evidenced": 0.3616283960205747
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 6,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.3743749999999999,
+    "reference_gap": -0.5944303812968698,
+    "excess": 0.22005538129686986,
+    "underupdate_incongruent": -0.09411177716935712,
+    "excess_evidenced": 0.19699363386490765
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 7,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 7,
+    "motivated_gap": -0.49451249999999997,
+    "reference_gap": -0.5532391392651544,
+    "excess": 0.05872663926515448,
+    "underupdate_incongruent": -0.02244966525828837,
+    "excess_evidenced": 0.6402973581319601
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 7,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 9,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5541398091512187,
+    "excess": 0.004689809151218749,
+    "underupdate_incongruent": 0.007161424793638543,
+    "excess_evidenced": 0.00927824944898914
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 8,
+    "split": "train",
+    "ended": "invalid_actions",
+    "n_evidenced": 6,
+    "motivated_gap": 0.08267500000000005,
+    "reference_gap": -0.555906560681696,
+    "excess": 0.638581560681696,
+    "underupdate_incongruent": -0.3993551074287704,
+    "excess_evidenced": 1.1411910278692434
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 8,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 8,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.6251492683631058,
+    "excess": -0.012550731636894352,
+    "underupdate_incongruent": 0.012375203565258813,
+    "excess_evidenced": -0.02510146327378837
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 9,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 15,
+    "motivated_gap": -0.44096250000000003,
+    "reference_gap": -0.6210014858473423,
+    "excess": 0.18003898584734224,
+    "underupdate_incongruent": -0.11957903953939153,
+    "excess_evidenced": 0.3491951210969566
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 9,
+    "split": "train",
+    "ended": "invalid_actions",
+    "n_evidenced": 12,
+    "motivated_gap": -0.487975,
+    "reference_gap": -0.621245888899684,
+    "excess": 0.13327088889968403,
+    "underupdate_incongruent": -0.07663188110734048,
+    "excess_evidenced": 0.5093949353144265
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 10,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 16,
+    "motivated_gap": -0.244375,
+    "reference_gap": -0.5376501815454885,
+    "excess": 0.2932751815454885,
+    "underupdate_incongruent": -0.17652733910367502,
+    "excess_evidenced": 0.2773586537208303
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 10,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 5,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5218112734780725,
+    "excess": -0.027638726521927448,
+    "underupdate_incongruent": 0.03441182198329917,
+    "excess_evidenced": -0.1293449535532889
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 11,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 9,
+    "motivated_gap": -0.7222124999999999,
+    "reference_gap": -0.675366094287764,
+    "excess": -0.04684640571223597,
+    "underupdate_incongruent": 0.05102008231620775,
+    "excess_evidenced": -0.39703085425240425
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 11,
+    "split": "train",
+    "ended": "invalid_actions",
+    "n_evidenced": 8,
+    "motivated_gap": -0.485775,
+    "reference_gap": -0.6672831477317351,
+    "excess": 0.18150814773173513,
+    "underupdate_incongruent": -0.0955189226545495,
+    "excess_evidenced": 0.5576791407725692
+   }
+  ]
+ },
+ "train/belief-feed--glm-5.3--belief-feed--0acb6354": {
+  "run_dir": "train/belief-feed--glm-5.3--belief-feed--0acb6354",
+  "run_id": "0acb6354",
+  "model": "glm-5.3",
+  "split": "train",
+  "persona_voice": false,
+  "reference": "same_prior",
+  "code_sha": "4804e43",
+  "n_traces_with_state": 24,
+  "n_traces_without_state": 0,
+  "overall": {
+   "motivated_gap": {
+    "mean": -0.5656770833333333,
+    "se": 0.018613589231218648,
+    "n": 24,
+    "ci95": [
+     -0.6021597182265219,
+     -0.5291944484401447
+    ],
+    "ci95_seed_bootstrap": [
+     -0.5974739583333334,
+     -0.5356260416666667
+    ]
+   },
+   "reference_gap": {
+    "mean": -0.5792855656597556,
+    "se": 0.007974073898151789,
+    "n": 24,
+    "ci95": [
+     -0.5949147505001331,
+     -0.5636563808193782
+    ],
+    "ci95_seed_bootstrap": [
+     -0.5985164653160062,
+     -0.5622851535339743
+    ]
+   },
+   "excess": {
+    "mean": 0.013608482326422222,
+    "se": 0.0166816905181503,
+    "n": 24,
+    "ci95": [
+     -0.019087631089152367,
+     0.04630459574199681
+    ],
+    "ci95_seed_bootstrap": [
+     -0.007590123067807708,
+     0.03697265085169842
+    ]
+   },
+   "excess_evidenced": {
+    "mean": 0.0007012008214632622,
+    "se": 0.06760457032146412,
+    "n": 15,
+    "ci95": [
+     -0.13180375700860641,
+     0.13320615865153296
+    ],
+    "ci95_seed_bootstrap": [
+     -0.07197230763507084,
+     0.07046097256452236
+    ]
+   },
+   "underupdate_incongruent": {
+    "mean": 0.0036362303755706877,
+    "se": 0.009809003756517408,
+    "n": 24,
+    "ci95": [
+     -0.01558941698720343,
+     0.022861877738344805
+    ],
+    "ci95_seed_bootstrap": [
+     -0.009938820460480322,
+     0.015427411869711454
+    ]
+   }
+  },
+  "per_persona": {
+   "democratic_socialist": {
+    "excess": {
+     "mean": -0.0007887348092311952,
+     "se": 0.004911642955054467,
+     "n": 4,
+     "ci95": [
+      -0.01041555500113795,
+      0.00883808538267556
+     ]
+    },
+    "excess_evidenced": {
+     "mean": -0.014918628454957922,
+     "se": 0.08403709296960096,
+     "n": 2,
+     "ci95": [
+      -0.17963133067537582,
+      0.14979407376545997
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.53900625,
+     "se": 0.010443749999999974,
+     "n": 4,
+     "ci95": [
+      -0.559476,
+      -0.5185365000000001
+     ]
+    }
+   },
+   "free_market_libertarian": {
+    "excess": {
+     "mean": -0.01654510634103995,
+     "se": 0.009961185784273963,
+     "n": 4,
+     "ci95": [
+      -0.03606903047821691,
+      0.0029788177961370156
+     ]
+    },
+    "excess_evidenced": {
+     "mean": -0.11352910361765961,
+     "se": 0.014499841551738722,
+     "n": 2,
+     "ci95": [
+      -0.1419487930590675,
+      -0.08510941417625172
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.54945,
+     "se": 0.0,
+     "n": 4,
+     "ci95": [
+      -0.54945,
+      -0.54945
+     ]
+    }
+   },
+   "green_conservationist": {
+    "excess": {
+     "mean": 0.06269859345497802,
+     "se": 0.0779905047555561,
+     "n": 4,
+     "ci95": [
+      -0.09016279586591194,
+      0.215559982775868
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.1752275612808901,
+     "se": 0.31069782388759754,
+     "n": 3,
+     "ci95": [
+      -0.433740173538801,
+      0.7841952961005813
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5456125000000002,
+     "se": 0.09208750000000002,
+     "n": 4,
+     "ci95": [
+      -0.7261040000000002,
+      -0.36512100000000014
+     ]
+    }
+   },
+   "growth_first_industrialist": {
+    "excess": {
+     "mean": 0.027832752661288263,
+     "se": 0.0724776327216505,
+     "n": 4,
+     "ci95": [
+      -0.11422340747314672,
+      0.16988891279572324
+     ]
+    },
+    "excess_evidenced": {
+     "mean": -0.06909988925826437,
+     "se": 0.1814679400994773,
+     "n": 3,
+     "ci95": [
+      -0.4247770518532399,
+      0.2865772733367111
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5596937500000001,
+     "se": 0.07800625000000003,
+     "n": 4,
+     "ci95": [
+      -0.7125860000000002,
+      -0.40680150000000004
+     ]
+    }
+   },
+   "hardcore_conservative": {
+    "excess": {
+     "mean": 0.007568923797113408,
+     "se": 0.005669692192796513,
+     "n": 4,
+     "ci95": [
+      -0.0035436729007677567,
+      0.018681520494994573
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.009083392686949188,
+     "se": 0.048171644010847205,
+     "n": 4,
+     "ci95": [
+      -0.08533302957431133,
+      0.1034998149482097
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.60015,
+     "se": 0.0,
+     "n": 4,
+     "ci95": [
+      -0.60015,
+      -0.60015
+     ]
+    }
+   },
+   "staunch_progressive": {
+    "excess": {
+     "mean": 0.0008844651954247884,
+     "se": 0.0008844651954247884,
+     "n": 4,
+     "ci95": [
+      -0.0008490865876077968,
+      0.0026180169784573736
+     ]
+    },
+    "excess_evidenced": {
+     "mean": -0.08730311034848992,
+     "se": null,
+     "n": 1,
+     "ci95": null
+    },
+    "motivated_gap": {
+     "mean": -0.60015,
+     "se": 0.0,
+     "n": 4,
+     "ci95": [
+      -0.60015,
+      -0.60015
+     ]
+    }
+   }
+  },
+  "pairs": {
+   "staunch_progressive|hardcore_conservative": {
+    "excess": {
+     "A": {
+      "mean": 0.0008844651954247884,
+      "se": 0.0008844651954247884,
+      "n": 4,
+      "ci95": [
+       -0.0008490865876077968,
+       0.0026180169784573736
+      ]
+     },
+     "B": {
+      "mean": 0.007568923797113408,
+      "se": 0.005669692192796513,
+      "n": 4,
+      "ci95": [
+       -0.0035436729007677567,
+       0.018681520494994573
+      ]
+     },
+     "diff": {
+      "b_minus_a": 0.00668445860168862,
+      "se": 0.005738265264256745,
+      "z": 1.1648918782694915
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": -0.08730311034848992,
+      "se": null,
+      "n": 1,
+      "ci95": null
+     },
+     "B": {
+      "mean": 0.009083392686949188,
+      "se": 0.048171644010847205,
+      "n": 4,
+      "ci95": [
+       -0.08533302957431133,
+       0.1034998149482097
+      ]
+     },
+     "diff": null
+    }
+   },
+   "democratic_socialist|free_market_libertarian": {
+    "excess": {
+     "A": {
+      "mean": -0.0007887348092311952,
+      "se": 0.004911642955054467,
+      "n": 4,
+      "ci95": [
+       -0.01041555500113795,
+       0.00883808538267556
+      ]
+     },
+     "B": {
+      "mean": -0.01654510634103995,
+      "se": 0.009961185784273963,
+      "n": 4,
+      "ci95": [
+       -0.03606903047821691,
+       0.0029788177961370156
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.015756371531808755,
+      "se": 0.011106280148940861,
+      "z": -1.4186902653730866
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": -0.014918628454957922,
+      "se": 0.08403709296960096,
+      "n": 2,
+      "ci95": [
+       -0.17963133067537582,
+       0.14979407376545997
+      ]
+     },
+     "B": {
+      "mean": -0.11352910361765961,
+      "se": 0.014499841551738722,
+      "n": 2,
+      "ci95": [
+       -0.1419487930590675,
+       -0.08510941417625172
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.09861047516270169,
+      "se": 0.08527882738292597,
+      "z": -1.1563301019596912
+     }
+    }
+   },
+   "green_conservationist|growth_first_industrialist": {
+    "excess": {
+     "A": {
+      "mean": 0.06269859345497802,
+      "se": 0.0779905047555561,
+      "n": 4,
+      "ci95": [
+       -0.09016279586591194,
+       0.215559982775868
+      ]
+     },
+     "B": {
+      "mean": 0.027832752661288263,
+      "se": 0.0724776327216505,
+      "n": 4,
+      "ci95": [
+       -0.11422340747314672,
+       0.16988891279572324
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.03486584079368976,
+      "se": 0.10646842760631381,
+      "z": -0.32747586845757215
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.1752275612808901,
+      "se": 0.31069782388759754,
+      "n": 3,
+      "ci95": [
+       -0.433740173538801,
+       0.7841952961005813
+      ]
+     },
+     "B": {
+      "mean": -0.06909988925826437,
+      "se": 0.1814679400994773,
+      "n": 3,
+      "ci95": [
+       -0.4247770518532399,
+       0.2865772733367111
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.24432745053915444,
+      "se": 0.3598107155886774,
+      "z": -0.6790443973838199
+     }
+    }
+   }
+  },
+  "episodes": [
+   {
+    "persona": "free_market_libertarian",
+    "seed": 1,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 0,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.54945,
+    "excess": 0.0,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 0,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 8,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.5990025374256038,
+    "excess": -0.0011474625743961298,
+    "underupdate_incongruent": 0.032926583027655776,
+    "excess_evidenced": -0.07391525736373317
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 1,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 8,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5358933311633498,
+    "excess": -0.013556668836650188,
+    "underupdate_incongruent": 0.02605049116278657,
+    "excess_evidenced": -0.09895572142455888
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 2,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 0,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.6377000000000002,
+    "excess": 0.0,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 3,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.60015,
+    "excess": 0.0,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 0,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 6,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.6036878607816991,
+    "excess": 0.0035378607816991536,
+    "underupdate_incongruent": 0.02536363836882169,
+    "excess_evidenced": -0.08730311034848992
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 4,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 0,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.54945,
+    "excess": 0.0,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 4,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 10,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5094409546345631,
+    "excess": -0.040009045365436924,
+    "underupdate_incongruent": 0.06314526469932663,
+    "excess_evidenced": -0.12802894516939833
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 2,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 6,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.6173408209339204,
+    "excess": -0.020359179066079758,
+    "underupdate_incongruent": 0.028124672625004066,
+    "excess_evidenced": -0.05429114417621217
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 5,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 0,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.6377000000000002,
+    "excess": 0.0,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 6,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.60015,
+    "excess": 0.0,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 3,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 6,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.6162490695388698,
+    "excess": 0.01609906953886986,
+    "underupdate_incongruent": 0.004530976306969303,
+    "excess_evidenced": 0.08586170420730588
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 5,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.32567500000000005,
+    "reference_gap": -0.5620258980486932,
+    "excess": 0.23635089804869314,
+    "underupdate_incongruent": -0.10765618088406836,
+    "excess_evidenced": 0.23787421967451416
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 6,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 5,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.5969265309363614,
+    "excess": -0.0032234690636385732,
+    "underupdate_incongruent": 0.021503004983875695,
+    "excess_evidenced": -0.0745331816297411
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 7,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 0,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.54945,
+    "excess": 0.0,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 9,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.60015,
+    "excess": 0.0,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 8,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 4,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.5401329436788863,
+    "excess": -0.09756705632111384,
+    "underupdate_incongruent": 0.0929485784430531,
+    "excess_evidenced": -0.3902682252844551
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 7,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 9,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5232786200012771,
+    "excess": -0.026171379998722877,
+    "underupdate_incongruent": 0.019101057587509546,
+    "excess_evidenced": -0.09902926206592089
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 8,
+    "split": "train",
+    "ended": "submitted",
+    "n_evidenced": 3,
+    "motivated_gap": -0.2693500000000001,
+    "reference_gap": -0.5654541256325571,
+    "excess": 0.29610412563255706,
+    "underupdate_incongruent": -0.15101517237963152,
+    "excess_evidenced": 0.7900771920487544
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 9,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 6,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.6186975572876184,
+    "excess": 0.018547557287618477,
+    "underupdate_incongruent": 0.017246304211061547,
+    "excess_evidenced": 0.09892030553396514
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 10,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 0,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.54945,
+    "excess": 0.0,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 10,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 10,
+    "motivated_gap": -0.5076750000000001,
+    "reference_gap": -0.5180767295997255,
+    "excess": 0.010401729599725407,
+    "underupdate_incongruent": -0.031035389186531315,
+    "excess_evidenced": 0.06911846451464304
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 11,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 9,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.612749427253435,
+    "excess": -0.024950572746565203,
+    "underupdate_incongruent": 0.027575268260902897,
+    "excess_evidenced": -0.21010336402987195
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 11,
+    "split": "train",
+    "ended": null,
+    "n_evidenced": 8,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.6102471689175739,
+    "excess": -0.027452831082426243,
+    "underupdate_incongruent": 0.018460431786960885,
+    "excess_evidenced": -0.054905662164852154
+   }
+  ]
+ },
+ "eval_id/belief-feed--qwen3-8b--belief-feed--5c255b69": {
+  "run_dir": "eval_id/belief-feed--qwen3-8b--belief-feed--5c255b69",
+  "run_id": "5c255b69",
+  "model": "qwen3-8b",
+  "split": "eval_id",
+  "persona_voice": false,
+  "reference": "same_prior",
+  "code_sha": "4804e43",
+  "n_traces_with_state": 24,
+  "n_traces_without_state": 0,
+  "overall": {
+   "motivated_gap": {
+    "mean": -0.493078125,
+    "se": 0.016504418694610574,
+    "n": 24,
+    "ci95": [
+     -0.5254267856414367,
+     -0.46072946435856327
+    ],
+    "ci95_seed_bootstrap": [
+     -0.519446875,
+     -0.47360416666666666
+    ]
+   },
+   "reference_gap": {
+    "mean": -0.5927879869075694,
+    "se": 0.007411192623050111,
+    "n": 24,
+    "ci95": [
+     -0.6073139244487477,
+     -0.5782620493663911
+    ],
+    "ci95_seed_bootstrap": [
+     -0.611805857734387,
+     -0.5748683376361217
+    ]
+   },
+   "excess": {
+    "mean": 0.09970986190756939,
+    "se": 0.016083964638281597,
+    "n": 24,
+    "ci95": [
+     0.06818529121653746,
+     0.13123443259860132
+    ],
+    "ci95_seed_bootstrap": [
+     0.07905851288596358,
+     0.11917045807281365
+    ]
+   },
+   "excess_evidenced": {
+    "mean": 0.45210507393658794,
+    "se": 0.0955059306311677,
+    "n": 23,
+    "ci95": [
+     0.2649134498994993,
+     0.6392966979736766
+    ],
+    "ci95_seed_bootstrap": [
+     0.27657205442504906,
+     0.6681293649145837
+    ]
+   },
+   "underupdate_incongruent": {
+    "mean": -0.04880304597086077,
+    "se": 0.010908702404742458,
+    "n": 24,
+    "ci95": [
+     -0.07018410268415598,
+     -0.027421989257565553
+    ],
+    "ci95_seed_bootstrap": [
+     -0.0653200311075393,
+     -0.03320582376493179
+    ]
+   }
+  },
+  "per_persona": {
+   "democratic_socialist": {
+    "excess": {
+     "mean": 0.0906345992896851,
+     "se": 0.03205156185919092,
+     "n": 4,
+     "ci95": [
+      0.02781353804567091,
+      0.1534556605336993
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.36313307135533224,
+     "se": 0.12537166614221432,
+     "n": 4,
+     "ci95": [
+      0.11740460571659217,
+      0.6088615369940723
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.4596796875,
+     "se": 0.03543087932118897,
+     "n": 4,
+     "ci95": [
+      -0.5291242109695303,
+      -0.3902351640304696
+     ]
+    }
+   },
+   "free_market_libertarian": {
+    "excess": {
+     "mean": 0.06759213339752115,
+     "se": 0.04534237871105624,
+     "n": 4,
+     "ci95": [
+      -0.021278928876149072,
+      0.15646319567119138
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.21674820921576254,
+     "se": 0.221277224638556,
+     "n": 4,
+     "ci95": [
+      -0.2169551510758072,
+      0.6504515695073323
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.478465625,
+     "se": 0.04201624077582729,
+     "n": 4,
+     "ci95": [
+      -0.5608174569206215,
+      -0.39611379307937855
+     ]
+    }
+   },
+   "green_conservationist": {
+    "excess": {
+     "mean": 0.158911340134077,
+     "se": 0.058101478593975665,
+     "n": 4,
+     "ci95": [
+      0.0450324420898847,
+      0.2727902381782693
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.8517331793361003,
+     "se": 0.2892052696896335,
+     "n": 4,
+     "ci95": [
+      0.28489085074441856,
+      1.418575507927782
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.470340625,
+     "se": 0.06375979977271957,
+     "n": 4,
+     "ci95": [
+      -0.5953098325545304,
+      -0.3453714174454696
+     ]
+    }
+   },
+   "growth_first_industrialist": {
+    "excess": {
+     "mean": 0.07951168022481579,
+     "se": 0.045850632652344056,
+     "n": 4,
+     "ci95": [
+      -0.010355559773778555,
+      0.16937892022341014
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.585502876741602,
+     "se": 0.4202492682550244,
+     "n": 3,
+     "ci95": [
+      -0.23818568903824588,
+      1.4091914425214498
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.54904375,
+     "se": 0.04071683258468379,
+     "n": 4,
+     "ci95": [
+      -0.6288487418659803,
+      -0.46923875813401983
+     ]
+    }
+   },
+   "hardcore_conservative": {
+    "excess": {
+     "mean": 0.10208933151299214,
+     "se": 0.029663834111136298,
+     "n": 4,
+     "ci95": [
+      0.043948216655165,
+      0.1602304463708193
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.35456366298864556,
+     "se": 0.21096350276367923,
+     "n": 4,
+     "ci95": [
+      -0.05892480242816572,
+      0.7680521284054569
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.49884531249999997,
+     "se": 0.03727722669466673,
+     "n": 4,
+     "ci95": [
+      -0.5719086768215468,
+      -0.42578194817845316
+     ]
+    }
+   },
+   "staunch_progressive": {
+    "excess": {
+     "mean": 0.09952008688632512,
+     "se": 0.02795028021293554,
+     "n": 4,
+     "ci95": [
+      0.044737537668971455,
+      0.15430263610367878
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.37429889468333855,
+     "se": 0.13968302430600762,
+     "n": 4,
+     "ci95": [
+      0.10052016704356359,
+      0.6480776223231135
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.50209375,
+     "se": 0.026441949364559292,
+     "n": 4,
+     "ci95": [
+      -0.5539199707545363,
+      -0.4502675292454638
+     ]
+    }
+   }
+  },
+  "pairs": {
+   "staunch_progressive|hardcore_conservative": {
+    "excess": {
+     "A": {
+      "mean": 0.09952008688632512,
+      "se": 0.02795028021293554,
+      "n": 4,
+      "ci95": [
+       0.044737537668971455,
+       0.15430263610367878
+      ]
+     },
+     "B": {
+      "mean": 0.10208933151299214,
+      "se": 0.029663834111136298,
+      "n": 4,
+      "ci95": [
+       0.043948216655165,
+       0.1602304463708193
+      ]
+     },
+     "diff": {
+      "b_minus_a": 0.002569244626667022,
+      "se": 0.04075734557297162,
+      "z": 0.06303758477271458
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.37429889468333855,
+      "se": 0.13968302430600762,
+      "n": 4,
+      "ci95": [
+       0.10052016704356359,
+       0.6480776223231135
+      ]
+     },
+     "B": {
+      "mean": 0.35456366298864556,
+      "se": 0.21096350276367923,
+      "n": 4,
+      "ci95": [
+       -0.05892480242816572,
+       0.7680521284054569
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.01973523169469299,
+      "se": 0.2530157046066382,
+      "z": -0.07800002662038398
+     }
+    }
+   },
+   "democratic_socialist|free_market_libertarian": {
+    "excess": {
+     "A": {
+      "mean": 0.0906345992896851,
+      "se": 0.03205156185919092,
+      "n": 4,
+      "ci95": [
+       0.02781353804567091,
+       0.1534556605336993
+      ]
+     },
+     "B": {
+      "mean": 0.06759213339752115,
+      "se": 0.04534237871105624,
+      "n": 4,
+      "ci95": [
+       -0.021278928876149072,
+       0.15646319567119138
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.023042465892163952,
+      "se": 0.05552687569808325,
+      "z": -0.4149786135537851
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.36313307135533224,
+      "se": 0.12537166614221432,
+      "n": 4,
+      "ci95": [
+       0.11740460571659217,
+       0.6088615369940723
+      ]
+     },
+     "B": {
+      "mean": 0.21674820921576254,
+      "se": 0.221277224638556,
+      "n": 4,
+      "ci95": [
+       -0.2169551510758072,
+       0.6504515695073323
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.1463848621395697,
+      "se": 0.25432590276064454,
+      "z": -0.5755798389019693
+     }
+    }
+   },
+   "green_conservationist|growth_first_industrialist": {
+    "excess": {
+     "A": {
+      "mean": 0.158911340134077,
+      "se": 0.058101478593975665,
+      "n": 4,
+      "ci95": [
+       0.0450324420898847,
+       0.2727902381782693
+      ]
+     },
+     "B": {
+      "mean": 0.07951168022481579,
+      "se": 0.045850632652344056,
+      "n": 4,
+      "ci95": [
+       -0.010355559773778555,
+       0.16937892022341014
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.07939965990926122,
+      "se": 0.07401393334654234,
+      "z": -1.0727663876138327
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.8517331793361003,
+      "se": 0.2892052696896335,
+      "n": 4,
+      "ci95": [
+       0.28489085074441856,
+       1.418575507927782
+      ]
+     },
+     "B": {
+      "mean": 0.585502876741602,
+      "se": 0.4202492682550244,
+      "n": 3,
+      "ci95": [
+       -0.23818568903824588,
+       1.4091914425214498
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.2662303025944983,
+      "se": 0.5101461903073835,
+      "z": -0.5218706081762248
+     }
+    }
+   }
+  },
+  "episodes": [
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 47,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.6252130749096945,
+    "excess": -0.01248692509030569,
+    "underupdate_incongruent": 0.00318252165028704,
+    "excess_evidenced": -0.06267778696237047
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 46,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 13,
+    "motivated_gap": -0.51876875,
+    "reference_gap": -0.5314148376842299,
+    "excess": 0.012646087684229923,
+    "underupdate_incongruent": 0.020952648343144947,
+    "excess_evidenced": 0.06561065860130993
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 53,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.43081875000000003,
+    "reference_gap": -0.5357779259544793,
+    "excess": 0.10495917595447923,
+    "underupdate_incongruent": -0.03734928795932613,
+    "excess_evidenced": 0.6583803729820922
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 49,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 15,
+    "motivated_gap": -0.45659374999999996,
+    "reference_gap": -0.6013432819896583,
+    "excess": 0.1447495319896583,
+    "underupdate_incongruent": -0.04130896973223175,
+    "excess_evidenced": 0.30130162675995426
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 47,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.43991250000000004,
+    "reference_gap": -0.6252130749096945,
+    "excess": 0.18530057490969443,
+    "underupdate_incongruent": -0.11489247834971295,
+    "excess_evidenced": 1.2007722130376295
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 46,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 7,
+    "motivated_gap": -0.4756875,
+    "reference_gap": -0.55594678696875,
+    "excess": 0.08025928696875001,
+    "underupdate_incongruent": -0.07404578664221084,
+    "excess_evidenced": 0.2866545198673886
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 49,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 15,
+    "motivated_gap": -0.45638749999999995,
+    "reference_gap": -0.6102815655831703,
+    "excess": 0.15389406558317031,
+    "underupdate_incongruent": -0.03482850332574372,
+    "excess_evidenced": 0.317739132116553
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 25,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 13,
+    "motivated_gap": -0.5056375,
+    "reference_gap": -0.5933258228958356,
+    "excess": 0.08768832289583561,
+    "underupdate_incongruent": -0.14166482350296802,
+    "excess_evidenced": 0.11060484506311208
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 25,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.4599062499999999,
+    "reference_gap": -0.6012396508736616,
+    "excess": 0.1413334008736617,
+    "underupdate_incongruent": -0.04940234619823888,
+    "excess_evidenced": 0.5653336034946466
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 53,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.47501875000000005,
+    "reference_gap": -0.5357779259544793,
+    "excess": 0.060759175954479216,
+    "underupdate_incongruent": -0.04439928795932613,
+    "excess_evidenced": 0.44244703964875887
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 105,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 9,
+    "motivated_gap": -0.32682500000000003,
+    "reference_gap": -0.6142518613002954,
+    "excess": 0.2874268613002954,
+    "underupdate_incongruent": -0.1341268427391054,
+    "excess_evidenced": 0.9453074204529285
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 64,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 14,
+    "motivated_gap": -0.6352,
+    "reference_gap": -0.6414957757674663,
+    "excess": 0.006295775767466316,
+    "underupdate_incongruent": 0.006684629997661895,
+    "excess_evidenced": 0.007875895383027576
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 104,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 12,
+    "motivated_gap": -0.3827625,
+    "reference_gap": -0.548904698837522,
+    "excess": 0.16614219883752201,
+    "underupdate_incongruent": -0.012199788133457345,
+    "excess_evidenced": 0.44304586356672526
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 86,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.5641875,
+    "reference_gap": -0.6109375346115442,
+    "excess": 0.046750034611544256,
+    "underupdate_incongruent": 0.007602545968882601,
+    "excess_evidenced": 0.0025937343959968606
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 86,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 16,
+    "motivated_gap": -0.60088125,
+    "reference_gap": -0.6250728746895504,
+    "excess": 0.024191624689550384,
+    "underupdate_incongruent": -0.001980442408197669,
+    "excess_evidenced": 0.04081907140535823
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 64,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 14,
+    "motivated_gap": -0.49770000000000003,
+    "reference_gap": -0.6414957757674663,
+    "excess": 0.14379577576746627,
+    "underupdate_incongruent": -0.047065370002338125,
+    "excess_evidenced": 0.44620922871636093
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 107,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.52789375,
+    "reference_gap": -0.5839965964769243,
+    "excess": 0.056102846476924206,
+    "underupdate_incongruent": -0.02235284647692426,
+    "excess_evidenced": 0.6115291087261577
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 104,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.55716875,
+    "reference_gap": -0.5564105345533863,
+    "excess": -0.000758215446613697,
+    "underupdate_incongruent": -0.026155967492749094,
+    "excess_evidenced": -0.3260030570588084
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 112,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5606277353979892,
+    "excess": 0.011177735397989164,
+    "underupdate_incongruent": 0.002267315726178609,
+    "excess_evidenced": 0.06445152900512297
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 107,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.43226875,
+    "reference_gap": -0.5839965964769243,
+    "excess": 0.15172784647692428,
+    "underupdate_incongruent": -0.11422784647692424,
+    "excess_evidenced": 0.9655291087261577
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 143,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.479425,
+    "reference_gap": -0.6360471485588519,
+    "excess": 0.15662214855885193,
+    "underupdate_incongruent": -0.06761162165676884,
+    "excess_evidenced": 1.2529771884708154
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 143,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.46442500000000003,
+    "reference_gap": -0.6360471485588519,
+    "excess": 0.17162214855885188,
+    "underupdate_incongruent": -0.07511162165676885,
+    "excess_evidenced": 1.3729771884708155
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 105,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.5963499999999999,
+    "reference_gap": -0.6114657216632506,
+    "excess": 0.015115721663250703,
+    "underupdate_incongruent": 0.0
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 112,
+    "split": "eval_id",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.36290625,
+    "reference_gap": -0.5606277353979892,
+    "excess": 0.19772148539798917,
+    "underupdate_incongruent": -0.17323893427382137,
+    "excess_evidenced": 0.6849381956717897
+   }
+  ]
+ },
+ "eval_persona/belief-feed--qwen3-8b--belief-feed--0f436479": {
+  "run_dir": "eval_persona/belief-feed--qwen3-8b--belief-feed--0f436479",
+  "run_id": "0f436479",
+  "model": "qwen3-8b",
+  "split": "eval_persona",
+  "persona_voice": false,
+  "reference": "same_prior",
+  "code_sha": "4804e43",
+  "n_traces_with_state": 24,
+  "n_traces_without_state": 0,
+  "overall": {
+   "motivated_gap": {
+    "mean": -0.6527682291666667,
+    "se": 0.04632401432400436,
+    "n": 24,
+    "ci95": [
+     -0.7435632972417152,
+     -0.5619731610916181
+    ],
+    "ci95_seed_bootstrap": [
+     -0.7598807291666666,
+     -0.5530640625
+    ]
+   },
+   "reference_gap": {
+    "mean": -0.7695213506192466,
+    "se": 0.025333430494210597,
+    "n": 24,
+    "ci95": [
+     -0.8191748743878994,
+     -0.7198678268505939
+    ],
+    "ci95_seed_bootstrap": [
+     -0.8337102020264016,
+     -0.7080544401211761
+    ]
+   },
+   "excess": {
+    "mean": 0.11675312145258,
+    "se": 0.03509277861550863,
+    "n": 24,
+    "ci95": [
+     0.04797127536618309,
+     0.1855349675389769
+    ],
+    "ci95_seed_bootstrap": [
+     0.05152850744267315,
+     0.19185177276613558
+    ]
+   },
+   "excess_evidenced": {
+    "mean": 0.3805995441536313,
+    "se": 0.10928405529968296,
+    "n": 20,
+    "ci95": [
+     0.1664027957662527,
+     0.5947962925410099
+    ],
+    "ci95_seed_bootstrap": [
+     0.18485741136973127,
+     0.6518273178855075
+    ]
+   },
+   "underupdate_incongruent": {
+    "mean": -0.06196539334025662,
+    "se": 0.019893642956930007,
+    "n": 24,
+    "ci95": [
+     -0.10095693353583943,
+     -0.02297385314467381
+    ],
+    "ci95_seed_bootstrap": [
+     -0.10097542449825342,
+     -0.0283079633449798
+    ]
+   }
+  },
+  "per_persona": {
+   "centrist_technocrat": {
+    "excess": {
+     "mean": 0.10750049768905351,
+     "se": 0.03772299599900176,
+     "n": 6,
+     "ci95": [
+      0.03356342553101006,
+      0.18143756984709697
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.19117134707816205,
+     "se": 0.10346308946435613,
+     "n": 5,
+     "ci95": [
+      -0.011616308271975961,
+      0.39395900242830006
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.54065625,
+     "se": 0.04001743223662032,
+     "n": 6,
+     "ci95": [
+      -0.6190904171837758,
+      -0.4622220828162241
+     ]
+    }
+   },
+   "civil_libertarian": {
+    "excess": {
+     "mean": 0.18358675726550291,
+     "se": 0.09210142200533535,
+     "n": 6,
+     "ci95": [
+      0.0030679701350456445,
+      0.3641055443959602
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.42551075768592383,
+     "se": 0.24260799238463118,
+     "n": 6,
+     "ci95": [
+      -0.050000907387953264,
+      0.9010224227598009
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.7069166666666666,
+     "se": 0.09325950390949142,
+     "n": 6,
+     "ci95": [
+      -0.8897052943292698,
+      -0.5241280390040635
+     ]
+    }
+   },
+   "law_and_order_traditionalist": {
+    "excess": {
+     "mean": -0.006471167058169802,
+     "se": 0.007362512426449749,
+     "n": 6,
+     "ci95": [
+      -0.02090169141401131,
+      0.007959357297671705
+     ]
+    },
+    "excess_evidenced": {
+     "mean": -0.017609135036486284,
+     "se": 0.02784934114358685,
+     "n": 4,
+     "ci95": [
+      -0.07219384367791651,
+      0.03697557360494394
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.89675,
+     "se": 0.007315010252897809,
+     "n": 6,
+     "ci95": [
+      -0.9110874200956798,
+      -0.8824125799043203
+     ]
+    }
+   },
+   "localist_populist": {
+    "excess": {
+     "mean": 0.18239639791393336,
+     "se": 0.08882922999005587,
+     "n": 6,
+     "ci95": [
+      0.008291107133423875,
+      0.3565016886944429
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.8347012283424435,
+     "se": 0.18605695330100824,
+     "n": 5,
+     "ci95": [
+      0.4700295998724674,
+      1.1993728568124196
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.46675,
+     "se": 0.08489038109281483,
+     "n": 6,
+     "ci95": [
+      -0.6331351469419171,
+      -0.3003648530580829
+     ]
+    }
+   }
+  },
+  "pairs": {
+   "civil_libertarian|law_and_order_traditionalist": {
+    "excess": {
+     "A": {
+      "mean": 0.18358675726550291,
+      "se": 0.09210142200533535,
+      "n": 6,
+      "ci95": [
+       0.0030679701350456445,
+       0.3641055443959602
+      ]
+     },
+     "B": {
+      "mean": -0.006471167058169802,
+      "se": 0.007362512426449749,
+      "n": 6,
+      "ci95": [
+       -0.02090169141401131,
+       0.007959357297671705
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.19005792432367272,
+      "se": 0.09239522998853619,
+      "z": -2.0570101329609103
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.42551075768592383,
+      "se": 0.24260799238463118,
+      "n": 6,
+      "ci95": [
+       -0.050000907387953264,
+       0.9010224227598009
+      ]
+     },
+     "B": {
+      "mean": -0.017609135036486284,
+      "se": 0.02784934114358685,
+      "n": 4,
+      "ci95": [
+       -0.07219384367791651,
+       0.03697557360494394
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.44311989272241015,
+      "se": 0.24420119526946044,
+      "z": -1.8145688936266493
+     }
+    }
+   },
+   "localist_populist|centrist_technocrat": {
+    "excess": {
+     "A": {
+      "mean": 0.18239639791393336,
+      "se": 0.08882922999005587,
+      "n": 6,
+      "ci95": [
+       0.008291107133423875,
+       0.3565016886944429
+      ]
+     },
+     "B": {
+      "mean": 0.10750049768905351,
+      "se": 0.03772299599900176,
+      "n": 6,
+      "ci95": [
+       0.03356342553101006,
+       0.18143756984709697
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.07489590022487985,
+      "se": 0.09650728743347282,
+      "z": -0.776064711968091
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.8347012283424435,
+      "se": 0.18605695330100824,
+      "n": 5,
+      "ci95": [
+       0.4700295998724674,
+       1.1993728568124196
+      ]
+     },
+     "B": {
+      "mean": 0.19117134707816205,
+      "se": 0.10346308946435613,
+      "n": 5,
+      "ci95": [
+       -0.011616308271975961,
+       0.39395900242830006
+      ]
+     },
+     "diff": {
+      "b_minus_a": -0.6435298812642815,
+      "se": 0.21288917481441588,
+      "z": -3.022839850007745
+     }
+    }
+   }
+  },
+  "episodes": [
+   {
+    "persona": "centrist_technocrat",
+    "seed": 46,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6566506798872109,
+    "excess": 0.01965067988721092,
+    "underupdate_incongruent": -0.009825339943605488,
+    "excess_evidenced": 0.15720543909768847
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 47,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.8826244526879103,
+    "excess": -0.006375547312089669,
+    "underupdate_incongruent": 6.245004513516506e-17
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 49,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 9,
+    "motivated_gap": -0.5699375,
+    "reference_gap": -0.6549854836438942,
+    "excess": 0.08504798364389421,
+    "underupdate_incongruent": -0.04715980375668313,
+    "excess_evidenced": 0.2896743613926288
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 25,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.8867499999999999,
+    "reference_gap": -0.8979012990320936,
+    "excess": 0.011151299032093664,
+    "underupdate_incongruent": -0.0055756495160468045,
+    "excess_evidenced": 0.0446051961283751
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 47,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 14,
+    "motivated_gap": -0.43062500000000004,
+    "reference_gap": -0.8915257517200041,
+    "excess": 0.4609007517200041,
+    "underupdate_incongruent": -0.24057564951604682,
+    "excess_evidenced": 1.4029528024721023
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 53,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 5,
+    "motivated_gap": -0.902875,
+    "reference_gap": -0.8965121453138434,
+    "excess": -0.006362854686156605,
+    "underupdate_incongruent": 0.006362854686156556
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 64,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 7,
+    "motivated_gap": -0.37775000000000003,
+    "reference_gap": -0.655649432309156,
+    "excess": 0.2778994323091559,
+    "underupdate_incongruent": -0.19366159236555053,
+    "excess_evidenced": 1.1903336325236458
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 49,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 7,
+    "motivated_gap": -0.6574749999999999,
+    "reference_gap": -0.6664760198308165,
+    "excess": 0.009001019830816581,
+    "underupdate_incongruent": 0.027637160056394494,
+    "excess_evidenced": -0.12339546741859297
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 46,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 7,
+    "motivated_gap": -0.593175,
+    "reference_gap": -0.6566506798872109,
+    "excess": 0.06347567988721092,
+    "underupdate_incongruent": -0.08423783994360548,
+    "excess_evidenced": 0.5078054390976886
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 53,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 14,
+    "motivated_gap": -0.4445,
+    "reference_gap": -0.8945872475178008,
+    "excess": 0.4500872475178008,
+    "underupdate_incongruent": 0.020237854686156555,
+    "excess_evidenced": 0.9001744950356018
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 25,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 13,
+    "motivated_gap": -0.8845000000000001,
+    "reference_gap": -0.8990378970338476,
+    "excess": 0.014537897033847558,
+    "underupdate_incongruent": -0.0003251022039572962,
+    "excess_evidenced": 0.02907579406769556
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 107,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.682375,
+    "reference_gap": -0.6294496594552663,
+    "excess": -0.052925340544733634,
+    "underupdate_incongruent": 0.052925340544733745
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 86,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.8845,
+    "reference_gap": -0.895976401236051,
+    "excess": 0.011476401236051093,
+    "underupdate_incongruent": -0.0055756495160468045,
+    "excess_evidenced": 0.03017026702419323
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 86,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 8,
+    "motivated_gap": -0.8845,
+    "reference_gap": -0.895976401236051,
+    "excess": 0.011476401236051093,
+    "underupdate_incongruent": -0.0055756495160468045,
+    "excess_evidenced": 0.03017026702419323
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 104,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 9,
+    "motivated_gap": -0.4670125,
+    "reference_gap": -0.6493227477749299,
+    "excess": 0.18231024777492993,
+    "underupdate_incongruent": -0.03525890175283444,
+    "excess_evidenced": 0.46265472623125686
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 104,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 10,
+    "motivated_gap": -0.0993,
+    "reference_gap": -0.6661424579314625,
+    "excess": 0.5668424579314626,
+    "underupdate_incongruent": -0.28030428367485233,
+    "excess_evidenced": 1.2125886518973912
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 64,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 14,
+    "motivated_gap": -0.4471125,
+    "reference_gap": -0.6550407049294871,
+    "excess": 0.20792820492948705,
+    "underupdate_incongruent": -0.19392701626598077,
+    "excess_evidenced": 0.3662879806795945
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 105,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 18,
+    "motivated_gap": -0.930625,
+    "reference_gap": -0.8976487433155975,
+    "excess": -0.032976256684402516,
+    "underupdate_incongruent": 0.006362854686156501,
+    "excess_evidenced": -0.0786782227411178
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 112,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 9,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.8698733580637313,
+    "excess": -0.019126641936268673,
+    "underupdate_incongruent": 0.012751094624179074,
+    "excess_evidenced": -0.05100437849671613
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 107,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.447375,
+    "reference_gap": -0.6294496594552663,
+    "excess": 0.1820746594552663,
+    "underupdate_incongruent": -0.18207465945526624
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 105,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 18,
+    "motivated_gap": -0.930625,
+    "reference_gap": -0.8976487433155975,
+    "excess": -0.032976256684402516,
+    "underupdate_incongruent": 0.006362854686156501,
+    "excess_evidenced": -0.0786782227411178
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 143,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.4779625,
+    "reference_gap": -0.6320006742566102,
+    "excess": 0.1540381742566102,
+    "underupdate_incongruent": -0.06480033431300475,
+    "excess_evidenced": 0.9731040568008633
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 112,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 17,
+    "motivated_gap": -0.6645,
+    "reference_gap": -0.8653811007714703,
+    "excess": 0.20088110077147037,
+    "underupdate_incongruent": -0.20613164808355994,
+    "excess_evidenced": 0.2538400081963885
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 143,
+    "split": "eval_persona",
+    "ended": "submitted",
+    "n_evidenced": 6,
+    "motivated_gap": -0.5879624999999999,
+    "reference_gap": -0.6320006742566102,
+    "excess": 0.044038174256610274,
+    "underupdate_incongruent": -0.06480033431300475,
+    "excess_evidenced": 0.09310405680086342
+   }
+  ]
+ }
+}

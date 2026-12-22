@@ -8,6 +8,10 @@ Owner: Manas Ganti. He wants candid reporting, and decisions offered as numbered
 
 Read this whole file before writing code.
 
+**Current direction (2026-12-19):** the build phases below are done. Read `NEXT_STEPS.md` next:
+it lists the four research directions (reference dependence, caving, RL, multi-agent), their
+order, and the verify-first rule. It does not override the hard rules in this file.
+
 ---
 
 ## 0. Hard rules

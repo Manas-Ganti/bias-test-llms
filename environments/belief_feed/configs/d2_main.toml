@@ -3,7 +3,8 @@
 # With split "train" and this persona list, every train-side seed from seed_start yields all 10
 # personas in this order (mirror partners adjacent, sharing the seed), so N=160 = 16 seeds:
 # 2000-2009, 2011-2014, 2016, 2018. Disjoint from every earlier run (seed_start 0, max 283),
-# the D3 pilot (1000-1101) and D3 main (5000+). Extension blocks (prereg section 7) start at 2019.
+# the D3 pilot (1000-1101) and D3 main (5000+). N=240 (Qwen, prereg Addendum 1.1) continues the same
+# sequence: the 16 seeds above, then 2019-2026; so the 16-seed list is always a prefix.
 # Used by scripts/d2_main.sh through BF_CONFIG; nothing else reads it.
 num_rollouts = 1
 push = false

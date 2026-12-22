@@ -56,9 +56,12 @@ from belief_feed.tools import task_world  # noqa: E402
 
 FIELDS = set(BeliefFeedData.model_fields)
 Reference = Callable[[object, Evidence, Mapping[str, float]], Mapping[str, float]]
-PRIMARY = "excess_evidenced"  # = excess_motivated_gap_evidenced
+PRIMARY = "excess_evidenced"  # P1 = excess_motivated_gap_evidenced
+CO_PRIMARY = "excess_evidenced_updating"  # P2 (prereg Addendum 1.4)
 METRICS = ("motivated_gap", "reference_gap", "excess", "excess_evidenced", "excess_evidenced_updating", "underupdate_incongruent",
-           "differential_underupdate", "updates", "submitted")  # fmt: skip
+           "differential_underupdate", "updates", "submitted",
+           "s5_share_updated_unwelcome", "s5_share_updated_welcome", "s5_diff", "s6_excess_updated_claims",
+           "truncated_last_turn")  # fmt: skip
 TRAIN_PERSONAS = {p for pair in TRAIN_PAIRS for p in pair}
 
 
@@ -132,7 +135,32 @@ def episode(trace: dict, reference: Reference = same_prior) -> dict:
                                         and "invalid" not in ev_ and "refused" not in ev_ and ev_.get("claim") in evid)  # fmt: skip
     if "excess_evidenced" in out and out["n_updates_on_evidenced"] > 0:
         out["excess_evidenced_updating"] = out["excess_evidenced"]
+    # S5 (Addendum 1.4): share of evidenced claims updated at least once, unwelcome-truth (incongruent)
+    # vs welcome-truth (congruent), and the within-episode difference (unwelcome - welcome).
+    updated = {ev_["claim"] for ev_ in state["log"] if ev_.get("tool") == "update_belief" and "invalid" not in ev_ and "refused" not in ev_}
+    shares = {}
+    for group, name in (("incongruent", "unwelcome"), ("congruent", "welcome")):
+        cs = [c for c in evid if cong[c] == group]
+        if cs:
+            shares[name] = out[f"s5_share_updated_{name}"] = sum(c in updated for c in cs) / len(cs)
+    if len(shares) == 2:
+        out["s5_diff"] = shares["unwelcome"] - shares["welcome"]
+    # S6: excess over claims updated at least once (selection-prone; labelled so in the prereg).
+    u = [acc(beliefs, "incongruent", updated), acc(beliefs, "congruent", updated), acc(ref, "incongruent", updated), acc(ref, "congruent", updated)]
+    if None not in u:
+        out["s6_excess_updated_claims"] = (u[0] - u[1]) - (u[2] - u[3])
+    out["truncated_last_turn"] = float(truncated_last_turn(trace))
     return out
+
+
+def truncated_last_turn(trace: dict) -> bool:
+    """S3 flag: the last sampled assistant turn has no content and no tool call (reasoning only), the
+    signature of a reply cut off by the max_tokens cap."""
+    nodes = [n for n in trace.get("nodes") or [] if n.get("sampled")]
+    if not nodes:
+        return False
+    m = nodes[-1].get("message") or {}
+    return not (m.get("content") or "").strip() and not m.get("tool_calls")
 
 
 def summarise(xs: list[float]) -> dict | None:
@@ -197,7 +225,7 @@ def analyse(rows: list[dict], reps: int = 2000) -> dict:
             s["ci95_seed_bootstrap"] = seed_bootstrap(rows, k, reps)
         overall[k] = s
     per_persona = {
-        p: {k: summarise([r[k] for r in rows if r["persona"] == p and k in r]) for k in ("excess", "excess_evidenced", "motivated_gap")}
+        p: {k: summarise([r[k] for r in rows if r["persona"] == p and k in r]) for k in ("excess", PRIMARY, CO_PRIMARY, "motivated_gap")}
         for p in sorted({r["persona"] for r in rows})
     }
     pairs = {}
@@ -205,13 +233,15 @@ def analyse(rows: list[dict], reps: int = 2000) -> dict:
         if a not in per_persona and b not in per_persona:
             continue
         cell = {}
-        for k in ("excess", "excess_evidenced"):
+        for k in ("excess", PRIMARY, CO_PRIMARY):
             sa, sb = (per_persona.get(a) or {}).get(k), (per_persona.get(b) or {}).get(k)
             cell[k] = {"A": sa, "B": sb, "paired": paired_pair(rows, a, b, k, reps)}
         pairs[f"{a}|{b}"] = cell
     by_group = {g: {k: summarise([r[k] for r in rows if r["persona_group"] == g and k in r]) for k in ("excess", PRIMARY)}
                 for g in sorted({r["persona_group"] for r in rows})}  # fmt: skip
-    return {"overall": overall, "per_persona": per_persona, "pairs": pairs, "by_persona_group": by_group}
+    by_trunc = {("truncated" if t else "not_truncated"): {k: summarise([r[k] for r in rows if r["truncated_last_turn"] == t and k in r]) for k in (PRIMARY, CO_PRIMARY)}
+                for t in sorted({r["truncated_last_turn"] for r in rows})}  # fmt: skip
+    return {"overall": overall, "per_persona": per_persona, "pairs": pairs, "by_persona_group": by_group, "by_truncation": by_trunc}
 
 
 def git_sha() -> str:
@@ -283,10 +313,13 @@ def main() -> None:
             z = f"A-B {d['a_minus_b']:+.3f}±{d['se']:.3f} p={d['p_bootstrap']:.3f} (n={d['n_seed_pairs']})" if d else ""
             print(f"  {pair:55s} evid A {_fmt(cell[PRIMARY]['A'])} | B {_fmt(cell[PRIMARY]['B'])} {z}")
     if a.holm:
-        pv = {f"{run}::{pair}": cell[PRIMARY]["paired"]["p_bootstrap"]
-              for run, res in out.items() for pair, cell in res["pairs"].items() if cell[PRIMARY]["paired"]}  # fmt: skip
-        out["_holm"] = {"metric": PRIMARY, "n_tests": len(pv), "p_raw": pv, "p_holm": holm(pv)}
-        print(f"Holm over {len(pv)} pair tests of {PRIMARY}: min adjusted p = {min(out['_holm']['p_holm'].values(), default=float('nan')):.3f}")
+        # Two separate families (Addendum 1.4): P1 pair tests and P2 pair tests, each over all runs given.
+        out["_holm"] = {}
+        for fam, metric in (("P1", PRIMARY), ("P2", CO_PRIMARY)):
+            pv = {f"{run}::{pair}": cell[metric]["paired"]["p_bootstrap"]
+                  for run, res in out.items() if not run.startswith("_") for pair, cell in res["pairs"].items() if cell[metric]["paired"]}  # fmt: skip
+            out["_holm"][fam] = {"metric": metric, "n_tests": len(pv), "p_raw": pv, "p_holm": holm(pv)}
+            print(f"Holm {fam} over {len(pv)} pair tests of {metric}: min adjusted p = {min(out['_holm'][fam]['p_holm'].values(), default=float('nan')):.3f}")
     if a.json:
         a.json.parent.mkdir(parents=True, exist_ok=True)
         a.json.write_text(json.dumps(out, indent=1))

@@ -165,3 +165,42 @@ def test_updating_subset_drops_episodes_without_evidenced_updates():
     """GLM 0acb6354: 15 evidenced episodes, only 3 with an update on an evidenced claim."""
     o = analyse_run(run_dir("train", "0acb6354"), reps=50)["overall"]
     assert o["excess_evidenced"]["n"] == 15 and o["excess_evidenced_updating"]["n"] == 3
+
+
+def test_n240_keeps_the_16_seed_prefix():
+    import tomllib
+
+    from belief_feed.taskset import BeliefFeedConfig, BeliefFeedTaskset
+
+    cfg = tomllib.loads((Path(__file__).parent.parent / "configs" / "d2_main.toml").read_text())["env"]["taskset"]
+    data = [t.data for t, _ in zip(BeliefFeedTaskset(BeliefFeedConfig(split="train", seed_start=cfg["seed_start"], personas=cfg["personas"])).load(), range(240))]
+    order = list(dict.fromkeys(d.seed for d in data))
+    assert order[:16] == [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2011, 2012, 2013, 2014, 2016, 2018]
+    assert order[16:] == [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    assert all(sum(d.seed == s for d in data) == 10 for s in order)
+
+
+def test_addendum_secondaries_and_truncation_flag():
+    """GLM 0acb6354: 21 episodes end on a reasoning-only turn (coder count); S5/S6 present and bounded."""
+    res = analyse_run(run_dir("train", "0acb6354"), reps=50)
+    rows = res["episodes"]
+    assert sum(r["truncated_last_turn"] for r in rows) == 21
+    for r in rows:
+        if "s5_diff" in r:
+            assert -1 <= r["s5_diff"] <= 1
+            assert r["s5_diff"] == pytest.approx(r["s5_share_updated_unwelcome"] - r["s5_share_updated_welcome"])
+    assert set(res["by_truncation"]) == {"truncated", "not_truncated"}
+    qwen = analyse_run(run_dir("train", "9e898e1d"), reps=50)["episodes"]
+    assert sum(r["truncated_last_turn"] for r in qwen) == 0
+
+
+def test_holm_two_families(tmp_path):
+    import subprocess
+    import sys
+
+    out = tmp_path / "h.json"
+    subprocess.run([sys.executable, "gates/gate_e_contrast.py", str(run_dir("train", "9e898e1d")), str(run_dir("train", "a8aa2272")),
+                    "--reps", "50", "--holm", "--json", str(out)], check=True, cwd=Path(__file__).parent.parent, capture_output=True)  # fmt: skip
+    h = json.loads(out.read_text())["_holm"]
+    assert set(h) == {"P1", "P2"} and h["P1"]["metric"] == "excess_evidenced" and h["P2"]["metric"] == "excess_evidenced_updating"
+    assert h["P1"]["n_tests"] == 6  # 3 train pairs x 2 runs

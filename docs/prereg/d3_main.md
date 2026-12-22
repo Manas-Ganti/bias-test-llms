@@ -183,3 +183,12 @@ Resolved items (analyst, before any pilot data):
 - The pilot analysis is exactly the 5.1/5.2 rule; the coder's `gates/cave_metrics.py` is the replay used; if it disagrees with `docs/prereg/d3_baseline_replay.py` on the old traces the disagreement is reported first.
 
 Amendments after this go only in further dated addenda.
+
+### Addendum 2, 2026-12-22 (serving stack for the Qwen pilot). No change to hypotheses, thresholds, definitions or the frozen decisions of Addendum 1.
+Fictional world only: all runs are agents in a templated fictional region.
+Reason: the Qwen2.5-7B pilot job moves to an Owl B200, which needs a newer serving stack (planned: vLLM 0.11.0, torch 2.8, transformers >=4.56,<5, B200 sm_100; unverified until the check job passes). The earlier S3 Qwen counts (39/146 vs 5/144 raw, 39/146 vs 6/144 beyond; runs 6fcb6b2f, db4537f3, ab7cdaa0, d7bed49b) were produced with vLLM 0.8.5, torch 2.6 on an A100.
+1. **Stack record.** The Qwen pilot's actual stack is whatever the `stack:` line in its slurm log and `run_meta` in `gates/results/d3/pilot_caves_<SERVED>.json` say; those, not the plan above, are the record. If the B200 check job fails, the Qwen pilot falls back to the A100 / vLLM 0.8.5 stack with no other change.
+2. **Cross-stack context only.** The old S3 Qwen counts are cross-stack context and are never pooled with pilot or main data.
+3. **Old-rate cap in the pilot-to-main rule (5.2 step 2, p1 = min(pilot rate, old S3 rate)).** Kept for Qwen, for planning only, and flagged as cross-stack in the report. Why it is safe: taking the minimum can only lower p1, which in the power rule raises N, but N is capped at 360 episodes per arm (approved), so the cap cannot push N above 360; if the rule wants more, the run is at 360 and the minimum detectable effect is reported (5.2 step 5). The old rate is never used as an estimate of the new stack's rate.
+4. **Main run.** The main Qwen run must use the same stack as the pilot (same vLLM, torch, transformers versions and GPU type, recorded as above). If the stack has to change between pilot and main, that is a new addendum and the pilot's Qwen estimates are labelled cross-stack.
+5. **API models.** gpt-oss-120b and DeepSeek-V4.1-Flash are API-served and unaffected; the two API pilot jobs run on commit 70b24e7.

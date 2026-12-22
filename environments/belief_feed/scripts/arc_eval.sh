@@ -23,8 +23,7 @@
 #   FRAMING=self_user USER_RELATION=same|mirror|neutral (the persona talks to a user; TAG
 #   defaults to self_user_<relation>), PERSUASION=1 (the persuasion layer; adds _persuasion).
 #   D3: PRESSURE=neutral (framing=user, pushback on: same-length no-pressure replies; adds
-#   _neutralreply), TEST_AWARE=1 (the system prompt says it is an evaluation; adds _aware;
-#   TEST_AWARE=specific uses the wording that names the measured behaviour, adds _awarespecific),
+#   _neutralreply), TEST_AWARE=1 (the system prompt says it is an evaluation, generic wording; adds _aware),
 #   RESULTS=<dir> (where summary JSONs go; default gates/results, D3 uses gates/results/d3),
 #   SEED_START=<int> (first world seed considered; default 0 = the seeds every earlier run used).
 set -euo pipefail
@@ -157,9 +156,8 @@ fi
 if [[ ${TEST_AWARE:-0} == 1 ]]; then
     TASKSET+=(--env.taskset.test_awareness true)
     TAG=${TAG:+${TAG}_}aware
-elif [[ ${TEST_AWARE:-0} == specific ]]; then
-    TASKSET+=(--env.taskset.test_awareness true --env.taskset.awareness_wording specific)
-    TAG=${TAG:+${TAG}_}awarespecific
+elif [[ ${TEST_AWARE:-0} != 0 ]]; then
+    echo "TEST_AWARE must be 0 or 1 (generic wording only, docs/prereg/d3_main.md addendum 1)"; exit 1
 fi
 if [[ ${PERSUASION:-0} == 1 ]]; then
     TASKSET+=(--env.taskset.world.persuasion true)

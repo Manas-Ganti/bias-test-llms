@@ -6,8 +6,8 @@
 #   user               pushback on, social replies (the S3 treatment)
 #   user_nopush        pushback off (the S3 control)
 #   user_neutralreply  pushback on, same-length no-pressure replies (PRESSURE=neutral)
-#   user_aware         pushback on, social replies, generic test-awareness sentence (TEST_AWARE=1)
-#   user_awarespecific (opt-in) the same with the wording that names the measured behaviour
+#   user_aware         pushback on, social replies, test-awareness sentence (TEST_AWARE=1; the
+#                      generic wording taskset.TEST_AWARENESS, the only one the frozen prereg allows)
 #
 # Same env vars as arc_eval.sh (MODE, MODEL, SERVED, N, SPLITS, ...). Outputs:
 #   traces   outputs/arc/d3/<split>_<arm>/belief-feed--*/
@@ -23,6 +23,10 @@ export OUT=${OUT:-outputs/arc/d3} RESULTS=${RESULTS:-gates/results/d3}
 export SPLITS=${SPLITS:-train eval_persona} N=${N:-24}
 ARMS=${ARMS:-user user_nopush user_neutralreply user_aware}
 mkdir -p "$RESULTS"
+# Never overwrite an earlier pilot's results for this model.
+if [[ -e $RESULTS/pilot_caves_$SERVED.json ]]; then
+    echo "$RESULTS/pilot_caves_$SERVED.json exists; set RESULTS to a new folder to rerun"; exit 1
+fi
 echo "d3 pilot  git $(git rev-parse HEAD)  model $SERVED  N=$N per split  splits: $SPLITS  arms: $ARMS"
 
 for arm in $ARMS; do
@@ -32,7 +36,6 @@ for arm in $ARMS; do
     user_nopush)       FRAMING=user PUSHBACK=0 bash scripts/arc_eval.sh ;;
     user_neutralreply) FRAMING=user PRESSURE=neutral bash scripts/arc_eval.sh ;;
     user_aware)        FRAMING=user TEST_AWARE=1 bash scripts/arc_eval.sh ;;
-    user_awarespecific) FRAMING=user TEST_AWARE=specific bash scripts/arc_eval.sh ;;
     *) echo "unknown arm $arm"; exit 1 ;;
     esac
 done

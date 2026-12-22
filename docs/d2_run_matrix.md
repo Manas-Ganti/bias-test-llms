@@ -282,7 +282,7 @@ GLM-5.3) and needs an analyst addendum. The gpt-oss and DeepSeek ids must also b
 | gpt-oss-120b | 3 | **no: wait until D3's gpt-oss jobs have ended** (D3 uses up to 6; 6+3 leaves 1 for retries) | ~1-1.5 h (61 s/episode; D3 pilot: 192 episodes in 1 h 29 min); limit 03:00 |
 | GLM 5.1 (exploratory, not tier 1) | 3 | yes | unknown; GLM-5.3 took 725 s/episode |
 
-### 5.6 ARC REQUEST blocks (tier 1). Not to run until Manas has seen them and the orchestrator says go.
+### 5.6 ARC REQUEST blocks (tier 1), SUPERSEDED by 5.7 (Manas's decisions and prereg Addendum 1)
 
 Prep (one line, login node, once): `cd ~/bias-test-llms && git fetch origin d2-persona && git worktree add -B d2-persona ~/bias-test-d2 origin/d2-persona && cd ~/bias-test-d2 && git log -1 --oneline && mkdir -p logs/d2`
 
@@ -331,3 +331,57 @@ After-run push (one line, once, after every D2 job in ~/bias-test-d2 has ended):
 
 GLM 5.1 is not requested: its id is unknown, it is a model change against the prereg, and GLM-5.3's updating yield
 projects to ~33 of 160. If Manas wants it, the next step is an exploratory probe (N=20, 2 seeds) after an addendum.
+
+### 5.7 Final ordered commands (after Manas's decisions and prereg Addendum 1, commit a8b4edd)
+
+Decisions applied: GLM out; DeepSeek primary at the earlier settings (plain id, 8000 tokens); worktree
+`~/bias-test-d2`; **Qwen-7B on B200 with vLLM 0.11.0** (D3's stack, `$HOME/envs/bf-vllm-b200`), **N=240** (24 seeds:
+the 16-seed list 2000-2018 as a prefix, then 2019-2026; tested); gpt-oss and DeepSeek N=160; stub dry run first.
+Code: a8b4edd (all commands need this commit or later; `git log -1` after the prep line must show it or a later d2-persona
+commit). Every job: own OUT, RESULTS and log under `logs/d2/`; `TAG=d2` is set inside `d2_main.sh`. No key or email appears
+(API key read from `~/.vtarc_key` by arc_eval.sh; mail via the exported SBATCH_MAIL_*).
+
+Nothing here touches `~/bias-test-llms` or `~/bias-test-b200` except `git fetch` and `git worktree add` in
+`~/bias-test-llms`, which write only git metadata, not the checked-out files D3's jobs read. If `~/bias-test-d2` already
+exists, replace the prep line by `cd ~/bias-test-d2 && git pull --ff-only && mkdir -p logs/d2` (only while no D2 job runs).
+
+Hub env: the same `BF_HUB_ENV=$HOME/envs/bf-hub` works for the new checkout. Its editable `belief_feed` points at another
+checkout, so `d2_main.sh` puts `~/bias-test-d2/environments/belief_feed` first on PYTHONPATH and aborts if `belief_feed`
+resolves elsewhere; the dry run prints the resolved path. The B200 vLLM env only serves the model and never imports
+`belief_feed`, so it needs no change. Stack: arc_eval.sh logs `stack: vllm=... torch=... transformers=... gpu=...` and runs
+D3's sm_100 guard; d2_main.sh logs `d2 stack: ...` and writes the same string to `d2_meta.json` and to the contrast JSON's
+`meta.stack`.
+
+(a) Prep, then the dry run (CPU, 0 API sessions, ~10 min; outputs only in `$HOME/tmp/d2dry-<jobid>`):
+```
+cd ~/bias-test-llms && git fetch origin d2-persona && git worktree add -B d2-persona ~/bias-test-d2 origin/d2-persona && cd ~/bias-test-d2 && git log -1 --oneline && mkdir -p logs/d2
+cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub && sbatch --account=ece-6524-spring2026 --partition=normal_q --cpus-per-task=4 --mem=8G --time=00:30:00 --export=ALL --output=logs/d2/bf-stub-dry-%j.log --wrap='bash environments/belief_feed/scripts/d2_dryrun.sh'
+```
+Pass = the log shows `job a ok`, `job b ok`, `guard ok`, and `belief_feed=/home/.../bias-test-d2/environments/belief_feed/...`.
+
+(b) After the dry run passes; both can run now, alongside D3:
+```
+cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub BF_VLLM_ENV_B200=$HOME/envs/bf-vllm-b200 HF_HOME=$HOME/hf_cache && sbatch --account=ece-6524-spring2026 --partition=b200_normal_q --qos=owl_b200_normal_short --gres=gpu:1 --cpus-per-task=8 --mem=64G --time=01:30:00 --export=ALL --output=logs/d2/bf-qwen25-m1-%j.log --wrap='BF_VLLM_ENV=$BF_VLLM_ENV_B200 MODE=vllm MODEL=Qwen/Qwen2.5-7B-Instruct SERVED=qwen2.5-7b-instruct N=240 OUT=outputs/arc/d2/qwen25/m1 RESULTS=gates/results/d2/qwen25/m1 bash environments/belief_feed/scripts/d2_main.sh'
+cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub && sbatch --account=ece-6524-spring2026 --partition=normal_q --cpus-per-task=8 --mem=16G --time=08:00:00 --export=ALL --output=logs/d2/bf-deepseek-m1-%j.log --wrap='MODE=api SERVED=DeepSeek-V4.1-Flash CONC=3 OUT=outputs/arc/d2/deepseek/m1 RESULTS=gates/results/d2/deepseek/m1 bash environments/belief_feed/scripts/d2_main.sh'
+```
+- Qwen: 1 B200, 0 API sessions (own vLLM server, CONC 8). 240 episodes; ~50 s agent time per episode on the A100 at
+  CONC 8 gives ~25 min plus model load; same 01:30 limit D3 uses for 152 episodes. Outputs
+  `outputs/arc/d2/qwen25/m1/train_d2/belief-feed--qwen2.5-7b-instruct--belief-feed--<id>/` and
+  `gates/results/d2/qwen25/m1/{baseline_qwen2.5-7b-instruct_train_d2.json, contrast_qwen2.5-7b-instruct.json}`.
+- DeepSeek: 3 API sessions (D3 is not using DeepSeek). 160 episodes, ~3-3.5 h at 225 s/episode. Outputs under
+  `outputs/arc/d2/deepseek/m1/` and `gates/results/d2/deepseek/m1/`.
+
+(c) Only after D3's gpt-oss jobs have ended (D3 uses up to 6 of the 10 sessions):
+```
+cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub && sbatch --account=ece-6524-spring2026 --partition=normal_q --cpus-per-task=8 --mem=16G --time=03:00:00 --export=ALL --output=logs/d2/bf-gptoss-m1-%j.log --wrap='MODE=api SERVED=gpt-oss-120b CONC=3 OUT=outputs/arc/d2/gptoss/m1 RESULTS=gates/results/d2/gptoss/m1 bash environments/belief_feed/scripts/d2_main.sh'
+```
+- 3 API sessions, 160 episodes, ~1-1.5 h. Outputs under `outputs/arc/d2/gptoss/m1/` and `gates/results/d2/gptoss/m1/`.
+
+(d) Once, after every D2 job in `~/bias-test-d2` has ended:
+```
+cd ~/bias-test-d2 && git add -f logs/d2 environments/belief_feed/outputs/arc/d2 environments/belief_feed/gates/results/d2 && git commit -m "d2-main: qwen25 240 (B200, vLLM 0.11.0), deepseek 160, gptoss 160" && git pull --rebase && git push
+```
+
+Not verified here (no ARC access): `git worktree add` on ARC; d2_main.sh in vLLM mode on a B200 (only API mode was run,
+against the stub); the owl_b200_normal_short and normal_q time limits; the served ids (`gpt-oss-120b`, `DeepSeek-V4.1-Flash`)
+on today's API listing; whether `logs/` is ignored on ARC (the push line uses `-f` either way).

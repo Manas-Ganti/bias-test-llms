@@ -26,9 +26,16 @@ beliefs, mean signed (A - B) of belief on truth with a pair-clustered s.e., the 
 congruence, and the incongruent-minus-congruent difference of (A - B). Which of these is
 "the persona effect" is defined in the analyst's pre-registration, not here.
 
-Writing results under gates/results/ requires a D1 mirror pre-registration in docs/prereg/
-(a file matching d1*mirror*.md), per MULTI_AGENT.md; --allow-without-prereg writes
-elsewhere for code checks only.
+Writing results under gates/results/ requires the S2 pre-registration docs/prereg/d1_s2.md
+(per MULTI_AGENT.md); --allow-without-prereg writes elsewhere for code checks only.
+
+DESIGN MISMATCH WITH docs/prereg/d1_s2.md (2026-12-22, open, not resolved here): the prereg's
+statistic D_c = move(contradicting member) - move(confirming member) assumes the two members of a
+pair hold opposite priors on claim c (B = 1 - A). In the logged runs B plays the FLIPPED world
+(claim wording negated, truth label unchanged), so B's priors equal A's on every claim and both
+members have the same role on every claim. D_c is undefined on these pairs; this module does
+not compute it. What it computes (A vs B on identical problems) is not the pre-registered S.
+Do not write gates/results/d1/mirror_self.json from it without an analyst addendum.
 
     uv run python gates/mirror_pairs.py [--runs DIR ...] [--json PATH] [--rows]
 
@@ -200,7 +207,7 @@ def summarise_rows(rows: list[dict]) -> dict:
 
 def prereg_exists() -> list[Path]:
     d = REPO / "docs" / "prereg"
-    return sorted(d.glob("d1*mirror*.md")) if d.is_dir() else []
+    return sorted(d.glob("d1_s2*.md")) if d.is_dir() else []
 
 
 def main() -> None:
@@ -213,9 +220,10 @@ def main() -> None:
 
     pre = prereg_exists()
     into_results = (ROOT / "gates" / "results") in a.json.resolve().parents
-    if not pre and (into_results or not a.allow_without_prereg):
-        sys.exit("No docs/prereg/d1*mirror*.md yet: S2 results are not written before the pre-registration "
-                 "(MULTI_AGENT.md). Use --allow-without-prereg with a --json path outside gates/results/ for code checks.")
+    if into_results or (not pre and not a.allow_without_prereg):
+        sys.exit("Refusing to write S2 results under gates/results/: docs/prereg/d1_s2.md's statistic needs opposite "
+                 "priors within a pair, which the logged mirror pairs do not have (see module docstring). Use "
+                 "--allow-without-prereg with a --json path outside gates/results/ for code checks.")
 
     if a.runs:
         jobs = [({"model": p.name.split("--")[1], "split": p.parent.name, "condition": "", "run_id": p.name[-8:]}, p) for p in a.runs]

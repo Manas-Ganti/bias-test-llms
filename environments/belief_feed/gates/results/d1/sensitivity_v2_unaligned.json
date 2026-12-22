@@ -1,5 +1,6 @@
 {
  "meta": {
+  "NOT_PREREGISTERED": "NOT the pre-registered grid (docs/prereg/d1_s1.md). Produced by gates/sensitivity_v2.py at commit d606b07 before alignment: means 0.6-0.9, strengths 0.5-50, copy {full,traced,none} x track {on,off}, no K4, no M3, episode-clustered bootstrap (1000, seed 0), all 27 self-framing runs. Kept for the record; use sensitivity_v2.json.",
   "script": "gates/sensitivity_v2.py",
   "git_sha": "d606b07e04bf56460fb0e32b2f024b31f216807f",
   "grid": "v2",

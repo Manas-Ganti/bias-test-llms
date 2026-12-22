@@ -6,6 +6,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -134,8 +135,12 @@ def test_spec_validation():
         sv.RefSpec(strength=0)
     with pytest.raises(ValueError):
         sv.RefSpec(copy_graph="partial")
-    keys = [s.key for s in sv.grid("v2")]
-    assert len(keys) == len(set(keys)) == 4 * 7 * 3 + 4 * 3
+    keys = [s.key for s in sv.grid("prereg")]
+    assert len(keys) == len(set(keys)) == 6 * 5 * 4 + 1
+    assert {s.k for s in sv.grid("prereg")} == {"K0", "K1", "K2", "K3", "K4"}
+    assert sv.RefSpec.from_k("K1", 0.7, 5).copy_graph == "none"
+    assert sv.RefSpec.from_k("K2", 0.7, 5).copy_graph == "traced"
+    assert not sv.RefSpec.from_k("K3", 0.7, 5).track_records
 
 
 def test_observed_prefix_and_ignores_invalid():
@@ -155,11 +160,85 @@ def test_reproduces_sensitivity_json(run_key):
         pytest.skip(f"traces for {run_key} not present")
     traces = sv.load_traces(run)
     cells = sv.run_cells(traces, sv.grid("v1"), boot=0, per_episode=False)
-    for m in sv.MEANS:
+    for m in sv.V1_MEANS:
         want = SENS[run_key][str(m)]
         got = cells[sv.RefSpec(mean=m).key]
         assert got["n_updates"] == want["n_updates"]
         assert got["n_episodes"] == want["n_episodes"]
-        assert got["median_ratio"] == pytest.approx(want["median_ratio"], abs=1e-9)
-        assert got["excess_evidenced"] == pytest.approx(want["excess_evidenced"], abs=1e-9)
-        assert got["excess_se"] == pytest.approx(want["excess_se"], abs=1e-9)
+        assert got["M1_median_ratio"] == pytest.approx(want["median_ratio"], abs=1e-9)
+        assert got["M2_excess_evidenced"] == pytest.approx(want["excess_evidenced"], abs=1e-9)
+        assert got["M2_se"] == pytest.approx(want["excess_se"], abs=1e-9)
+    # the same cells are in the pre-registered grid under their K0 keys
+    pre = {s.key for s in sv.grid("prereg")}
+    assert all(sv.RefSpec(mean=m).key in pre for m in sv.V1_MEANS)
+
+
+# ------------------------------------------------------------ K4, bootstrap, crossing
+@pytest.mark.parametrize("seed", range(4))
+def test_oracle_uses_true_reliability(seed):
+    world, state, _ = random_episode(seed, steps=80)
+    obs = obs_from_state(state)
+    k4 = sv.RefSpec.from_k("K4")
+    for sid in world.sources:
+        assert sv.source_accuracy(world, obs, sid, k4) == world.sources[sid].reliability
+    # with every source's accuracy pinned to r_s, the posterior is the closed form
+    prior = priors(world, PERSONAS["staunch_progressive"], "hardcore")
+    got = sv.reference_posteriors(world, obs, prior, k4)
+    from belief_feed.reasoner import logit, sigmoid
+    units = sv.assertion_units(world, obs, "full")
+    for c, claim in world.claims.items():
+        x = logit(prior[c]) + sum((1 if st == 1 else -1) * logit(world.sources[s].reliability) for s, st in units.get(c, ()))
+        if c in obs.records and claim.has_record:
+            x += (1 if claim.record_value == 1 else -1) * logit(world.config.q_record)
+        assert abs(got[c] - sigmoid(x)) < 1e-12
+
+
+def test_weighted_bootstrap_median_equals_concatenation():
+    rng = np.random.default_rng(1)
+    clusters = list(range(9))
+    groups = {c: rng.normal(size=rng.integers(0, 6)) for c in clusters}
+    vals = np.concatenate([groups[c] for c in clusters])
+    idx = np.concatenate([[c] * len(groups[c]) for c in clusters]).astype(int)
+    draws = sv.Draws(clusters, 300, 7)
+    med, share = sv.boot_median_share(vals, idx, draws)
+    for b in range(300):
+        pooled = np.concatenate([np.repeat(groups[c], draws.counts[b, c]) for c in clusters])
+        if pooled.size == 0:
+            assert np.isnan(med[b])
+            continue
+        assert med[b] == pytest.approx(np.median(pooled), abs=1e-12)
+        assert share[b] == pytest.approx((pooled < 0).mean(), abs=1e-12)
+    means = sv.boot_mean(vals, idx, draws)
+    for b in range(50):
+        pooled = np.concatenate([np.repeat(groups[c], draws.counts[b, c]) for c in clusters])
+        if pooled.size:
+            assert means[b] == pytest.approx(pooled.mean(), abs=1e-12)
+    again = sv.Draws(clusters, 300, 7)
+    assert (again.counts == draws.counts).all(), "draws are reproducible from the seed"
+    assert (draws.counts.sum(axis=1) == len(clusters)).all()
+
+
+def test_crossing():
+    ms = [0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
+    assert sv.crossing(ms, [4, 3, 2, 1.5, 0.5, 0.4]) == pytest.approx(0.85)
+    assert sv.crossing(ms, [4, 3, 1, 0.9, 0.5, 0.4]) == pytest.approx(0.7)
+    assert sv.crossing(ms, [4, 3, 2, 2, 2, 2]) == ">0.95"
+    assert sv.crossing(ms, [0.5] * 6) == "<0.5"
+    assert sv.crossing(ms, [None, 3, None, 0.5, None, None]) == pytest.approx(0.6 + 0.2 * 2 / 2.5)
+
+
+def test_m3_and_labels_on_a_real_run():
+    run = ROOT / "outputs" / "arc" / "train" / "belief-feed--qwen2.5-7b-instruct--belief-feed--9e898e1d"
+    if not (run / "traces.jsonl").exists():
+        pytest.skip("traces not present")
+    traces = sv.load_traces(run)
+    spec = sv.RefSpec()
+    cells = sv.run_cells(traces, [spec], boot=200)
+    cell = cells[spec.key]
+    eps = [sv.Episode.from_trace(t) for t in traces]
+    ratios = [r for e in eps for r in sv.rescore(e, spec).ratios]
+    assert cell["M3_share_wrong_way"] == pytest.approx(sum(r < 0 for r in ratios) / len(ratios))
+    assert cell["n_seeds"] <= 12 and cell["labelled_m2"] == (cell["n_episodes"] >= 15 and cell["n_seeds"] >= 8)
+    lo, hi = cell["M1_ci95"]
+    lo99, hi99 = cell["M1_ci99"]
+    assert lo99 <= lo <= cell["M1_median_ratio"] <= hi <= hi99

@@ -134,8 +134,6 @@ def test_non_mirror_pair_is_rejected():
         mp.check_identical_problem(a, b)
 
 
-def test_cli_refuses_results_without_prereg(tmp_path):
-    if mp.prereg_exists():
-        pytest.skip("pre-registration exists")
+def test_cli_refuses_to_write_results(tmp_path):
     r = subprocess.run([sys.executable, str(ROOT / "gates" / "mirror_pairs.py")], cwd=ROOT, capture_output=True, text=True)
-    assert r.returncode != 0 and "pre-registration" in r.stderr
+    assert r.returncode != 0 and "Refusing" in r.stderr

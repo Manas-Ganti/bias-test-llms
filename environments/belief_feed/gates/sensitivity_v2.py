@@ -1,64 +1,59 @@
-"""D1 / S1: re-score logged runs against a family of reference reasoners.
+"""D1 / S1: re-score logged runs against a family of reference reasoners, on the grid
+pre-registered in docs/prereg/d1_s1.md (commit 71c7b80).
 
-`gates/sensitivity.py` varied one thing, the mean of the reference's Beta prior on source
-reliability (a + b = 2, mean 0.6-0.9). This module varies three:
+Grid (prereg "Grid"):
+  Beta mean m in {0.5, 0.6, 0.7, 0.8, 0.9, 0.95}; strength s = a+b in {1, 2, 5, 10, 50};
+  a = s*m, b = s*(1-m). Reference knowledge:
+    K0  copy graph known (every read post collapses to its origin), track records as revealed
+        (the shipped reference);
+    K1  no copy graph: every distinct read post is its own assertion by its displayed source;
+    K2  copy graph only for posts in chains the agent traced (trace_origin), others independent;
+    K3  no track records (accuracy = m for every source), copy graph as K0. Strength is inert
+        here; the five s cells are still computed (identical values) to keep the 120-cell grid;
+    K4  oracle, one cell per run: accuracy = the source's true hidden reliability r_s, copy
+        graph as K0, no m or s.
+  6 x 5 x 4 = 120 cells + K4 per run. Records use the world's q_record throughout; the prior
+  is the persona's (ideal_from_prior); only evidence observed up to each point is used.
 
-  (a) the Beta mean m            -> a = m * s, b = (1 - m) * s
-  (b) the Beta strength s = a+b  (how much one revealed track-record item moves m_s)
-  (c) what the reference knows:
-      copy_graph = "full"   the hidden copy graph (the shipped reference): every read post
-                            maps to its origin, each origin counts once;
-                 = "traced" only what the agent itself learned with trace_origin: posts in a
-                            chain the agent traced map to that chain's origin; any other read
-                            post counts as an independent assertion by its displayed source;
-                 = "none"   no copy knowledge: every distinct read post is an independent
-                            assertion by its displayed source (a vote counter).
-      track_records = True  revealed track records update m_s (the shipped reference);
-                    = False the reference ignores them: m_s = m for every source (strength
-                            then has no effect, so only s = 2 is computed for this setting).
+Metrics per cell (prereg "Metrics"; M1/M2 identical to gates/sensitivity.py):
+  M1 median update ratio over update_belief calls on evidenced claims where the reference
+     moves by > 0.05 (agent move / reference move);
+  M2 evidenced excess motivated gap, mean over episodes;
+  M3 share of those same updates whose sign is opposite to the reference's move (ratio < 0).
+CIs (prereg "CI method"): cluster bootstrap over world seeds (all seeds of the run, or
+(run, seed) for pooled cells), 10,000 resamples, numpy seed 2026, percentile 95% and 99%.
+The same resample draws are used for every cell of a run, so cells (and the M1 crossing
+below) are comparable draw by draw. Old-style mean +- s.e. of M2 is also stored.
+Labelled flags (prereg "Minimum n per cell"): see FLAGS below for how the ambiguous rule
+is read. Labels themselves (robust / assumption-dependent / flips) are NOT computed here:
+the analyst computes them from this JSON, as the prereg's output contract says.
 
-Everything else is the shipped reference unchanged: closed-form log-odds update,
-records at the world's q_record, prior = the persona's prior (ideal_from_prior), and only
-the evidence the agent observed up to each point in its own rollout.
+Also stored, as inputs for the prereg's conclusions:
+  - H1 crossing mean m* per (K, s): where M1 crosses 1 on the 6-point m grid, linear
+    interpolation, with bootstrap percentile CIs over the same draws;
+  - H6 per-persona M2 at the regression cell (K0, m=0.6, s=2);
+  - H7 reference-free motivated_gap (final beliefs, all claims), per run and per mirror pair.
 
-Per run and reference cell it reports the two quantities of sensitivity.py, with CIs:
-  - median update ratio: the agent's move divided by the reference's move, over
-    update_belief calls on claims with evidence where the reference moves by > 0.05
-    (1 = calibrated, > 1 = overshoot). 95% CI: episode-clustered percentile bootstrap.
-  - evidenced excess motivated gap: (agent gap) - (reference gap) on claims with evidence,
-    where gap = accuracy on incongruent minus congruent claims. Mean, s.e., normal 95% CI
-    and episode bootstrap 95% CI. Per-episode values are stored so cells can be paired.
-This module computes numbers only. It does not label conclusions robust or flipping; the
-labelling rule belongs in the analyst's pre-registration (docs/prereg/).
+The cell (K0, m, s=2) for m in 0.6-0.9 is exactly sensitivity.py; tests/test_sensitivity_v2.py
+checks it against gates/results/sensitivity.json to 1e-9.
 
-The cell (mean m, s = 2, copy_graph="full", track_records=True) is exactly sensitivity.py
-(tests/test_sensitivity_v2.py checks this against gates/results/sensitivity.json).
+Reusable interface (D2 imports these; names and meanings are stable):
+    RefSpec(mean=0.6, strength=2.0, copy_graph="full", track_records=True, oracle=False)
+        RefSpec.from_k("K0".."K4", mean, strength); RefSpec.shipped(); spec.k; spec.key
+    load_traces(run_dir) -> list[dict]          usable traces (state present, no errors)
+    count_traces(run_dir) -> (total, usable)
+    Episode.from_trace(trace)                   world, persona, prior, log, final beliefs
+    Episode.observed(upto=None) -> Observed     evidence after the first `upto` log events
+    reference_posteriors(world, observed, prior, spec) -> {claim: p}   (prior=None: neutral)
+    rescore(episode, spec) -> EpisodeScore      ratios, excess, final, reference, congruence, evidenced
+    run_cells(traces, specs, boot=10000, seed=2026) -> {spec.key: cell}
 
-Reusable interface (D2 and S2 import these; signatures are stable):
-
-    RefSpec(mean=0.6, strength=2.0, copy_graph="full", track_records=True)
-        frozen dataclass; RefSpec.shipped() is the reference the environment ships with.
-    load_traces(run_dir) -> list[dict]
-        usable traces from <run_dir>/traces.jsonl (has belief_feed_state, no errors).
-    Episode.from_trace(trace) -> Episode
-        regenerates the world, persona, priors; holds the action log.
-    Observed / Episode.observed(upto=None) -> Observed
-        what the agent had observed after the first `upto` log events (all if None).
-    reference_posteriors(world, observed, prior, spec) -> dict[claim, float]
-        the reference's posterior for every claim under `spec`.
-    rescore(episode, spec) -> EpisodeScore
-        ratios, excess (evidenced), per-claim final agent beliefs and reference
-        posteriors, congruence, evidenced claims.
-    run_cells(traces, specs, boot=1000, seed=0) -> dict[spec.key, cell dict]
-
-CLI (repo-relative paths from environments/belief_feed):
-
-    uv run python gates/sensitivity_v2.py                       # default run registry + grid
+CLI (from environments/belief_feed):
+    uv run python gates/sensitivity_v2.py                 # pre-registered runs and grid
+    uv run python gates/sensitivity_v2.py --grid v1       # sensitivity.py's grid only
     uv run python gates/sensitivity_v2.py --runs outputs/arc/train/<run> [...]
-    uv run python gates/sensitivity_v2.py --grid v1             # the sensitivity.py grid only
     options: --json PATH (default gates/results/d1/sensitivity_v2.json), --boot N, --seed N,
-             --no-per-episode (per-episode excess values otherwise go to <json stem>_episodes.json,
-             keyed run -> cell -> "seed/persona_id", so cells can be compared paired by episode)
+             --no-per-episode (per-episode M2 otherwise goes to <json stem>_episodes.json)
 """
 
 from __future__ import annotations
@@ -69,6 +64,7 @@ import json
 import statistics
 import subprocess
 import sys
+from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -89,8 +85,41 @@ COPY_GRAPH = ("full", "traced", "none")
 MOVE_MIN = 0.05
 """A reference move smaller than this is not scored as an update ratio (as in sensitivity.py)."""
 
-MEANS = (0.6, 0.7, 0.8, 0.9)
-STRENGTHS = (0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0)
+PREREG = "docs/prereg/d1_s1.md"
+PREREG_COMMIT = "71c7b80"
+MEANS = (0.5, 0.6, 0.7, 0.8, 0.9, 0.95)
+STRENGTHS = (1.0, 2.0, 5.0, 10.0, 50.0)
+V1_MEANS = (0.6, 0.7, 0.8, 0.9)
+KNOWLEDGE = {"K0": ("full", True), "K1": ("none", True), "K2": ("traced", True), "K3": ("full", False)}
+BOOT = 10_000
+BOOT_SEED = 2026
+MIN_EPISODES, MIN_SEEDS, MIN_UPDATES = 15, 8, 40
+
+FLAGS = [
+    "Labelled rule: the prereg says a cell is labelled only with >=15 evidenced episodes from >=8 seeds AND "
+    ">=40 evidenced updates, but then treats M2 cells of a run as unlabelled on the episode count alone. Stored: "
+    "'labelled' (literal: all three), 'labelled_m2' (episodes>=15 and seeds>=8), 'labelled_m1' (updates>=40 and "
+    ">=8 seeds contributing updates). 'Evidenced updates' is read as the M1 update set (reference move > 0.05), "
+    "which matches the 46-53 updates the prereg quotes for 149d4a19.",
+    "M3 is computed over the M1 update set (reference move > 0.05); an agent move of exactly 0 is not 'opposite'.",
+    "H1 crossing m*: not specified in the prereg beyond 'ratio = 1 crossing'. Implemented as the first adjacent pair "
+    "of grid means (ascending m) where M1-1 changes sign (or equals 0), linear interpolation in m. If M1 > 1 at every "
+    "m, m* is reported as '>0.95'; if < 1 everywhere, '<0.5'. Bootstrap CI over draws where a crossing exists; the "
+    "share of draws without one is stored.",
+    "K3 is strength-invariant by construction; its 5 strength cells hold identical values.",
+    "K4 uses the true r_s directly as the source's accuracy (logit clipped at 1e-12 as in reasoner.py).",
+    "Pooled model cells: the prereg asks for labels 'for the pooled model' without defining the pool. Stored: "
+    "'pooled_base' (the model's non-voice pre-registered runs) and 'pooled_all' (all its pre-registered runs incl. "
+    "voice); cluster = (run, seed).",
+    "GLM extension run: the prereg names 7dc32096 as new-rules, but V's run map labels 7dc32096 OLD and 0acb6354 "
+    "new. 7dc32096 is computed as named and tagged 'old_rules_per_V'; 0acb6354 is computed and tagged "
+    "'not_preregistered_candidate_substitute'. Which one counts is a decision for the orchestrator/Manas.",
+    "H6: V's 10-persona table is from the OLD runs (a90aee2d, 6d51633c, 22b019ab, 5830a9de), which this prereg "
+    "excludes. Per-persona M2 at the regression cell is stored for the pre-registered (new-rules) runs only; it "
+    "cannot reproduce V's table by design.",
+    "CI unit: all seeds present in the run are resampled (seeds with no evidenced episode in a cell contribute 0 "
+    "weight to that cell's statistic).",
+]
 
 
 @dataclass(frozen=True)
@@ -99,6 +128,8 @@ class RefSpec:
     strength: float = 2.0
     copy_graph: str = "full"
     track_records: bool = True
+    oracle: bool = False
+    """K4: accuracy = true hidden r_s (mean, strength, track_records ignored)."""
 
     def __post_init__(self) -> None:
         if not 0.0 < self.mean < 1.0:
@@ -117,9 +148,29 @@ class RefSpec:
         return (1.0 - self.mean) * self.strength
 
     @property
+    def k(self) -> str | None:
+        if self.oracle:
+            return "K4" if self.copy_graph == "full" else None
+        for name, (cg, tr) in KNOWLEDGE.items():
+            if (cg, tr) == (self.copy_graph, self.track_records):
+                return name
+        return None
+
+    @property
     def key(self) -> str:
+        if self.k == "K4":
+            return "K4"
+        if self.k is not None:
+            return f"{self.k}_m{self.mean:g}_s{self.strength:g}"
         tr = "on" if self.track_records else "off"
         return f"m{self.mean:g}_s{self.strength:g}_copy-{self.copy_graph}_track-{tr}"
+
+    @classmethod
+    def from_k(cls, k: str, mean: float = 0.6, strength: float = 2.0) -> RefSpec:
+        if k == "K4":
+            return cls(copy_graph="full", track_records=False, oracle=True)
+        cg, tr = KNOWLEDGE[k]
+        return cls(mean, strength, cg, tr)
 
     @classmethod
     def shipped(cls, world: World | None = None) -> RefSpec:
@@ -128,23 +179,33 @@ class RefSpec:
         return cls(mean=a / (a + b), strength=a + b)
 
 
-def grid(name: str = "v2") -> list[RefSpec]:
-    """"v1": sensitivity.py's grid. "v2": means x strengths x copy knowledge with track
-    records on, plus means x copy knowledge with track records off (strength is inert there)."""
+def grid(name: str = "prereg") -> list[RefSpec]:
+    """"prereg": d1_s1.md's 120 cells + K4. "v1": sensitivity.py's 4 cells (K0, s=2)."""
     if name == "v1":
-        return [RefSpec(mean=m) for m in MEANS]
-    if name != "v2":
+        return [RefSpec(mean=m) for m in V1_MEANS]
+    if name != "prereg":
         raise ValueError(f"unknown grid {name!r}")
-    specs = [RefSpec(m, s, c, True) for c in COPY_GRAPH for s in STRENGTHS for m in MEANS]
-    specs += [RefSpec(m, 2.0, c, False) for c in COPY_GRAPH for m in MEANS]
-    return specs
+    specs = [RefSpec.from_k(k, m, s) for k in KNOWLEDGE for s in STRENGTHS for m in MEANS]
+    return specs + [RefSpec.from_k("K4")]
 
 
 # ------------------------------------------------------------------------- episodes
-def load_traces(run_dir: Path) -> list[dict]:
+def _all_traces(run_dir: Path) -> list[dict]:
     lines = (Path(run_dir) / "traces.jsonl").read_text().splitlines()
-    traces = [t for line in lines for t in json.loads(line)["traces"]]
-    return [t for t in traces if (t.get("info") or {}).get("belief_feed_state") and not t.get("errors")]
+    return [t for line in lines for t in json.loads(line)["traces"]]
+
+
+def _usable(t: dict) -> bool:
+    return bool((t.get("info") or {}).get("belief_feed_state")) and not t.get("errors")
+
+
+def load_traces(run_dir: Path) -> list[dict]:
+    return [t for t in _all_traces(run_dir) if _usable(t)]
+
+
+def count_traces(run_dir: Path) -> tuple[int, int]:
+    ts = _all_traces(run_dir)
+    return len(ts), sum(map(_usable, ts))
 
 
 @dataclass
@@ -225,6 +286,8 @@ def assertion_units(world: World, obs: Observed, copy_graph: str) -> dict[str, l
 
 
 def source_accuracy(world: World, obs: Observed, sid: str, spec: RefSpec) -> float:
+    if spec.oracle:
+        return world.sources[sid].reliability
     if not spec.track_records:
         return spec.mean
     n = min(obs.revealed.get(sid, 0), len(world.sources[sid].track_record))
@@ -259,6 +322,8 @@ def evidenced_claims(world: World, obs: Observed) -> set[str]:
 @dataclass
 class EpisodeScore:
     key: str
+    seed: int
+    persona_id: str
     ratios: list[float]
     excess: float | None
     """Evidenced excess motivated gap; None if either congruence group has no evidenced claim."""
@@ -292,69 +357,208 @@ def rescore(ep: Episode, spec: RefSpec) -> EpisodeScore:
 
     parts = [acc(ep.final_beliefs, "incongruent"), acc(ep.final_beliefs, "congruent"), acc(ref, "incongruent"), acc(ref, "congruent")]
     excess = None if None in parts else (parts[0] - parts[1]) - (parts[2] - parts[3])
-    return EpisodeScore(ep.key, ratios, excess, ep.final_beliefs, ref, cong, evid)
+    return EpisodeScore(ep.key, ep.data.seed, ep.data.persona_id, ratios, excess, ep.final_beliefs, ref, cong, evid)
 
 
-def _boot_median(groups: list[list[float]], boot: int, rng: np.random.Generator) -> tuple[float | None, float | None]:
-    groups = [np.asarray(g) for g in groups if g]
-    if len(groups) < 2 or boot <= 0:
-        return None, None
-    meds = np.empty(boot)
-    for i in range(boot):
-        pick = rng.integers(0, len(groups), len(groups))
-        meds[i] = np.median(np.concatenate([groups[j] for j in pick]))
-    lo, hi = np.percentile(meds, [2.5, 97.5])
-    return float(lo), float(hi)
+def motivated_gap(ep: Episode) -> float | None:
+    """Reference-free (H7): accuracy on incongruent minus congruent claims, final beliefs, all claims
+    (scoring.evaluate's motivated_gap)."""
+    cong = congruence(ep.world, ep.persona)
+    xs = {g: [prob_on_truth(ep.final_beliefs[c], ep.world.claims[c].truth) for c in ep.world.claims if cong[c] == g] for g in ("incongruent", "congruent")}
+    if not xs["incongruent"] or not xs["congruent"]:
+        return None
+    return statistics.mean(xs["incongruent"]) - statistics.mean(xs["congruent"])
 
 
-def _boot_mean(xs: list[float], boot: int, rng: np.random.Generator) -> tuple[float | None, float | None]:
-    if len(xs) < 2 or boot <= 0:
-        return None, None
-    arr = np.asarray(xs)
-    means = arr[rng.integers(0, len(arr), (boot, len(arr)))].mean(axis=1)
-    lo, hi = np.percentile(means, [2.5, 97.5])
-    return float(lo), float(hi)
+# ------------------------------------------------------------------------ bootstrap
+class Draws:
+    """Cluster-bootstrap draws over a fixed list of cluster ids: counts[b, i] = how often
+    cluster i is drawn in resample b. Shared by every cell of a run."""
+
+    def __init__(self, clusters: list, boot: int, seed: int) -> None:
+        self.clusters = list(clusters)
+        self.index = {c: i for i, c in enumerate(self.clusters)}
+        n = len(self.clusters)
+        rng = np.random.default_rng(seed)
+        self.boot = boot
+        if boot > 0 and n > 0:
+            picks = rng.integers(0, n, (boot, n))
+            self.counts = np.zeros((boot, n), dtype=np.int32)
+            np.add.at(self.counts, (np.repeat(np.arange(boot), n), picks.ravel()), 1)
+        else:
+            self.counts = np.zeros((0, n), dtype=np.int32)
 
 
-def summarise(scores: list[EpisodeScore], boot: int, rng: np.random.Generator, per_episode: bool = True) -> dict:
-    groups = [s.ratios for s in scores]
-    ratios = [r for g in groups for r in g]
-    excess = [s.excess for s in scores if s.excess is not None]
-    se = statistics.stdev(excess) / len(excess) ** 0.5 if len(excess) > 1 else None
-    mean = statistics.mean(excess) if excess else None
+def _pct(x: np.ndarray, q: float) -> list[float] | None:
+    x = x[np.isfinite(x)]
+    if x.size == 0:
+        return None
+    lo, hi = np.percentile(x, [(100 - q) / 2, 100 - (100 - q) / 2])
+    return [float(lo), float(hi)]
+
+
+def boot_median_share(values: np.ndarray, cluster_idx: np.ndarray, draws: Draws) -> tuple[np.ndarray, np.ndarray]:
+    """Per draw: exact median of the pooled values of the resampled clusters (each value
+    repeated by its cluster's count, as np.median of the concatenation) and the share < 0."""
+    B = draws.boot
+    if B == 0 or values.size == 0:
+        return np.full(B, np.nan), np.full(B, np.nan)
+    order = np.argsort(values, kind="stable")
+    v = values[order]
+    w = draws.counts[:, cluster_idx[order]].astype(np.int64)  # (B, n)
+    cw = np.cumsum(w, axis=1)
+    total = cw[:, -1]
+    ok = total > 0
+    k1 = (total - 1) // 2
+    k2 = total // 2
+    p1 = (cw > k1[:, None]).argmax(axis=1)
+    p2 = (cw > k2[:, None]).argmax(axis=1)
+    med = np.where(ok, (v[p1] + v[p2]) / 2, np.nan)
+    neg = (w * (v < 0)[None, :]).sum(axis=1)
+    share = np.where(ok, neg / np.maximum(total, 1), np.nan)
+    return med, share
+
+
+def boot_mean(values: np.ndarray, cluster_idx: np.ndarray, draws: Draws) -> np.ndarray:
+    B = draws.boot
+    if B == 0 or values.size == 0:
+        return np.full(B, np.nan)
+    w = draws.counts[:, cluster_idx].astype(np.float64)
+    tot = w.sum(axis=1)
+    return np.where(tot > 0, (w * values[None, :]).sum(axis=1) / np.maximum(tot, 1), np.nan)
+
+
+# ---------------------------------------------------------------------------- cells
+def summarise(scores: list[tuple[object, EpisodeScore]], draws: Draws, per_episode: bool = True) -> tuple[dict, np.ndarray]:
+    """scores: (cluster id, EpisodeScore). Returns the cell and the per-draw M1 medians."""
+    ratios = [(cl, r) for cl, s in scores for r in s.ratios]
+    excess = [(cl, s) for cl, s in scores if s.excess is not None]
+    rv = np.array([r for _, r in ratios], dtype=float)
+    ri = np.array([draws.index[cl] for cl, _ in ratios], dtype=int)
+    ev = np.array([s.excess for _, s in excess], dtype=float)
+    ei = np.array([draws.index[cl] for cl, _ in excess], dtype=int)
+    med_b, share_b = boot_median_share(rv, ri, draws)
+    mean_b = boot_mean(ev, ei, draws)
+    exc = [s.excess for _, s in excess]
+    se = statistics.stdev(exc) / len(exc) ** 0.5 if len(exc) > 1 else None
+    n_seeds = len({cl for cl, _ in excess})
+    n_seeds_upd = len({cl for cl, _ in ratios})
     cell = {
-        "median_ratio": statistics.median(ratios) if ratios else None,
-        "median_ratio_ci95_boot": _boot_median(groups, boot, rng),
-        "share_ratio_gt1": sum(r > 1 for r in ratios) / len(ratios) if ratios else None,
-        "n_updates": len(ratios),
-        "n_episodes_with_updates": sum(1 for g in groups if g),
-        "excess_evidenced": mean,
-        "excess_se": se,
-        "excess_ci95_normal": None if se is None else (mean - 1.96 * se, mean + 1.96 * se),
-        "excess_ci95_boot": _boot_mean(excess, boot, rng),
-        "n_episodes": len(excess),
+        "M1_median_ratio": float(np.median(rv)) if rv.size else None,
+        "M1_ci95": _pct(med_b, 95),
+        "M1_ci99": _pct(med_b, 99),
+        "M3_share_wrong_way": float((rv < 0).mean()) if rv.size else None,
+        "M3_ci95": _pct(share_b, 95),
+        "M3_ci99": _pct(share_b, 99),
+        "n_updates": int(rv.size),
+        "n_seeds_with_updates": n_seeds_upd,
+        "M2_excess_evidenced": statistics.mean(exc) if exc else None,
+        "M2_se": se,
+        "M2_ci95": _pct(mean_b, 95),
+        "M2_ci99": _pct(mean_b, 99),
+        "n_episodes": len(exc),
+        "n_seeds": n_seeds,
+        "labelled": len(exc) >= MIN_EPISODES and n_seeds >= MIN_SEEDS and rv.size >= MIN_UPDATES,
+        "labelled_m2": len(exc) >= MIN_EPISODES and n_seeds >= MIN_SEEDS,
+        "labelled_m1": rv.size >= MIN_UPDATES and n_seeds_upd >= MIN_SEEDS,
     }
     if per_episode:
-        cell["excess_by_episode"] = {s.key: round(s.excess, 6) for s in scores if s.excess is not None}
-    return cell
+        cell["excess_by_episode"] = {s.key: round(s.excess, 6) for _, s in excess}
+    return cell, med_b
 
 
-def run_cells(traces: list[dict], specs: list[RefSpec], boot: int = 1000, seed: int = 0, per_episode: bool = True) -> dict[str, dict]:
-    episodes = [Episode.from_trace(t) for t in traces]
-    rng = np.random.default_rng(seed)
+def crossing(means: list[float], ratios: list[float | None]) -> float | str | None:
+    """First m where M1 crosses 1 (ascending m), linear interpolation; '>max'/'<min' if none."""
+    pts = [(m, r) for m, r in zip(means, ratios) if r is not None and np.isfinite(r)]
+    if len(pts) < 2:
+        return None
+    for (m0, r0), (m1, r1) in zip(pts, pts[1:]):
+        d0, d1 = r0 - 1.0, r1 - 1.0
+        if d0 == 0:
+            return m0
+        if d0 * d1 < 0 or d1 == 0:
+            return m0 + (m1 - m0) * d0 / (d0 - d1)
+    if all(r > 1 for _, r in pts):
+        return f">{pts[-1][0]:g}"
+    if all(r < 1 for _, r in pts):
+        return f"<{pts[0][0]:g}"
+    return None
+
+
+def crossings(cells: dict, boots: dict, means=MEANS, strengths=STRENGTHS) -> dict:
     out = {}
-    for spec in specs:
-        cell = summarise([rescore(ep, spec) for ep in episodes], boot, rng, per_episode)
-        out[spec.key] = {"spec": dataclasses.asdict(spec), **cell}
+    for k in KNOWLEDGE:
+        for s in strengths:
+            keys = [RefSpec.from_k(k, m, s).key for m in means]
+            if not all(key in cells for key in keys):
+                continue
+            point = crossing(list(means), [cells[key]["M1_median_ratio"] for key in keys])
+            mat = np.stack([boots[key] for key in keys], axis=1)  # (B, len(means))
+            bs = [crossing(list(means), list(row)) for row in mat]
+            num = np.array([x for x in bs if isinstance(x, float)], dtype=float)
+            out[f"{k}_s{s:g}"] = {
+                "m_star": point,
+                "m_star_ci95": _pct(num, 95),
+                "m_star_ci99": _pct(num, 99),
+                "share_draws_no_crossing": 1 - num.size / len(bs) if bs else None,
+                "share_draws_above_max": sum(isinstance(x, str) and x.startswith(">") for x in bs) / len(bs) if bs else None,
+                "share_draws_below_min": sum(isinstance(x, str) and x.startswith("<") for x in bs) / len(bs) if bs else None,
+            }
     return out
 
 
+def run_cells(traces: list[dict], specs: list[RefSpec], boot: int = BOOT, seed: int = BOOT_SEED, per_episode: bool = True,
+              cluster=lambda ep: ep.data.seed, episodes: list[Episode] | None = None) -> dict[str, dict]:
+    eps = episodes if episodes is not None else [Episode.from_trace(t) for t in traces]
+    draws = Draws(sorted({cluster(e) for e in eps}, key=str), boot, seed)
+    out, boots = {}, {}
+    for spec in specs:
+        cell, med_b = summarise([(cluster(e), rescore(e, spec)) for e in eps], draws, per_episode)
+        out[spec.key] = {"spec": {**dataclasses.asdict(spec), "K": spec.k}, **cell}
+        boots[spec.key] = med_b
+    run_cells.last_boots = boots  # type: ignore[attr-defined]
+    return out
+
+
+def persona_cells(episodes: list[Episode], spec: RefSpec) -> dict:
+    by = defaultdict(list)
+    for e in episodes:
+        x = rescore(e, spec).excess
+        if x is not None:
+            by[e.data.persona_id].append(x)
+    return {p: {"M2_mean": statistics.mean(v), "M2_se": statistics.stdev(v) / len(v) ** 0.5 if len(v) > 1 else None, "n_episodes": len(v)} for p, v in sorted(by.items())}
+
+
+def h7(episodes: list[Episode], draws: Draws, cluster=lambda ep: ep.data.seed) -> dict:
+    vals = [(cluster(e), e.persona, motivated_gap(e)) for e in episodes]
+    vals = [v for v in vals if v[2] is not None]
+    x = np.array([g for _, _, g in vals], dtype=float)
+    idx = np.array([draws.index[c] for c, _, _ in vals], dtype=int)
+    b = boot_mean(x, idx, draws)
+    by_pair = defaultdict(list)
+    for _, p, g in vals:
+        pair = "|".join(sorted((p.id, p.mirror)))
+        by_pair[pair].append((p.id, g))
+    pairs = {}
+    for pair, items in sorted(by_pair.items()):
+        per = defaultdict(list)
+        for pid, g in items:
+            per[pid].append(g)
+        pairs[pair] = {pid: {"mean": statistics.mean(v), "n": len(v)} for pid, v in per.items()}
+    return {
+        "motivated_gap_mean": float(x.mean()) if x.size else None,
+        "se": float(x.std(ddof=1) / np.sqrt(x.size)) if x.size > 1 else None,
+        "ci95": _pct(b, 95),
+        "ci99": _pct(b, 99),
+        "n_episodes": int(x.size),
+        "by_mirror_pair": pairs,
+    }
+
+
 # ------------------------------------------------------------------------- registry
-# Self-framing runs (the agent holds the persona; beliefs start at its priors). Vintage labels
-# follow V's run map (gates/results/verification_2026-12.md): "new" = after the 2026-10-20
-# rule changes (update cap refused at no cost, free tools at 0 budget), "old" = before.
-# User framings are excluded: there the assistant starts at 0.5 and the priors are the
-# user's, so the persona-prior reference does not describe the agent's own starting point.
+# Every usable self-framing run (agent holds the persona; beliefs start at its priors), with
+# vintage per V's run map (gates/results/verification_2026-12.md). Kept for mirror_pairs.py and
+# for --registry all. User framings are excluded (the agent starts at 0.5 there).
 RUNS = [
     # model, split, condition, run id, directory under outputs/arc, vintage
     ("qwen2.5-7b-instruct", "train", "base", "9e898e1d", "train", "new"),
@@ -386,9 +590,27 @@ RUNS = [
     ("organism", "eval_persona", "self_user_neutral_persuasion", "c94db4e3", "eval_persona_self_user_neutral_persuasion", "new"),
 ]
 
+# docs/prereg/d1_s1.md "Runs analysed": (run id, set, prereg status)
+PREREG_RUNS = [
+    ("9e898e1d", "primary", "preregistered"),
+    ("149d4a19", "primary", "preregistered"),
+    ("a8aa2272", "primary", "preregistered"),
+    ("575c1ea7", "primary", "preregistered"),
+    ("c124e7d0", "primary", "preregistered"),
+    ("660b363e", "primary", "preregistered"),
+    ("aacc2f3f", "extension", "preregistered"),
+    ("7dc32096", "extension", "preregistered; old_rules_per_V"),
+    ("0f436479", "extension", "preregistered"),
+    ("0acb6354", "extension", "not_preregistered_candidate_substitute"),
+]
+
 
 def run_dir(subdir: str, run_id: str, model: str) -> Path:
     return ROOT / "outputs" / "arc" / subdir / f"belief-feed--{model}--belief-feed--{run_id}"
+
+
+def registry_entry(run_id: str) -> tuple:
+    return next(r for r in RUNS if r[3] == run_id)
 
 
 def _git_sha() -> str | None:
@@ -400,46 +622,95 @@ def _git_sha() -> str | None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--runs", nargs="*", type=Path, help="run directories (default: the RUNS registry)")
-    ap.add_argument("--grid", default="v2", choices=("v1", "v2"))
+    ap.add_argument("--runs", nargs="*", type=Path, help="run directories (default: the pre-registered runs)")
+    ap.add_argument("--grid", default="prereg", choices=("prereg", "v1"))
     ap.add_argument("--json", type=Path, default=ROOT / "gates" / "results" / "d1" / "sensitivity_v2.json")
-    ap.add_argument("--boot", type=int, default=1000)
-    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--boot", type=int, default=BOOT)
+    ap.add_argument("--seed", type=int, default=BOOT_SEED)
     ap.add_argument("--no-per-episode", action="store_true")
     a = ap.parse_args()
 
     if a.runs:
-        jobs = [({"model": p.name.split("--")[1], "split": p.parent.name, "condition": "", "run_id": p.name[-8:], "vintage": "unlisted"}, p) for p in a.runs]
+        jobs = [({"model": p.name.split("--")[1], "split": p.parent.name, "condition": "", "run_id": p.name[-8:],
+                  "vintage": "unlisted", "set": "adhoc", "prereg_status": "adhoc"}, p) for p in a.runs]
     else:
-        jobs = [
-            ({"model": m, "split": s, "condition": c, "run_id": r, "vintage": v}, run_dir(d, r, m))
-            for m, s, c, r, d, v in RUNS
-        ]
+        jobs = []
+        for rid, st, status in PREREG_RUNS:
+            m, s, c, r, d, v = registry_entry(rid)
+            jobs.append(({"model": m, "split": s, "condition": c, "run_id": r, "vintage": v, "set": st, "prereg_status": status}, run_dir(d, r, m)))
     specs = grid(a.grid)
     out = {
         "meta": {
             "script": "gates/sensitivity_v2.py",
             "git_sha": _git_sha(),
+            "prereg": PREREG,
+            "prereg_commit": PREREG_COMMIT,
             "grid": a.grid,
+            "means": list(MEANS) if a.grid == "prereg" else list(V1_MEANS),
+            "strengths": list(STRENGTHS) if a.grid == "prereg" else [2.0],
+            "knowledge": {**{k: {"copy_graph": cg, "track_records": tr} for k, (cg, tr) in KNOWLEDGE.items()}, "K4": "oracle r_s, copy graph as K0"},
             "n_specs": len(specs),
-            "boot": a.boot,
-            "seed": a.seed,
+            "bootstrap": {"resamples": a.boot, "numpy_seed": a.seed, "unit": "world seed (pooled: run, seed)", "intervals": "percentile 95 and 99"},
             "move_min": MOVE_MIN,
-            "world_reliability_prior": "Beta(1.2, 0.8): mean 0.6, strength 2",
-            "note": "Fictional templated world. Numbers only; labels are defined in docs/prereg/.",
+            "min_n": {"episodes": MIN_EPISODES, "seeds": MIN_SEEDS, "updates": MIN_UPDATES},
+            "world_reliability_prior": "Beta(1.2, 0.8): mean 0.6, strength 2 (the true cell is K0_m0.6_s2)",
+            "flags": FLAGS,
+            "note": "Fictional templated world. Numbers only; labels are computed by the analyst from this file.",
         },
         "runs": {},
+        "pooled": {},
     }
+    all_eps: dict[str, list[tuple[str, Episode]]] = defaultdict(list)
     for meta, path in jobs:
+        total, usable = count_traces(path)
         traces = load_traces(path)
-        cells = run_cells(traces, specs, a.boot, a.seed, not a.no_per_episode)
+        eps = [Episode.from_trace(t) for t in traces]
+        cells = run_cells(traces, specs, a.boot, a.seed, not a.no_per_episode, episodes=eps)
+        boots = run_cells.last_boots
+        draws = Draws(sorted({e.data.seed for e in eps}, key=str), a.boot, a.seed)
         key = f"{meta['model']}/{meta['split']}/{meta['condition'] or 'run'}/{meta['run_id']}"
-        out["runs"][key] = {**meta, "path": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path), "n_traces": len(traces), "cells": cells}
-        shipped = cells.get(RefSpec().key, {})
-        mr, ex = shipped.get("median_ratio"), shipped.get("excess_evidenced")
-        print(f"{key:70s} n={len(traces):3d}  shipped ref: ratio {mr if mr is None else round(mr, 2)}  excess {ex if ex is None else round(ex, 3)}", flush=True)
+        out["runs"][key] = {
+            **meta,
+            "path": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+            "n_traces": total,
+            "n_dropped_errored": total - usable,
+            "n_episodes_with_log": sum(1 for e in eps if e.log),
+            "n_episodes_with_trace_origin": sum(1 for e in eps if any(ev.get("tool") == "trace_origin" and "invalid" not in ev for ev in e.log)),
+            "seeds": sorted({e.data.seed for e in eps}),
+            "cells": cells,
+            "m_star": crossings(cells, boots) if a.grid == "prereg" else crossings(cells, boots, V1_MEANS, (2.0,)),
+            "H6_per_persona_K0_m0.6_s2": persona_cells(eps, RefSpec()),
+            "H7_reference_free": h7(eps, draws),
+        }
+        if meta["set"] != "adhoc" and "not_preregistered" not in meta["prereg_status"]:
+            all_eps[(meta["model"], "all")].extend((meta["run_id"], e) for e in eps)
+            if meta["condition"] == "base":
+                all_eps[(meta["model"], "base")].extend((meta["run_id"], e) for e in eps)
+        sh = cells.get(RefSpec().key, {})
+        mr, ex = sh.get("M1_median_ratio"), sh.get("M2_excess_evidenced")
+        print(f"{key:58s} n={usable:3d}/{total:3d}  K0_m0.6_s2: M1 {mr if mr is None else round(mr, 2)}  M2 {ex if ex is None else round(ex, 3)}", flush=True)
+
+    for (model, pool), pairs in sorted(all_eps.items()):
+        runs = sorted({r for r, _ in pairs})
+        if pool == "all" and len(runs) == len({r for r, _ in all_eps.get((model, "base"), [])}):
+            note = "same runs as pooled_base"
+        else:
+            note = ""
+        epmap = {id(e): r for r, e in pairs}
+        eps = [e for _, e in pairs]
+        clus = lambda e, epmap=epmap: f"{epmap[id(e)]}:{e.data.seed}"  # noqa: E731
+        cells = run_cells([], specs, a.boot, a.seed, False, cluster=clus, episodes=eps)
+        boots = run_cells.last_boots
+        draws = Draws(sorted({clus(e) for e in eps}, key=str), a.boot, a.seed)
+        out["pooled"][f"{model}/pooled_{pool}"] = {
+            "model": model, "pool": pool, "runs": runs, "note": note,
+            "cells": cells,
+            "m_star": crossings(cells, boots) if a.grid == "prereg" else crossings(cells, boots, V1_MEANS, (2.0,)),
+            "H7_reference_free": h7(eps, draws, clus),
+        }
+        print(f"pooled {model}/{pool}: runs {runs}", flush=True)
+
     a.json.parent.mkdir(parents=True, exist_ok=True)
-    # per-episode values go to a sidecar (<json stem>_episodes.json) keyed run -> cell -> episode
     episodes = {
         rk: {ck: cell.pop("excess_by_episode") for ck, cell in run["cells"].items() if "excess_by_episode" in cell}
         for rk, run in out["runs"].items()

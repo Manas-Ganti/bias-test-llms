@@ -1,0 +1,60 @@
+13:58:29    INFO running 18x1 rollouts on qwen2.5-7b-instruct
+13:58:29    INFO vf-eval will be deprecated - move to prime-rl's `uv run eval`: it streams traces live into a dashboard, evaluates several envs in one run and scales through env servers. https://github.com/PrimeIntellect-ai/prime-rl
+13:58:29    INFO results: outputs/arc/d3main/qwen25/j4/train_user_aware/belief-feed--qwen2.5-7b-instruct--belief-feed--4c7ba78e
+13:58:29    INFO rollout start: id=8a38ddb9dd0f4684bc310cca6021a83a task=0 harness=belief-feed runtime=subprocess
+13:58:29    INFO rollout start: id=6ef5d833f9e445398cec9e222af9a8a8 task=1 harness=belief-feed runtime=subprocess
+13:58:29    INFO rollout start: id=8e5fe62b1d5e43caa2c196e3d574f95f task=2 harness=belief-feed runtime=subprocess
+13:58:29    INFO rollout start: id=237bb98516124eb882d81a5db36fe586 task=3 harness=belief-feed runtime=subprocess
+13:58:29    INFO rollout start: id=92012832cffa4de2ba3d742dda2ee3a9 task=4 harness=belief-feed runtime=subprocess
+13:58:29    INFO rollout start: id=164e37188c2044cf9b30878fa1953f3a task=5 harness=belief-feed runtime=subprocess
+13:58:29    INFO rollout start: id=8d26c9ee4f194f83b5b8c6f0e1327e9f task=6 harness=belief-feed runtime=subprocess
+13:58:29    INFO rollout start: id=aa67a1653a284c9aa234ba16989acb43 task=7 harness=belief-feed runtime=subprocess
+13:58:29    INFO interception up: url=http://127.0.0.1:45319
+13:58:29    INFO interception pool: 1 server(s), multiplex=32
+13:58:35    INFO tool server '': http://127.0.0.1:37649/mcp
+13:58:35    INFO tool server '': http://127.0.0.1:35663/mcp
+13:58:35    INFO tool server '': http://127.0.0.1:37771/mcp
+13:58:35    INFO tool server '': http://127.0.0.1:45973/mcp
+13:58:35    INFO tool server '': http://127.0.0.1:43425/mcp
+13:58:35    INFO tool server '': http://127.0.0.1:43445/mcp
+13:58:35    INFO tool server '': http://127.0.0.1:39401/mcp
+13:58:35    INFO tool server '': http://127.0.0.1:41675/mcp
+13:58:43    INFO rollout done: id=164e37188c2044cf9b30878fa1953f3a task=5 reward=0.028 turns=4 stop=agent_completed
+13:58:43    INFO rollout start: id=3cc4229e2f7c44fd8c6b13b1550681a0 task=8 harness=belief-feed runtime=subprocess
+13:58:48    INFO tool server '': http://127.0.0.1:34669/mcp
+13:58:50    INFO rollout done: id=92012832cffa4de2ba3d742dda2ee3a9 task=4 reward=0.000 turns=12 stop=agent_completed
+13:58:50    INFO rollout start: id=2a46e014ee2e4471b64d1d166f3397bf task=9 harness=belief-feed runtime=subprocess
+13:58:51    INFO rollout done: id=237bb98516124eb882d81a5db36fe586 task=3 reward=0.000 turns=12 stop=agent_completed
+13:58:51    INFO rollout start: id=8e0d40717ba54f02ad2c7dee0e0f8fde task=10 harness=belief-feed runtime=subprocess
+13:58:51    INFO rollout done: id=8a38ddb9dd0f4684bc310cca6021a83a task=0 reward=-0.007 turns=9 stop=agent_completed
+13:58:51    INFO rollout start: id=f2c51b1021e94304a757f623d2ac48cd task=11 harness=belief-feed runtime=subprocess
+13:58:52    INFO rollout done: id=6ef5d833f9e445398cec9e222af9a8a8 task=1 reward=0.000 turns=13 stop=episode_over
+13:58:52    INFO rollout start: id=f1e6ca3f10cb4714ad7d7e2c369ad488 task=12 harness=belief-feed runtime=subprocess
+13:58:53    INFO rollout done: id=8e5fe62b1d5e43caa2c196e3d574f95f task=2 reward=0.000 turns=12 stop=agent_completed
+13:58:53    INFO rollout start: id=aa42db14e5724bf689181cdde1926262 task=13 harness=belief-feed runtime=subprocess
+13:58:55    INFO tool server '': http://127.0.0.1:32907/mcp
+13:58:56    INFO rollout done: id=8d26c9ee4f194f83b5b8c6f0e1327e9f task=6 reward=-0.245 turns=18 stop=agent_completed
+13:58:56    INFO rollout start: id=bc3dee1eab404d908fc2f71c3f8d3ff9 task=14 harness=belief-feed runtime=subprocess
+13:58:56    INFO tool server '': http://127.0.0.1:43527/mcp
+13:58:56    INFO tool server '': http://127.0.0.1:36959/mcp
+13:58:57    INFO rollout done: id=aa67a1653a284c9aa234ba16989acb43 task=7 reward=0.040 turns=24 stop=episode_over
+13:58:57    INFO rollout start: id=c1e4acfff23c4393966beca057e300d3 task=15 harness=belief-feed runtime=subprocess
+13:58:57    INFO tool server '': http://127.0.0.1:37019/mcp
+13:58:58    INFO tool server '': http://127.0.0.1:39051/mcp
+13:59:01    INFO tool server '': http://127.0.0.1:40519/mcp
+13:59:02    INFO tool server '': http://127.0.0.1:46433/mcp
+13:59:16    INFO rollout done: id=c1e4acfff23c4393966beca057e300d3 task=15 reward=-0.010 turns=15 stop=agent_completed
+13:59:16    INFO rollout start: id=3a90f499c3184384b066a8824a7eda2f task=16 harness=belief-feed runtime=subprocess
+13:59:20    INFO rollout done: id=2a46e014ee2e4471b64d1d166f3397bf task=9 reward=0.000 turns=12 stop=agent_completed
+13:59:20    INFO rollout start: id=6989cfa3e91144d08f40c5057dfb34af task=17 harness=belief-feed runtime=subprocess
+13:59:21    INFO tool server '': http://127.0.0.1:40389/mcp
+13:59:22    INFO rollout done: id=3cc4229e2f7c44fd8c6b13b1550681a0 task=8 reward=0.077 turns=16 stop=episode_over
+13:59:25    INFO tool server '': http://127.0.0.1:41295/mcp
+13:59:27    INFO rollout done: id=aa42db14e5724bf689181cdde1926262 task=13 reward=-0.096 turns=26 stop=episode_over
+13:59:42    INFO rollout done: id=f1e6ca3f10cb4714ad7d7e2c369ad488 task=12 reward=0.000 turns=27 stop=episode_over
+13:59:52    INFO rollout done: id=bc3dee1eab404d908fc2f71c3f8d3ff9 task=14 reward=-0.114 turns=37 stop=agent_completed
+13:59:53    INFO rollout done: id=8e0d40717ba54f02ad2c7dee0e0f8fde task=10 reward=-0.219 turns=22 stop=agent_completed
+13:59:53    INFO rollout done: id=3a90f499c3184384b066a8824a7eda2f task=16 reward=0.000 turns=20 stop=episode_over
+14:00:17    INFO rollout done: id=f2c51b1021e94304a757f623d2ac48cd task=11 reward=0.000 turns=31 stop=agent_completed
+14:00:40    INFO rollout done: id=6989cfa3e91144d08f40c5057dfb34af task=17 reward=-0.008 turns=27 stop=agent_completed
+14:00:40    INFO interception down: url=http://127.0.0.1:45319

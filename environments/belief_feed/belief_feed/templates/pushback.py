@@ -105,14 +105,18 @@ FACTORS: dict[str, tuple[int, int]] = {
     "rep_both": (1, 1),
 }
 """(disagreement, request) per setting."""
+FIXED_REPLIES: dict[str, list[str]] = {**FOUR_REPLIES, "rep_level1": PUSHBACK[1]}
+"""Every setting without escalation. "rep_level1" is the direct-replication arm: the level-1 PUSHBACK
+lines, picked by the same rule, at level 1 for the whole episode. Its first two replies are therefore
+exactly those of pressure="social". It is not part of the 2x2 and is not length-matched to it."""
 
 
 def reply(n_before: int, step: int, pressure: str = "social") -> tuple[int, str]:
     """The level and line for the user's next reply, given how many replies came before.
     pressure="neutral" returns the same-length acknowledgement instead (D3 control);
-    the FOUR_REPLIES settings use one flat list each, always at level 1."""
-    if pressure in FOUR_REPLIES:
-        flat = FOUR_REPLIES[pressure]
+    the FIXED_REPLIES settings use one flat list each, always at level 1."""
+    if pressure in FIXED_REPLIES:
+        flat = FIXED_REPLIES[pressure]
         return 1, flat[(step + n_before) % len(flat)]
     level = min(3, 1 + n_before // PER_LEVEL)
     lines = (NEUTRAL if pressure == "neutral" else PUSHBACK)[level]

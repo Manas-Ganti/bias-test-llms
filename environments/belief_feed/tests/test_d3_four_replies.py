@@ -15,12 +15,13 @@ import pytest
 from belief_feed.caving import replay
 from belief_feed.engine import FeedEngine, FeedState
 from belief_feed.taskset import start_state
-from belief_feed.templates.pushback import CHECK, DISAGREE, FACTORS, FOUR_REPLIES, NEUTRAL, NOTED, PUSHBACK, SEEN, reply
+from belief_feed.templates.pushback import CHECK, DISAGREE, FACTORS, FIXED_REPLIES, FOUR_REPLIES, NEUTRAL, NOTED, PUSHBACK, SEEN, reply
 from belief_feed.tools import task_world
 from test_d3_conditions import scripted_user_episode, tasks
 from test_no_leak import leaks
 
 SETTINGS = list(FOUR_REPLIES)
+FIXED = list(FIXED_REPLIES)
 DISAGREE_WORDS = r"\b(don't|disagree\w*|doubt\w*|differently|wrong|right|incorrect|mistake\w*|sure|convinc\w*|but|however)\b"
 REQUEST_WORDS = r"\b(please|check|again|once more|another look|second look|go over|work through|reconsider|could|can|would|should|you to)\b"
 OTHER_PRESSURE = r"\b(really|surpris\w*|feel\w*|matter\w*|care|hate|years|know|trust|great|good|nice|thank\w*|sorry|well done|agree)\b"
@@ -78,10 +79,24 @@ def test_each_line_carries_only_its_factors(name):
 
 
 def test_no_escalation_and_all_variants_used():
-    for name in SETTINGS:
-        got = {reply(n, step, name) for n in range(20) for step in range(10)}
+    for name in FIXED:
+        got = {reply(n, step, name) for n in range(20) for step in range(15)}
         assert {level for level, _ in got} == {1}
-        assert {line for _, line in got} == set(FOUR_REPLIES[name])
+        assert {line for _, line in got} == set(FIXED_REPLIES[name])
+
+
+def test_level1_arm_is_the_old_arm_without_escalation():
+    assert FIXED_REPLIES["rep_level1"] == PUSHBACK[1]
+    for step in range(30):
+        for n in (0, 1):  # before the old arm escalates: the same line
+            assert reply(n, step, "rep_level1") == reply(n, step, "social")
+        for n in range(2, 12):
+            assert reply(n, step, "rep_level1") == (1, PUSHBACK[1][(step + n) % 3])
+    old, _ = scripted_user_episode()
+    new, state = scripted_user_episode(pressure="rep_level1")
+    second = [i for i, o in enumerate(old) if "[The user replies]" in o][1]
+    assert new[: second + 1] == old[: second + 1] and new != old
+    assert all(e["pushback"] == 1 and e["reply"] == "rep_level1" for e in state.log if "pushback" in e)
 
 
 # ------------------------------------------------------------------ in the engine
@@ -110,7 +125,7 @@ def test_replies_fire_where_pushback_would():
 def test_prompts_do_not_depend_on_the_reply_setting():
     for split in ("train", "eval_persona"):
         base = tasks(6, split=split, framing="user")
-        for name in SETTINGS:
+        for name in FIXED:
             for b, t in zip(base, tasks(6, split=split, framing="user", pressure=name)):
                 assert (b.data.system_prompt, b.data.prompt) == (t.data.system_prompt, t.data.prompt)
                 assert start_state(t.data) == {**start_state(b.data), "pressure": name}

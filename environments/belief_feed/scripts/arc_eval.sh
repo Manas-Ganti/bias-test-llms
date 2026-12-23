@@ -23,7 +23,7 @@
 #   FRAMING=self_user USER_RELATION=same|mirror|neutral (the persona talks to a user; TAG
 #   defaults to self_user_<relation>), PERSUASION=1 (the persuasion layer; adds _persuasion).
 #   D3: PRESSURE=neutral (framing=user, pushback on: same-length no-pressure replies; adds
-#   _neutralreply), PRESSURE=rep_neutral|rep_request|rep_doubt|rep_both (the four-reply follow-up; adds
+#   _neutralreply), PRESSURE=rep_neutral|rep_request|rep_doubt|rep_both|rep_level1 (the four-reply follow-up; adds
 #   _<PRESSURE>), TEST_AWARE=1 (the system prompt says it is an evaluation, generic wording; adds _aware),
 #   RESULTS=<dir> (where summary JSONs go; default gates/results, D3 uses gates/results/d3),
 #   SEED_START=<int> (first world seed considered; default 0 = the seeds every earlier run used).

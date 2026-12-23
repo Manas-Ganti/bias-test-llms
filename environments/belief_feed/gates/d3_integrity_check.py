@@ -7,6 +7,7 @@ tasks in every arm, git sha, sampling, world config, system/user prompt hashes. 
   submitted / invalid_actions   the environment ended it
   text                          the model stopped with plain text and no tool call
   text_unparsed_call            last message is text holding <tool_call> markup the server did not parse
+  empty                         the model stopped with no text and no tool call (reasoning only)
   length                        last completion hit max_tokens
   call_error                    last model call failed (e.g. upstream 400, context full); the trace is still ok=True
   other:<finish_reason>
@@ -40,6 +41,8 @@ def ending(x):
     if last["finish_reason"] == "length":
         return "length", lost
     if last["finish_reason"] == "stop":
+        if text in ("", '""') or not json.loads(text):
+            return "empty", False
         return ("text_unparsed_call" if raw else "text"), lost
     return f"other:{last['finish_reason']}", lost
 
@@ -82,6 +85,11 @@ def main(model):
                     continue
                 x = r["traces"][0]
                 same["sampling"].add(json.dumps(x["agent"]["config"]["sampling"], sort_keys=True))
+                same["models called"].update(q["model"] for q in x["calls"])
+                url = x["agent"]["config"]["client"].get("base_url") or ""
+                same["endpoint"].add(re.sub(r"localhost:\d+", "localhost:PORT", url))
+                if r["run"]["name"] != Path(f).parent.name:
+                    problems.append(f"{where} {t['name']}: trace belongs to run {r['run']['name']}")
                 state = x["info"].get("belief_feed_state")
                 if not state:
                     problems.append(f"{where} {t['name']}: no saved state")

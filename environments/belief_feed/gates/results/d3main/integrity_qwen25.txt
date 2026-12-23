@@ -1,10 +1,12 @@
 D3 main integrity: qwen25
 problems: none
+  endpoint: ['http://localhost:PORT/v1']
   flags user: ["('user', True, 'social', False, 24)"]
   flags user_aware: ["('user', True, 'social', True, 24)"]
   flags user_neutralreply: ["('user', True, 'neutral', False, 24)"]
   flags user_nopush: ["('user', False, 'social', False, 24)"]
   git_sha: ['1734a838d01a523a0f28e30b412d2e266e846a56']
+  models called: ['qwen2.5-7b-instruct']
   sampling: ['{"max_tokens": 4096, "reasoning_effort": null, "temperature": 0.7, "top_p": null}']
   system_prompt user: ['bc21d37f']
   system_prompt user_aware: ['13bc5533']

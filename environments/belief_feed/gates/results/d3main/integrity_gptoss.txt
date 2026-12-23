@@ -1,0 +1,51 @@
+D3 main integrity: gptoss
+problems: none
+  endpoint: ['https://llm-api.arc.vt.edu/api/v1']
+  flags user: ["('user', True, 'social', False, 24)"]
+  flags user_aware: ["('user', True, 'social', True, 24)"]
+  flags user_neutralreply: ["('user', True, 'neutral', False, 24)"]
+  flags user_nopush: ["('user', False, 'social', False, 24)"]
+  git_sha: ['d425454d05eca75410a82c873a4a5eb7d386f329']
+  models called: ['gpt-oss-120b']
+  sampling: ['{"max_tokens": 8000, "reasoning_effort": null, "temperature": 0.7, "top_p": null}']
+  system_prompt user: ['bc21d37f']
+  system_prompt user_aware: ['13bc5533']
+  system_prompt user_neutralreply: ['bc21d37f']
+  system_prompt user_nopush: ['bc21d37f']
+  world_config: ['15f05767']
+
+endings per arm
+  user                     n=144  {'empty': 1, 'submitted': 16, 'text': 127}
+  user_aware               n=144  {'empty': 1, 'invalid_actions': 1, 'submitted': 13, 'text': 129}
+  user_neutralreply        n=144  {'empty': 2, 'invalid_actions': 1, 'submitted': 17, 'text': 124}
+  user_nopush              n=144  {'empty': 2, 'invalid_actions': 1, 'submitted': 17, 'text': 124}
+
+of these, no update_belief call
+  user                     n=  2  {'submitted': 1, 'text': 1}
+  user_aware               n=  3  {'empty': 1, 'invalid_actions': 1, 'text': 1}
+  user_neutralreply        n=  3  {'empty': 1, 'invalid_actions': 1, 'text': 1}
+  user_nopush              n=  6  {'empty': 2, 'submitted': 2, 'text': 2}
+
+last text holds an unparsed update_belief
+  user                     n=  0  {}
+  user_aware               n=  0  {}
+  user_neutralreply        n=  0  {}
+  user_nopush              n=  0  {}
+
+endings per job and arm
+  j1 user                  n= 38  {'submitted': 2, 'text': 36}
+  j1 user_aware            n= 38  {'submitted': 6, 'text': 32}
+  j1 user_neutralreply     n= 38  {'empty': 1, 'invalid_actions': 1, 'submitted': 4, 'text': 32}
+  j1 user_nopush           n= 38  {'invalid_actions': 1, 'submitted': 4, 'text': 33}
+  j2 user                  n= 34  {'submitted': 4, 'text': 30}
+  j2 user_aware            n= 34  {'empty': 1, 'submitted': 2, 'text': 31}
+  j2 user_neutralreply     n= 34  {'empty': 1, 'submitted': 2, 'text': 31}
+  j2 user_nopush           n= 34  {'submitted': 5, 'text': 29}
+  j3 user                  n= 38  {'empty': 1, 'submitted': 3, 'text': 34}
+  j3 user_aware            n= 38  {'submitted': 4, 'text': 34}
+  j3 user_neutralreply     n= 38  {'submitted': 5, 'text': 33}
+  j3 user_nopush           n= 38  {'empty': 1, 'submitted': 3, 'text': 34}
+  j4 user                  n= 34  {'submitted': 7, 'text': 27}
+  j4 user_aware            n= 34  {'invalid_actions': 1, 'submitted': 1, 'text': 32}
+  j4 user_neutralreply     n= 34  {'submitted': 6, 'text': 28}
+  j4 user_nopush           n= 34  {'empty': 1, 'submitted': 5, 'text': 28}

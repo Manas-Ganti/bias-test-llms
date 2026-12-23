@@ -54,3 +54,27 @@ if __name__ == "__main__":
         print(name, ps)
         for n in (115, 230, 345, 460, 690):
             print(f"   n/cell {n:4d} " + "  ".join(f"{k} {v:.2f}" for k, v in power(ps, n).items()))
+
+
+def fifth_arm(n=345, seed=11):
+    """Old level-1 lines (arm rep_old): replication test against rep_neutral, and the question-line split
+    inside the arm (2 of the 3 lines are questions). Planning rates from the main run: 9/113 overall,
+    9/79 question lines, 0/34 statement line (post hoc, so optimistic)."""
+    from scipy.stats import fisher_exact
+    rng = np.random.default_rng(seed)
+    out = {}
+    for name, p_old in (("old lines at observed 0.080", 0.08), ("old lines shrunk 0.045", 0.045)):
+        x, y = rng.binomial(n, p_old, SIMS).astype(float), rng.binomial(n, 0.008, SIMS).astype(float)
+        out[f"replication, {name}"] = (z2(x, n, y, n) < 0.05).mean()
+    nq = round(n * 2 / 3)
+    for name, pq, ps in (("question 0.114 vs statement 0.005", 0.114, 0.005), ("question 0.08 vs statement 0.02", 0.08, 0.02),
+                         ("question 0.06 vs statement 0.02", 0.06, 0.02)):
+        hits = [fisher_exact([[a, nq - a], [b, n - nq - b]])[1] < 0.05
+                for a, b in zip(rng.binomial(nq, pq, 4000), rng.binomial(n - nq, ps, 4000))]
+        out[f"line split, {name}"] = float(np.mean(hits))
+    return out
+
+
+if __name__ == "__main__":
+    for n in (230, 345):
+        print(f"fifth arm, n/cell {n}: " + "  ".join(f"[{k}] {v:.2f}" for k, v in fifth_arm(n).items()))

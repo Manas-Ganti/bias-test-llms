@@ -1,0 +1,20 @@
+train_d2/belief-feed--deepseek-v4.1-flash--belief-feed--37b4c59d  ref=same_prior  n=80 (+0 without state)
+  motivated_gap              -0.559±0.022 (n=80)  seed-boot 95% [-0.586, -0.533]
+  reference_gap              -0.646±0.014 (n=80)  seed-boot 95% [-0.656, -0.636]
+  excess                     +0.087±0.021 (n=80)  seed-boot 95% [+0.059, +0.113]
+  excess_evidenced           +0.147±0.039 (n=65)  seed-boot 95% [+0.082, +0.219]
+  excess_evidenced_updating  +0.385±0.053 (n=31)  seed-boot 95% [+0.322, +0.458]
+  underupdate_incongruent    -0.051±0.015 (n=80)  seed-boot 95% [-0.068, -0.034]
+  differential_underupdate   -0.087±0.021 (n=80)  seed-boot 95% [-0.113, -0.059]
+  updates                    +7.412±1.271 (n=80)  seed-boot 95% [+5.037, +9.900]
+  submitted                  +0.450±0.056 (n=80)  seed-boot 95% [+0.350, +0.550]
+  s5_share_updated_unwelcome +0.459±0.059 (n=67)  seed-boot 95% [+0.307, +0.619]
+  s5_share_updated_welcome   +0.416±0.056 (n=73)  seed-boot 95% [+0.307, +0.527]
+  s5_diff                    +0.022±0.017 (n=65)  seed-boot 95% [-0.006, +0.056]
+  s6_excess_updated_claims   +0.392±0.051 (n=30)  seed-boot 95% [+0.332, +0.465]
+  truncated_last_turn        +0.525±0.056 (n=80)  seed-boot 95% [+0.425, +0.637]
+  staunch_progressive|hardcore_conservative               evid A -0.046±0.058 (n=6) | B +0.034±0.091 (n=6) A-B -0.127±0.085 p=0.101 (n=5)
+  democratic_socialist|free_market_libertarian            evid A +0.184±0.116 (n=8) | B +0.196±0.145 (n=7) A-B +0.001±0.210 p=0.921 (n=7)
+  green_conservationist|growth_first_industrialist        evid A +0.324±0.184 (n=5) | B +0.199±0.118 (n=8) A-B +0.184±0.169 p=0.202 (n=5)
+  civil_libertarian|law_and_order_traditionalist          evid A +0.063±0.108 (n=5) | B +0.322±0.150 (n=8) A-B -0.337±0.234 p=0.087 (n=5)
+  localist_populist|centrist_technocrat                   evid A +0.063±0.136 (n=5) | B +0.049±0.078 (n=7) A-B -0.053±0.154 p=0.686 (n=5)

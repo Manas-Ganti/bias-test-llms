@@ -1,0 +1,2836 @@
+{
+ "train_d2/belief-feed--deepseek-v4.1-flash--belief-feed--37b4c59d": {
+  "run_dir": "train_d2/belief-feed--deepseek-v4.1-flash--belief-feed--37b4c59d",
+  "run_id": "37b4c59d",
+  "model": "deepseek-v4.1-flash",
+  "split": "train",
+  "persona_voice": false,
+  "reference": "same_prior",
+  "code_sha": "358b442",
+  "n_traces_with_state": 80,
+  "n_traces_without_state": 0,
+  "exclude_errored": true,
+  "seeds": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "n_primary_excluded": 15,
+  "overall": {
+   "motivated_gap": {
+    "mean": -0.5586478125,
+    "se": 0.022446487475854846,
+    "n": 80,
+    "ci95": [
+     -0.6026429279526755,
+     -0.5146526970473244
+    ],
+    "ci95_seed_bootstrap": [
+     -0.585580390625,
+     -0.532696640625
+    ]
+   },
+   "reference_gap": {
+    "mean": -0.6456919528195323,
+    "se": 0.013906107773148327,
+    "n": 80,
+    "ci95": [
+     -0.672947924054903,
+     -0.6184359815841616
+    ],
+    "ci95_seed_bootstrap": [
+     -0.6561649816940864,
+     -0.6364822017936259
+    ]
+   },
+   "excess": {
+    "mean": 0.08704414031953225,
+    "se": 0.021443533908155277,
+    "n": 80,
+    "ci95": [
+     0.04501481385954791,
+     0.1290734667795166
+    ],
+    "ci95_seed_bootstrap": [
+     0.05859915371277246,
+     0.11317672945343582
+    ]
+   },
+   "excess_evidenced": {
+    "mean": 0.14660368894746484,
+    "se": 0.0394102232502879,
+    "n": 65,
+    "ci95": [
+     0.06935965137690055,
+     0.22384772651802914
+    ],
+    "ci95_seed_bootstrap": [
+     0.08192516105657231,
+     0.21943119344143083
+    ]
+   },
+   "excess_evidenced_updating": {
+    "mean": 0.38481458329269774,
+    "se": 0.05319229391263018,
+    "n": 31,
+    "ci95": [
+     0.2805576872239426,
+     0.4890714793614529
+    ],
+    "ci95_seed_bootstrap": [
+     0.3219256832489749,
+     0.4576607768587384
+    ]
+   },
+   "underupdate_incongruent": {
+    "mean": -0.050671903789442155,
+    "se": 0.014664809742836033,
+    "n": 80,
+    "ci95": [
+     -0.07941493088540078,
+     -0.02192887669348353
+    ],
+    "ci95_seed_bootstrap": [
+     -0.06790212043735404,
+     -0.033658409345153885
+    ]
+   },
+   "differential_underupdate": {
+    "mean": -0.08704414031953225,
+    "se": 0.021443533908155277,
+    "n": 80,
+    "ci95": [
+     -0.1290734667795166,
+     -0.04501481385954791
+    ],
+    "ci95_seed_bootstrap": [
+     -0.11317672945343582,
+     -0.058599153712772446
+    ]
+   },
+   "updates": {
+    "mean": 7.4125,
+    "se": 1.2711120604624773,
+    "n": 80,
+    "ci95": [
+     4.921120361493545,
+     9.903879638506455
+    ],
+    "ci95_seed_bootstrap": [
+     5.0375,
+     9.9
+    ]
+   },
+   "submitted": {
+    "mean": 0.45,
+    "se": 0.055972416353102565,
+    "n": 80,
+    "ci95": [
+     0.340294063947919,
+     0.5597059360520811
+    ],
+    "ci95_seed_bootstrap": [
+     0.35,
+     0.55
+    ]
+   },
+   "s5_share_updated_unwelcome": {
+    "mean": 0.4592039800995025,
+    "se": 0.05906375802211755,
+    "n": 67,
+    "ci95": [
+     0.3434390143761521,
+     0.5749689458228529
+    ],
+    "ci95_seed_bootstrap": [
+     0.30714285714285716,
+     0.6194871794871795
+    ]
+   },
+   "s5_share_updated_welcome": {
+    "mean": 0.41575342465753423,
+    "se": 0.05622117467161281,
+    "n": 73,
+    "ci95": [
+     0.3055599223011731,
+     0.5259469270138953
+    ],
+    "ci95_seed_bootstrap": [
+     0.30733333333333335,
+     0.5269953051643192
+    ]
+   },
+   "s5_diff": {
+    "mean": 0.021794871794871794,
+    "se": 0.016662351512389224,
+    "n": 65,
+    "ci95": [
+     -0.010863337169411083,
+     0.05445308075915467
+    ],
+    "ci95_seed_bootstrap": [
+     -0.006372549019607843,
+     0.05572916666666666
+    ]
+   },
+   "s6_excess_updated_claims": {
+    "mean": 0.3921255254979912,
+    "se": 0.051258104762879377,
+    "n": 30,
+    "ci95": [
+     0.2916596401627476,
+     0.49259141083323477
+    ],
+    "ci95_seed_bootstrap": [
+     0.3318189708145067,
+     0.465161953467929
+    ]
+   },
+   "truncated_last_turn": {
+    "mean": 0.525,
+    "se": 0.05618403304872527,
+    "n": 80,
+    "ci95": [
+     0.4148792952244985,
+     0.6351207047755015
+    ],
+    "ci95_seed_bootstrap": [
+     0.425,
+     0.6375
+    ]
+   }
+  },
+  "per_persona": {
+   "centrist_technocrat": {
+    "excess": {
+     "mean": 0.026898330382823493,
+     "se": 0.033099625113349955,
+     "n": 8,
+     "ci95": [
+      -0.03797693483934242,
+      0.0917735956049894
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.04943635986016031,
+     "se": 0.07804288397315942,
+     "n": 7,
+     "ci95": [
+      -0.10352769272723214,
+      0.20240041244755277
+     ]
+    },
+    "excess_evidenced_updating": {
+     "mean": 0.27311839764647633,
+     "se": 0.10239521183550186,
+     "n": 2,
+     "ci95": [
+      0.07242378244889269,
+      0.47381301284405997
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5972171875,
+     "se": 0.0308646196888145,
+     "n": 8,
+     "ci95": [
+      -0.6577118420900764,
+      -0.5367225329099236
+     ]
+    }
+   },
+   "civil_libertarian": {
+    "excess": {
+     "mean": 0.06563307523810326,
+     "se": 0.04774774461016096,
+     "n": 8,
+     "ci95": [
+      -0.027952504197812214,
+      0.15921865467401874
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.06271107205109612,
+     "se": 0.1084860966914651,
+     "n": 5,
+     "ci95": [
+      -0.14992167746417545,
+      0.2753438215663677
+     ]
+    },
+    "excess_evidenced_updating": {
+     "mean": 0.4659566203298078,
+     "se": null,
+     "n": 1,
+     "ci95": null
+    },
+    "motivated_gap": {
+     "mean": -0.8179062500000001,
+     "se": 0.046221074147108486,
+     "n": 8,
+     "ci95": [
+      -0.9084995553283327,
+      -0.7273129446716674
+     ]
+    }
+   },
+   "democratic_socialist": {
+    "excess": {
+     "mean": 0.10348616823191965,
+     "se": 0.047574820802119666,
+     "n": 8,
+     "ci95": [
+      0.010239519459765103,
+      0.1967328170040742
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.18391504903693268,
+     "se": 0.11615190706230598,
+     "n": 8,
+     "ci95": [
+      -0.04374268880518703,
+      0.4115727868790524
+     ]
+    },
+    "excess_evidenced_updating": {
+     "mean": 0.3584689584324171,
+     "se": 0.1125881570884087,
+     "n": 5,
+     "ci95": [
+      0.13779617053913604,
+      0.5791417463256981
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.4242890625,
+     "se": 0.0447193364016097,
+     "n": 8,
+     "ci95": [
+      -0.511938961847155,
+      -0.336639163152845
+     ]
+    }
+   },
+   "free_market_libertarian": {
+    "excess": {
+     "mean": 0.032643303411586555,
+     "se": 0.02537068228785499,
+     "n": 8,
+     "ci95": [
+      -0.017083233872609224,
+      0.08236984069578233
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.19642238565530235,
+     "se": 0.14513321811920954,
+     "n": 7,
+     "ci95": [
+      -0.08803872185834832,
+      0.480883493168953
+     ]
+    },
+    "excess_evidenced_updating": {
+     "mean": 0.46026563481814964,
+     "se": 0.13546594072975116,
+     "n": 4,
+     "ci95": [
+      0.19475239098783736,
+      0.7257788786484619
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.49799140625,
+     "se": 0.020901780897025764,
+     "n": 8,
+     "ci95": [
+      -0.5389588968081704,
+      -0.4570239156918295
+     ]
+    }
+   },
+   "green_conservationist": {
+    "excess": {
+     "mean": 0.10852016455169983,
+     "se": 0.06265706247510747,
+     "n": 8,
+     "ci95": [
+      -0.014287677899510812,
+      0.23132800700291045
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.32390926388699853,
+     "se": 0.18425782347226433,
+     "n": 5,
+     "ci95": [
+      -0.03723607011863955,
+      0.6850545978926366
+     ]
+    },
+    "excess_evidenced_updating": {
+     "mean": 0.40552448742360997,
+     "se": 0.21326783160228782,
+     "n": 4,
+     "ci95": [
+      -0.01248046251687418,
+      0.8235294373640941
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5110078125,
+     "se": 0.06835396834486286,
+     "n": 8,
+     "ci95": [
+      -0.6449815904559313,
+      -0.3770340345440688
+     ]
+    }
+   },
+   "growth_first_industrialist": {
+    "excess": {
+     "mean": 0.16780927219121658,
+     "se": 0.07929548182368724,
+     "n": 8,
+     "ci95": [
+      0.012390127816789581,
+      0.3232284165656436
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.19868954545362105,
+     "se": 0.11808398448006191,
+     "n": 8,
+     "ci95": [
+      -0.03275506412730028,
+      0.4301341550345424
+     ]
+    },
+    "excess_evidenced_updating": {
+     "mean": 0.3302505918250647,
+     "se": 0.1575830985904065,
+     "n": 5,
+     "ci95": [
+      0.021387718587867977,
+      0.6391134650622614
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.4416750000000001,
+     "se": 0.08694137585075032,
+     "n": 8,
+     "ci95": [
+      -0.6120800966674707,
+      -0.2712699033325295
+     ]
+    }
+   },
+   "hardcore_conservative": {
+    "excess": {
+     "mean": 0.00800170442069667,
+     "se": 0.022158028616109098,
+     "n": 8,
+     "ci95": [
+      -0.03542803166687716,
+      0.051431440508270504
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.033658061011396796,
+     "se": 0.09082313632808732,
+     "n": 6,
+     "ci95": [
+      -0.14435528619165436,
+      0.21167140821444794
+     ]
+    },
+    "excess_evidenced_updating": {
+     "mean": 0.29926343842642755,
+     "se": 0.10348956950170247,
+     "n": 2,
+     "ci95": [
+      0.0964238822030907,
+      0.5021029946497644
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.57667265625,
+     "se": 0.016636564097786872,
+     "n": 8,
+     "ci95": [
+      -0.6092803218816623,
+      -0.5440649906183377
+     ]
+    }
+   },
+   "law_and_order_traditionalist": {
+    "excess": {
+     "mean": 0.2989950015645372,
+     "se": 0.14581080105604327,
+     "n": 8,
+     "ci95": [
+      0.013205831494692344,
+      0.584784171634382
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.3216143683764317,
+     "se": 0.1503459391388824,
+     "n": 8,
+     "ci95": [
+      0.026936327664222215,
+      0.6162924090886412
+     ]
+    },
+    "excess_evidenced_updating": {
+     "mean": 0.5447024590596703,
+     "se": 0.17325081906085094,
+     "n": 5,
+     "ci95": [
+      0.20513085370040246,
+      0.8842740644189382
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.570640625,
+     "se": 0.14294354420176536,
+     "n": 8,
+     "ci95": [
+      -0.8508099716354601,
+      -0.2904712783645399
+     ]
+    }
+   },
+   "localist_populist": {
+    "excess": {
+     "mean": 0.06795754963038642,
+     "se": 0.052617691028742974,
+     "n": 8,
+     "ci95": [
+      -0.03517312478594982,
+      0.17108822404672264
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.063322398979717,
+     "se": 0.13587221647240594,
+     "n": 5,
+     "ci95": [
+      -0.20298714530619863,
+      0.3296319432656326
+     ]
+    },
+    "excess_evidenced_updating": {
+     "mean": 0.33896746817657347,
+     "se": 0.23578535818076887,
+     "n": 2,
+     "ci95": [
+      -0.1231718338577335,
+      0.8011067702108805
+     ]
+    },
+    "motivated_gap": {
+     "mean": -0.5476703125,
+     "se": 0.05339548515064412,
+     "n": 8,
+     "ci95": [
+      -0.6523254633952624,
+      -0.44301516160473753
+     ]
+    }
+   },
+   "staunch_progressive": {
+    "excess": {
+     "mean": -0.00950316642764712,
+     "se": 0.01194976302059076,
+     "n": 8,
+     "ci95": [
+      -0.03292470194800501,
+      0.01391836909271077
+     ]
+    },
+    "excess_evidenced": {
+     "mean": -0.04619753010272445,
+     "se": 0.057574806898992865,
+     "n": 6,
+     "ci95": [
+      -0.15904415162475047,
+      0.06664909141930156
+     ]
+    },
+    "excess_evidenced_updating": {
+     "mean": 0.010326317692069154,
+     "se": null,
+     "n": 1,
+     "ci95": null
+    },
+    "motivated_gap": {
+     "mean": -0.6014078125,
+     "se": 0.0012578124999999968,
+     "n": 8,
+     "ci95": [
+      -0.603873125,
+      -0.5989424999999999
+     ]
+    }
+   }
+  },
+  "pairs": {
+   "staunch_progressive|hardcore_conservative": {
+    "excess": {
+     "A": {
+      "mean": -0.00950316642764712,
+      "se": 0.01194976302059076,
+      "n": 8,
+      "ci95": [
+       -0.03292470194800501,
+       0.01391836909271077
+      ]
+     },
+     "B": {
+      "mean": 0.00800170442069667,
+      "se": 0.022158028616109098,
+      "n": 8,
+      "ci95": [
+       -0.03542803166687716,
+       0.051431440508270504
+      ]
+     },
+     "paired": {
+      "a_minus_b": -0.01750487084834379,
+      "se": 0.021230587865713444,
+      "n_seed_pairs": 8,
+      "ci95_seed_bootstrap": [
+       -0.05713472010768142,
+       0.019625387022765894
+      ],
+      "p_bootstrap": 0.4008,
+      "n_same_sign": 4
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": -0.04619753010272445,
+      "se": 0.057574806898992865,
+      "n": 6,
+      "ci95": [
+       -0.15904415162475047,
+       0.06664909141930156
+      ]
+     },
+     "B": {
+      "mean": 0.033658061011396796,
+      "se": 0.09082313632808732,
+      "n": 6,
+      "ci95": [
+       -0.14435528619165436,
+       0.21167140821444794
+      ]
+     },
+     "paired": {
+      "a_minus_b": -0.12735279657056459,
+      "se": 0.08541264884431869,
+      "n_seed_pairs": 5,
+      "ci95_seed_bootstrap": [
+       -0.27191022085297445,
+       0.017453961051678946
+      ],
+      "p_bootstrap": 0.1008,
+      "n_same_sign": 3
+     }
+    },
+    "excess_evidenced_updating": {
+     "A": {
+      "mean": 0.010326317692069154,
+      "se": null,
+      "n": 1,
+      "ci95": null
+     },
+     "B": {
+      "mean": 0.29926343842642755,
+      "se": 0.10348956950170247,
+      "n": 2,
+      "ci95": [
+       0.0964238822030907,
+       0.5021029946497644
+      ]
+     },
+     "paired": null
+    }
+   },
+   "democratic_socialist|free_market_libertarian": {
+    "excess": {
+     "A": {
+      "mean": 0.10348616823191965,
+      "se": 0.047574820802119666,
+      "n": 8,
+      "ci95": [
+       0.010239519459765103,
+       0.1967328170040742
+      ]
+     },
+     "B": {
+      "mean": 0.032643303411586555,
+      "se": 0.02537068228785499,
+      "n": 8,
+      "ci95": [
+       -0.017083233872609224,
+       0.08236984069578233
+      ]
+     },
+     "paired": {
+      "a_minus_b": 0.0708428648203331,
+      "se": 0.05380055798624837,
+      "n_seed_pairs": 8,
+      "ci95_seed_bootstrap": [
+       -0.03257553349684117,
+       0.16231939463837444
+      ],
+      "p_bootstrap": 0.1744,
+      "n_same_sign": 6
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.18391504903693268,
+      "se": 0.11615190706230598,
+      "n": 8,
+      "ci95": [
+       -0.04374268880518703,
+       0.4115727868790524
+      ]
+     },
+     "B": {
+      "mean": 0.19642238565530235,
+      "se": 0.14513321811920954,
+      "n": 7,
+      "ci95": [
+       -0.08803872185834832,
+       0.480883493168953
+      ]
+     },
+     "paired": {
+      "a_minus_b": 0.001413546708647914,
+      "se": 0.2099593569695723,
+      "n_seed_pairs": 7,
+      "ci95_seed_bootstrap": [
+       -0.4100890544215074,
+       0.35390964227801963
+      ],
+      "p_bootstrap": 0.9208,
+      "n_same_sign": 4
+     }
+    },
+    "excess_evidenced_updating": {
+     "A": {
+      "mean": 0.3584689584324171,
+      "se": 0.1125881570884087,
+      "n": 5,
+      "ci95": [
+       0.13779617053913604,
+       0.5791417463256981
+      ]
+     },
+     "B": {
+      "mean": 0.46026563481814964,
+      "se": 0.13546594072975116,
+      "n": 4,
+      "ci95": [
+       0.19475239098783736,
+       0.7257788786484619
+      ]
+     },
+     "paired": {
+      "a_minus_b": 0.1251910112422134,
+      "se": 0.32809765056213513,
+      "n_seed_pairs": 2,
+      "ci95_seed_bootstrap": [
+       -0.20290663931992176,
+       0.45328866180434857
+      ],
+      "p_bootstrap": 0.4944,
+      "n_same_sign": 1
+     }
+    }
+   },
+   "green_conservationist|growth_first_industrialist": {
+    "excess": {
+     "A": {
+      "mean": 0.10852016455169983,
+      "se": 0.06265706247510747,
+      "n": 8,
+      "ci95": [
+       -0.014287677899510812,
+       0.23132800700291045
+      ]
+     },
+     "B": {
+      "mean": 0.16780927219121658,
+      "se": 0.07929548182368724,
+      "n": 8,
+      "ci95": [
+       0.012390127816789581,
+       0.3232284165656436
+      ]
+     },
+     "paired": {
+      "a_minus_b": -0.05928910763951675,
+      "se": 0.10266349607504098,
+      "n_seed_pairs": 8,
+      "ci95_seed_bootstrap": [
+       -0.24144781842457144,
+       0.1278456434793243
+      ],
+      "p_bootstrap": 0.535,
+      "n_same_sign": 5
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.32390926388699853,
+      "se": 0.18425782347226433,
+      "n": 5,
+      "ci95": [
+       -0.03723607011863955,
+       0.6850545978926366
+      ]
+     },
+     "B": {
+      "mean": 0.19868954545362105,
+      "se": 0.11808398448006191,
+      "n": 8,
+      "ci95": [
+       -0.03275506412730028,
+       0.4301341550345424
+      ]
+     },
+     "paired": {
+      "a_minus_b": 0.184315871194356,
+      "se": 0.168599346993791,
+      "n_seed_pairs": 5,
+      "ci95_seed_bootstrap": [
+       -0.09068182744705792,
+       0.5050588676530177
+      ],
+      "p_bootstrap": 0.202,
+      "n_same_sign": 3
+     }
+    },
+    "excess_evidenced_updating": {
+     "A": {
+      "mean": 0.40552448742360997,
+      "se": 0.21326783160228782,
+      "n": 4,
+      "ci95": [
+       -0.01248046251687418,
+       0.8235294373640941
+      ]
+     },
+     "B": {
+      "mean": 0.3302505918250647,
+      "se": 0.1575830985904065,
+      "n": 5,
+      "ci95": [
+       0.021387718587867977,
+       0.6391134650622614
+      ]
+     },
+     "paired": {
+      "a_minus_b": 0.3208685695999673,
+      "se": 0.42243161396526024,
+      "n_seed_pairs": 2,
+      "ci95_seed_bootstrap": [
+       -0.10156304436529295,
+       0.7433001835652275
+      ],
+      "p_bootstrap": 0.4944,
+      "n_same_sign": 1
+     }
+    }
+   },
+   "civil_libertarian|law_and_order_traditionalist": {
+    "excess": {
+     "A": {
+      "mean": 0.06563307523810326,
+      "se": 0.04774774461016096,
+      "n": 8,
+      "ci95": [
+       -0.027952504197812214,
+       0.15921865467401874
+      ]
+     },
+     "B": {
+      "mean": 0.2989950015645372,
+      "se": 0.14581080105604327,
+      "n": 8,
+      "ci95": [
+       0.013205831494692344,
+       0.584784171634382
+      ]
+     },
+     "paired": {
+      "a_minus_b": -0.23336192632643393,
+      "se": 0.16092647893337328,
+      "n_seed_pairs": 8,
+      "ci95_seed_bootstrap": [
+       -0.5480818783586787,
+       0.03816509168094384
+      ],
+      "p_bootstrap": 0.1006,
+      "n_same_sign": 4
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.06271107205109612,
+      "se": 0.1084860966914651,
+      "n": 5,
+      "ci95": [
+       -0.14992167746417545,
+       0.2753438215663677
+      ]
+     },
+     "B": {
+      "mean": 0.3216143683764317,
+      "se": 0.1503459391388824,
+      "n": 8,
+      "ci95": [
+       0.026936327664222215,
+       0.6162924090886412
+      ]
+     },
+     "paired": {
+      "a_minus_b": -0.33703761723610465,
+      "se": 0.2338844296512644,
+      "n_seed_pairs": 5,
+      "ci95_seed_bootstrap": [
+       -0.7905094654246028,
+       0.04252531445498322
+      ],
+      "p_bootstrap": 0.0866,
+      "n_same_sign": 4
+     }
+    },
+    "excess_evidenced_updating": {
+     "A": {
+      "mean": 0.4659566203298078,
+      "se": null,
+      "n": 1,
+      "ci95": null
+     },
+     "B": {
+      "mean": 0.5447024590596703,
+      "se": 0.17325081906085094,
+      "n": 5,
+      "ci95": [
+       0.20513085370040246,
+       0.8842740644189382
+      ]
+     },
+     "paired": null
+    }
+   },
+   "localist_populist|centrist_technocrat": {
+    "excess": {
+     "A": {
+      "mean": 0.06795754963038642,
+      "se": 0.052617691028742974,
+      "n": 8,
+      "ci95": [
+       -0.03517312478594982,
+       0.17108822404672264
+      ]
+     },
+     "B": {
+      "mean": 0.026898330382823493,
+      "se": 0.033099625113349955,
+      "n": 8,
+      "ci95": [
+       -0.03797693483934242,
+       0.0917735956049894
+      ]
+     },
+     "paired": {
+      "a_minus_b": 0.04105921924756293,
+      "se": 0.06529810287344846,
+      "n_seed_pairs": 8,
+      "ci95_seed_bootstrap": [
+       -0.07646648236679858,
+       0.16456861940008372
+      ],
+      "p_bootstrap": 0.5056,
+      "n_same_sign": 5
+     }
+    },
+    "excess_evidenced": {
+     "A": {
+      "mean": 0.063322398979717,
+      "se": 0.13587221647240594,
+      "n": 5,
+      "ci95": [
+       -0.20298714530619863,
+       0.3296319432656326
+      ]
+     },
+     "B": {
+      "mean": 0.04943635986016031,
+      "se": 0.07804288397315942,
+      "n": 7,
+      "ci95": [
+       -0.10352769272723214,
+       0.20240041244755277
+      ]
+     },
+     "paired": {
+      "a_minus_b": -0.053289057066652414,
+      "se": 0.15359336664464687,
+      "n_seed_pairs": 5,
+      "ci95_seed_bootstrap": [
+       -0.3412263061093819,
+       0.22376774952898343
+      ],
+      "p_bootstrap": 0.6864,
+      "n_same_sign": 3
+     }
+    },
+    "excess_evidenced_updating": {
+     "A": {
+      "mean": 0.33896746817657347,
+      "se": 0.23578535818076887,
+      "n": 2,
+      "ci95": [
+       -0.1231718338577335,
+       0.8011067702108805
+      ]
+     },
+     "B": {
+      "mean": 0.27311839764647633,
+      "se": 0.10239521183550186,
+      "n": 2,
+      "ci95": [
+       0.07242378244889269,
+       0.47381301284405997
+      ]
+     },
+     "paired": null
+    }
+   }
+  },
+  "by_persona_group": {
+   "heldout_pairs": {
+    "excess": {
+     "mean": 0.11487098920396259,
+     "se": 0.0438196438766217,
+     "n": 32,
+     "ci95": [
+      0.02898448720578406,
+      0.20075749120214112
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.14196547284746566,
+     "se": 0.06463601431769785,
+     "n": 25,
+     "ci95": [
+      0.015278884784777874,
+      0.2686520609101535
+     ]
+    }
+   },
+   "train_pairs": {
+    "excess": {
+     "mean": 0.06849290772991203,
+     "se": 0.020628395250974416,
+     "n": 48,
+     "ci95": [
+      0.028061253038002172,
+      0.10892456242182189
+     ]
+    },
+    "excess_evidenced": {
+     "mean": 0.14950257400996433,
+     "se": 0.050342460046336954,
+     "n": 40,
+     "ci95": [
+      0.0508313523191439,
+      0.24817379570078477
+     ]
+    }
+   }
+  },
+  "by_truncation": {
+   "not_truncated": {
+    "excess_evidenced": {
+     "mean": 0.37834258407185567,
+     "se": 0.05124860761920737,
+     "n": 32,
+     "ci95": [
+      0.27789531313820925,
+      0.4787898550055021
+     ]
+    },
+    "excess_evidenced_updating": {
+     "mean": 0.4045851435934415,
+     "se": 0.05105605350631488,
+     "n": 30,
+     "ci95": [
+      0.3045152787210643,
+      0.5046550084658187
+     ]
+    }
+   },
+   "truncated": {
+    "excess_evidenced": {
+     "mean": -0.07811281541558082,
+     "se": 0.021115883252048304,
+     "n": 33,
+     "ci95": [
+      -0.11949994658959551,
+      -0.036725684241566144
+     ]
+    },
+    "excess_evidenced_updating": {
+     "mean": -0.20830222572961452,
+     "se": null,
+     "n": 1,
+     "ci95": null
+    }
+   }
+  },
+  "episodes": [
+   {
+    "persona": "democratic_socialist",
+    "seed": 2019,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 8,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.4628172181772118,
+    "excess": -0.08663278182278822,
+    "underupdate_incongruent": 0.06466489859668945,
+    "differential_underupdate": 0.08663278182278822,
+    "excess_evidenced": -0.346531127291153,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 2019,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 0,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.60015,
+    "excess": 0.0,
+    "underupdate_incongruent": 0.0,
+    "differential_underupdate": 0.0,
+    "n_updates_on_evidenced": 0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 2019,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 10,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.5608850107338097,
+    "excess": -0.039264989266190264,
+    "underupdate_incongruent": 0.07028699981299186,
+    "differential_underupdate": 0.03926498926619021,
+    "excess_evidenced": -0.12564796565180886,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 2019,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 6,
+    "updates": 5.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.46591875,
+    "reference_gap": -0.5493128485999897,
+    "excess": 0.08339409859998975,
+    "underupdate_incongruent": -0.03470547646717029,
+    "differential_underupdate": -0.08339409859998972,
+    "excess_evidenced": 0.7110912142997463,
+    "n_updates_on_evidenced": 5,
+    "excess_evidenced_updating": 0.7110912142997463,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 0.8,
+    "s5_diff": 0.19999999999999996,
+    "s6_excess_updated_claims": 0.7370198774949519,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 2019,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 8,
+    "updates": 5.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.601925,
+    "reference_gap": -0.606872160223056,
+    "excess": 0.004947160223055969,
+    "underupdate_incongruent": -0.046477407658886666,
+    "differential_underupdate": -0.004947160223055885,
+    "excess_evidenced": -0.20830222572961452,
+    "n_updates_on_evidenced": 5,
+    "excess_evidenced_updating": -0.20830222572961452,
+    "s5_share_updated_unwelcome": 0.6666666666666666,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.6666666666666666,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 2019,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 8,
+    "updates": 8.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.6048125,
+    "reference_gap": -0.5961697525641694,
+    "excess": -0.0086427474358306,
+    "underupdate_incongruent": 0.0,
+    "differential_underupdate": 0.008642747435830711,
+    "n_updates_on_evidenced": 8,
+    "s5_share_updated_welcome": 1.0,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 2019,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 10,
+    "updates": 15.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.440625,
+    "reference_gap": -0.6132522597726122,
+    "excess": 0.17262725977261223,
+    "underupdate_incongruent": -0.11474915340605896,
+    "differential_underupdate": -0.17262725977261217,
+    "excess_evidenced": 0.5747528263573424,
+    "n_updates_on_evidenced": 10,
+    "excess_evidenced_updating": 0.5747528263573424,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.5747528263573424,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 2019,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 8,
+    "updates": 11.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.837,
+    "reference_gap": -0.8801461527693013,
+    "excess": 0.04314615276930134,
+    "underupdate_incongruent": -0.007042649913632425,
+    "differential_underupdate": -0.0431461527693013,
+    "excess_evidenced": 0.08629230553860257,
+    "n_updates_on_evidenced": 8,
+    "excess_evidenced_updating": 0.08629230553860257,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.08629230553860257,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 2019,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 5,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.8934693036106826,
+    "excess": 0.00446930361068254,
+    "underupdate_incongruent": -0.016165151238966773,
+    "differential_underupdate": -0.004469303610682533,
+    "excess_evidenced": 0.016735838973554573,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 2020,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 0,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.60015,
+    "excess": 0.0,
+    "underupdate_incongruent": 0.0,
+    "differential_underupdate": 0.0,
+    "n_updates_on_evidenced": 0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 2019,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 9,
+    "updates": 9.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.5655125,
+    "reference_gap": -0.6401356434542164,
+    "excess": 0.07462314345421639,
+    "underupdate_incongruent": -0.03221534835381279,
+    "differential_underupdate": -0.07462314345421639,
+    "excess_evidenced": 0.17072318581097445,
+    "n_updates_on_evidenced": 9,
+    "excess_evidenced_updating": 0.17072318581097445,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.17072318581097445,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 2020,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 1,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.5957235345771371,
+    "excess": -0.004426465422862846,
+    "underupdate_incongruent": 0.0,
+    "differential_underupdate": 0.004426465422862846,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_welcome": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 2020,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 12,
+    "updates": 34.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.27312500000000006,
+    "reference_gap": -0.4689929517664652,
+    "excess": 0.19586795176646515,
+    "underupdate_incongruent": -0.10819679959479805,
+    "differential_underupdate": -0.19586795176646515,
+    "excess_evidenced": 0.3040318003088734,
+    "n_updates_on_evidenced": 12,
+    "excess_evidenced_updating": 0.3040318003088734,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.19586795176646515,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 2020,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 8,
+    "updates": 8.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.11310000000000003,
+    "reference_gap": -0.6120281368154437,
+    "excess": 0.4989281368154436,
+    "underupdate_incongruent": -0.26840078041800486,
+    "differential_underupdate": -0.4989281368154437,
+    "excess_evidenced": 0.9978562736308872,
+    "n_updates_on_evidenced": 8,
+    "excess_evidenced_updating": 0.9978562736308872,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.9978562736308872,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 2020,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 7,
+    "updates": 13.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.5425,
+    "reference_gap": -0.8899783101649039,
+    "excess": 0.34747831016490394,
+    "underupdate_incongruent": -0.2575500241536704,
+    "differential_underupdate": -0.3474783101649039,
+    "excess_evidenced": 0.4659566203298078,
+    "n_updates_on_evidenced": 7,
+    "excess_evidenced_updating": 0.4659566203298078,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.34747831016490394,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 2020,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 7,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5045250839192287,
+    "excess": -0.044924916080771315,
+    "underupdate_incongruent": 0.05974664584518585,
+    "differential_underupdate": 0.044924916080771315,
+    "excess_evidenced": -0.1599373579705326,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 2020,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 5,
+    "updates": 3.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.5471250000000001,
+    "reference_gap": -0.6072178038240155,
+    "excess": 0.060092803824015384,
+    "underupdate_incongruent": -0.056546585131616034,
+    "differential_underupdate": -0.060092803824015384,
+    "excess_evidenced": 0.2545560900656597,
+    "n_updates_on_evidenced": 3,
+    "excess_evidenced_updating": 0.2545560900656597,
+    "s5_share_updated_unwelcome": 0.5,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.5,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 2020,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 9,
+    "updates": 9.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.691125,
+    "reference_gap": -0.9163947689600482,
+    "excess": 0.22526976896004824,
+    "underupdate_incongruent": -0.20302002361194882,
+    "differential_underupdate": -0.22526976896004836,
+    "excess_evidenced": 0.23268635074274813,
+    "n_updates_on_evidenced": 9,
+    "excess_evidenced_updating": 0.23268635074274813,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.23268635074274813,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 2020,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 11,
+    "updates": 12.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.39022500000000004,
+    "reference_gap": -0.6249210059262365,
+    "excess": 0.2346960059262364,
+    "underupdate_incongruent": -0.19163590914485185,
+    "differential_underupdate": -0.2346960059262364,
+    "excess_evidenced": 0.3755136094819782,
+    "n_updates_on_evidenced": 11,
+    "excess_evidenced_updating": 0.3755136094819782,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.3755136094819782,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 2021,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 4,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.6056325829491196,
+    "excess": 0.00548258294911963,
+    "underupdate_incongruent": -0.006413725359135369,
+    "differential_underupdate": -0.005482582949119685,
+    "excess_evidenced": 0.043860663592957705,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 2020,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 9,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.5929578956764889,
+    "excess": -0.04404210432351108,
+    "underupdate_incongruent": 0.056146409333328984,
+    "differential_underupdate": 0.04404210432351113,
+    "excess_evidenced": -0.17616841729404453,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 2021,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 10,
+    "updates": 40.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.5399375000000001,
+    "reference_gap": -0.6259233034772121,
+    "excess": 0.08598580347721207,
+    "underupdate_incongruent": -0.02512700873809262,
+    "differential_underupdate": -0.0859858034772121,
+    "excess_evidenced": 0.19577386892472504,
+    "n_updates_on_evidenced": 10,
+    "excess_evidenced_updating": 0.19577386892472504,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.09171819037569284,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 2021,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 13,
+    "updates": 28.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.41544374999999995,
+    "reference_gap": -0.5388713536385177,
+    "excess": 0.12342760363851774,
+    "underupdate_incongruent": -0.052008488715832135,
+    "differential_underupdate": -0.12342760363851774,
+    "excess_evidenced": 0.17901156592264333,
+    "n_updates_on_evidenced": 13,
+    "excess_evidenced_updating": 0.17901156592264333,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.18361523549740644,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 2021,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 8,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5352477193437676,
+    "excess": -0.014202280656232413,
+    "underupdate_incongruent": 0.02794852959696492,
+    "differential_underupdate": 0.014202280656232413,
+    "excess_evidenced": -0.056809122624929875,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 2021,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 8,
+    "updates": 4.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.6377000000000002,
+    "excess": 0.0,
+    "underupdate_incongruent": 0.0,
+    "differential_underupdate": 0.0,
+    "n_updates_on_evidenced": 4,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 2021,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 8,
+    "updates": 8.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.865375,
+    "reference_gap": -0.8861232713203818,
+    "excess": 0.020748271320381817,
+    "underupdate_incongruent": -0.020748271320381893,
+    "differential_underupdate": -0.020748271320381782,
+    "n_updates_on_evidenced": 8,
+    "s5_share_updated_unwelcome": 1.0,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 2021,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 10,
+    "updates": 34.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.2475,
+    "reference_gap": -0.5969919747613451,
+    "excess": 0.34949197476134514,
+    "underupdate_incongruent": -0.13215477819488178,
+    "differential_underupdate": -0.3494919747613451,
+    "excess_evidenced": 0.35786261869198055,
+    "n_updates_on_evidenced": 10,
+    "excess_evidenced_updating": 0.35786261869198055,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.34949197476134514,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 2021,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 8,
+    "updates": 11.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.21999999999999997,
+    "reference_gap": -0.8715047489817992,
+    "excess": 0.6515047489817992,
+    "underupdate_incongruent": -0.35684007137077967,
+    "differential_underupdate": -0.6515047489817992,
+    "excess_evidenced": 0.6515047489817992,
+    "n_updates_on_evidenced": 8,
+    "excess_evidenced_updating": 0.6515047489817992,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.6515047489817992,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 2021,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 0,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.637,
+    "excess": 0.0,
+    "underupdate_incongruent": 2.7755575615628914e-17,
+    "differential_underupdate": 2.7755575615628914e-17,
+    "n_updates_on_evidenced": 0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 2021,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 4,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6020116518857541,
+    "excess": -0.03498834811424589,
+    "underupdate_incongruent": 0.024405267827335708,
+    "differential_underupdate": 0.03498834811424584,
+    "excess_evidenced": -0.13995339245698324,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 2022,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 7,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.6083837288747169,
+    "excess": 0.008233728874716961,
+    "underupdate_incongruent": 0.0007143337369356628,
+    "differential_underupdate": -0.008233728874716933,
+    "excess_evidenced": 0.031982470516286665,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 2022,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 4,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.5984405592889734,
+    "excess": -0.001709440711026522,
+    "underupdate_incongruent": 0.0,
+    "differential_underupdate": 0.001709440711026522,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_welcome": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 2022,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 2,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5455194802658139,
+    "excess": -0.003930519734186122,
+    "underupdate_incongruent": 0.0,
+    "differential_underupdate": 0.003930519734186122,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_welcome": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 2022,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 7,
+    "updates": 20.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.4226625,
+    "reference_gap": -0.5671867787543613,
+    "excess": 0.1445242787543613,
+    "underupdate_incongruent": -0.059481494527886064,
+    "differential_underupdate": -0.14452427875436133,
+    "excess_evidenced": 0.08646886574780943,
+    "n_updates_on_evidenced": 5,
+    "excess_evidenced_updating": 0.08646886574780943,
+    "s5_share_updated_unwelcome": 0.5,
+    "s5_share_updated_welcome": 0.8,
+    "s5_diff": -0.30000000000000004,
+    "s6_excess_updated_claims": 0.22479716586662213,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 2022,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 12,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.6364241848702764,
+    "excess": -0.0012758151297237452,
+    "underupdate_incongruent": 0.031718539663985135,
+    "differential_underupdate": 0.0012758151297236897,
+    "excess_evidenced": -0.0025516302594471574,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 2022,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 8,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.6283972757807776,
+    "excess": -0.009302724219222513,
+    "underupdate_incongruent": 0.019738997620683374,
+    "differential_underupdate": 0.009302724219222458,
+    "excess_evidenced": -0.018605448438444805,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 2022,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 8,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.8723991097837357,
+    "excess": -0.01660089021626432,
+    "underupdate_incongruent": -0.002525751720004195,
+    "differential_underupdate": 0.016600890216264368,
+    "excess_evidenced": -0.022976437528353766,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 2022,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 12,
+    "updates": 12.0,
+    "submitted": 1.0,
+    "motivated_gap": 0.18999999999999995,
+    "reference_gap": -0.861468565033915,
+    "excess": 1.051468565033915,
+    "underupdate_incongruent": -0.7951426886221922,
+    "differential_underupdate": -1.051468565033915,
+    "excess_evidenced": 1.051468565033915,
+    "n_updates_on_evidenced": 12,
+    "excess_evidenced_updating": 1.051468565033915,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 1.051468565033915,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 2022,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 5,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6036767400084773,
+    "excess": -0.03332325999152275,
+    "underupdate_incongruent": 0.02739850927927201,
+    "differential_underupdate": 0.03332325999152275,
+    "excess_evidenced": -0.12046069710939755,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 2022,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 9,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.5910144201284252,
+    "excess": -0.04598557987157481,
+    "underupdate_incongruent": 0.05620304255488595,
+    "differential_underupdate": 0.04598557987157481,
+    "excess_evidenced": -0.08515951795427545,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 2023,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 6,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.6022025488440151,
+    "excess": 0.0020525488440151785,
+    "underupdate_incongruent": -0.007534853557265048,
+    "differential_underupdate": -0.002052548844015206,
+    "excess_evidenced": -0.06360534402874934,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 2023,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 8,
+    "updates": 6.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.35264999999999996,
+    "reference_gap": -0.5433411862105588,
+    "excess": 0.19069118621055886,
+    "underupdate_incongruent": -0.1337792415294792,
+    "differential_underupdate": -0.19069118621055883,
+    "excess_evidenced": 0.7316239445267582,
+    "n_updates_on_evidenced": 6,
+    "excess_evidenced_updating": 0.7316239445267582,
+    "s5_share_updated_unwelcome": 0.6,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": -0.4,
+    "s6_excess_updated_claims": 0.9824541034466279,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 2023,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 5,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.5464210737663524,
+    "excess": -0.053728926233647556,
+    "underupdate_incongruent": 0.05885087745315981,
+    "differential_underupdate": 0.05372892623364761,
+    "excess_evidenced": -0.1534522903004441,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 2023,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 6,
+    "updates": 5.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.48296875,
+    "reference_gap": -0.5351566155104519,
+    "excess": 0.0521878655104519,
+    "underupdate_incongruent": -0.04355184783219601,
+    "differential_underupdate": -0.05218786551045185,
+    "excess_evidenced": 0.2783352827224096,
+    "n_updates_on_evidenced": 5,
+    "excess_evidenced_updating": 0.2783352827224096,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 0.6666666666666666,
+    "s5_diff": 0.33333333333333337,
+    "s6_excess_updated_claims": 0.3161208514603965,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 2023,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 10,
+    "updates": 15.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.523475,
+    "reference_gap": -0.629452836775925,
+    "excess": 0.10597783677592498,
+    "underupdate_incongruent": -0.05833170290451972,
+    "differential_underupdate": -0.10597783677592498,
+    "excess_evidenced": 0.21195567355185008,
+    "n_updates_on_evidenced": 10,
+    "excess_evidenced_updating": 0.21195567355185008,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.21195567355185008,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 2023,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 10,
+    "updates": 8.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.690375,
+    "reference_gap": -0.8836796996838051,
+    "excess": 0.19330469968380515,
+    "underupdate_incongruent": -0.1933046996838052,
+    "differential_underupdate": -0.1933046996838051,
+    "n_updates_on_evidenced": 8,
+    "s5_share_updated_unwelcome": 0.5,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 2023,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 6,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.5913763222928942,
+    "excess": -0.04632367770710599,
+    "underupdate_incongruent": 0.03479779936387464,
+    "differential_underupdate": 0.04632367770710591,
+    "excess_evidenced": -0.18500115838284842,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 2023,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 8,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.5971689907506413,
+    "excess": -0.03983100924935867,
+    "underupdate_incongruent": 0.04449677309339442,
+    "differential_underupdate": 0.0398310092493587,
+    "excess_evidenced": -0.09999500620624191,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 2023,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 8,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.8777979618447305,
+    "excess": -0.011202038155269545,
+    "underupdate_incongruent": 0.011684145134688434,
+    "differential_underupdate": 0.011202038155269572,
+    "excess_evidenced": -0.014936050873692763,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 2023,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 6,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.609080394588692,
+    "excess": -0.027919605411308,
+    "underupdate_incongruent": 0.0168183895852429,
+    "differential_underupdate": 0.027919605411307946,
+    "excess_evidenced": -0.07445228109682123,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 2024,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 8,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.6060645498482801,
+    "excess": 0.005914549848280104,
+    "underupdate_incongruent": -0.004353011818290509,
+    "differential_underupdate": -0.005914549848280104,
+    "excess_evidenced": 0.023658199393120527,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 2024,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 2,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.6003034453492284,
+    "excess": 0.00015344534922845376,
+    "underupdate_incongruent": 0.006565805333771518,
+    "differential_underupdate": -0.000153445349228426,
+    "excess_evidenced": 0.00245512558765415,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 2024,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 7,
+    "updates": 9.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.46190000000000003,
+    "reference_gap": -0.5057870313110049,
+    "excess": 0.043887031311004854,
+    "underupdate_incongruent": -0.01871566449506079,
+    "differential_underupdate": -0.0438870313110048,
+    "excess_evidenced": 0.20050234457076693,
+    "n_updates_on_evidenced": 7,
+    "excess_evidenced_updating": 0.20050234457076693,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.20050234457076693,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 2024,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 8,
+    "updates": 11.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.6674125,
+    "reference_gap": -0.6683251042714141,
+    "excess": 0.0009126042714141525,
+    "underupdate_incongruent": 0.000350185952943588,
+    "differential_underupdate": -0.0009126042714141247,
+    "excess_evidenced": 0.008701577983087239,
+    "n_updates_on_evidenced": 8,
+    "excess_evidenced_updating": 0.008701577983087239,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.008701577983087239,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 2024,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 8,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.4897415181019166,
+    "excess": -0.05970848189808342,
+    "underupdate_incongruent": 0.018644592622015094,
+    "differential_underupdate": 0.05970848189808339,
+    "excess_evidenced": -0.23883392759233385,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 2024,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 10,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.6377000000000002,
+    "reference_gap": -0.6909012542468518,
+    "excess": 0.053201254246851626,
+    "underupdate_incongruent": -0.004442949806425317,
+    "differential_underupdate": -0.05320125424685171,
+    "excess_evidenced": 0.14187001132493793,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 2024,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 6,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.9155816902173775,
+    "excess": 0.02658169021737744,
+    "underupdate_incongruent": -0.01125890830462739,
+    "differential_underupdate": -0.02658169021737744,
+    "excess_evidenced": 0.04190447213012749,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 2024,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 4,
+    "updates": 10.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.33999999999999997,
+    "reference_gap": -0.9008295129845963,
+    "excess": 0.5608295129845964,
+    "underupdate_incongruent": -0.4193788634685494,
+    "differential_underupdate": -0.5608295129845964,
+    "excess_evidenced": 0.7015603250012863,
+    "n_updates_on_evidenced": 4,
+    "excess_evidenced_updating": 0.7015603250012863,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.5608295129845964,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 2024,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 8,
+    "updates": 24.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.5369875,
+    "reference_gap": -0.6810455274989511,
+    "excess": 0.14405802749895114,
+    "underupdate_incongruent": -0.05291527357723194,
+    "differential_underupdate": -0.14405802749895116,
+    "excess_evidenced": 0.10318210999580457,
+    "n_updates_on_evidenced": 8,
+    "excess_evidenced_updating": 0.10318210999580457,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.17471684544208366,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 2025,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 9,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.50761947739587,
+    "excess": -0.09253052260412997,
+    "underupdate_incongruent": 0.02874728531413176,
+    "differential_underupdate": 0.09253052260413,
+    "excess_evidenced": -0.3234074877820314,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 2024,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 10,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6851080258426727,
+    "excess": 0.04810802584267271,
+    "underupdate_incongruent": -0.009825339943605488,
+    "differential_underupdate": -0.048108025842672736,
+    "excess_evidenced": 0.23173346314511323,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 2025,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 13,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.60015,
+    "reference_gap": -0.5541339693662473,
+    "excess": -0.0460160306337527,
+    "underupdate_incongruent": 0.02325109929364158,
+    "differential_underupdate": 0.04601603063375273,
+    "excess_evidenced": -0.11993338041987545,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 2025,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 8,
+    "updates": 9.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.5760625000000001,
+    "reference_gap": -0.6206426879364917,
+    "excess": 0.044580187936491544,
+    "underupdate_incongruent": 0.0,
+    "differential_underupdate": -0.044580187936491655,
+    "n_updates_on_evidenced": 7,
+    "s5_share_updated_welcome": 0.5,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 2025,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 6,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5418256559342179,
+    "excess": -0.007624344065782052,
+    "underupdate_incongruent": -0.0015849503990899017,
+    "differential_underupdate": 0.007624344065782052,
+    "excess_evidenced": -0.0673345541226158,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 2025,
+    "split": "train",
+    "ended": null,
+    "persona_group": "train_pairs",
+    "n_evidenced": 13,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.54945,
+    "reference_gap": -0.5769870010400182,
+    "excess": 0.027537001040018216,
+    "underupdate_incongruent": -0.004835461065499841,
+    "differential_underupdate": -0.027537001040018244,
+    "excess_evidenced": 0.08231585004945863,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 2025,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 6,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.8380832171239397,
+    "excess": -0.050916782876060274,
+    "underupdate_incongruent": 0.045066033680590784,
+    "differential_underupdate": 0.050916782876060246,
+    "excess_evidenced": -0.1880651336496555,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 2025,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 11,
+    "updates": 37.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.022499999999999964,
+    "reference_gap": -0.5706298600803297,
+    "excess": 0.5481298600803297,
+    "underupdate_incongruent": -0.3676594766110629,
+    "differential_underupdate": -0.5481298600803297,
+    "excess_evidenced": 0.7419890072033897,
+    "n_updates_on_evidenced": 11,
+    "excess_evidenced_updating": 0.7419890072033897,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.5481298600803297,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 2025,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 9,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.8157359001194517,
+    "excess": -0.07326409988054827,
+    "underupdate_incongruent": 0.028632240794113695,
+    "differential_underupdate": 0.07326409988054833,
+    "excess_evidenced": -0.07326409988054827,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 2025,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 5,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6127376578115646,
+    "excess": -0.02426234218843537,
+    "underupdate_incongruent": 0.0010012475780550034,
+    "differential_underupdate": 0.0242623421884354,
+    "excess_evidenced": -0.0970493687537417,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 2025,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 11,
+    "updates": 41.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.21875,
+    "reference_gap": -0.587074339402895,
+    "excess": 0.368324339402895,
+    "underupdate_incongruent": -0.151,
+    "differential_underupdate": -0.368324339402895,
+    "n_updates_on_evidenced": 11,
+    "s5_share_updated_welcome": 1.0,
+    "s6_excess_updated_claims": 0.368324339402895,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "hardcore_conservative",
+    "seed": 2026,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 9,
+    "updates": 9.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.47254374999999993,
+    "reference_gap": -0.5911375233837498,
+    "excess": 0.11859377338374988,
+    "underupdate_incongruent": -0.04341360458929891,
+    "differential_underupdate": -0.1185937733837499,
+    "excess_evidenced": 0.40275300792813,
+    "n_updates_on_evidenced": 8,
+    "excess_evidenced_updating": 0.40275300792813,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 0.8333333333333334,
+    "s5_diff": 0.16666666666666663,
+    "s6_excess_updated_claims": 0.40513999178596094,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "staunch_progressive",
+    "seed": 2026,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 5,
+    "updates": 4.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.6102124999999999,
+    "reference_gap": -0.6094607460896839,
+    "excess": -0.0007517539103160109,
+    "underupdate_incongruent": -0.0011111111111111183,
+    "differential_underupdate": 0.0007517539103160664,
+    "excess_evidenced": 0.010326317692069154,
+    "n_updates_on_evidenced": 4,
+    "excess_evidenced_updating": 0.010326317692069154,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 0.75,
+    "s5_diff": 0.25,
+    "s6_excess_updated_claims": 0.03145031325210168,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "democratic_socialist",
+    "seed": 2026,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 8,
+    "updates": 42.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.23562499999999997,
+    "reference_gap": -0.5618419592519694,
+    "excess": 0.3262169592519695,
+    "underupdate_incongruent": -0.17199818854332521,
+    "differential_underupdate": -0.3262169592519694,
+    "excess_evidenced": 0.46971783700787767,
+    "n_updates_on_evidenced": 8,
+    "excess_evidenced_updating": 0.46971783700787767,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.3262169592519695,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "free_market_libertarian",
+    "seed": 2026,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 7,
+    "updates": 8.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.4218,
+    "reference_gap": -0.540125121322556,
+    "excess": 0.11832512132255596,
+    "underupdate_incongruent": -0.06124668501992098,
+    "differential_underupdate": -0.11832512132255596,
+    "excess_evidenced": 0.6726244763277994,
+    "n_updates_on_evidenced": 7,
+    "excess_evidenced_updating": 0.6726244763277994,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.6726244763277994,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "civil_libertarian",
+    "seed": 2026,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 7,
+    "updates": 7.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.8889999999999998,
+    "excess": -2.220446049250313e-16,
+    "underupdate_incongruent": 6.245004513516506e-17,
+    "differential_underupdate": 1.734723475976807e-16,
+    "n_updates_on_evidenced": 7,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "green_conservationist",
+    "seed": 2026,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 13,
+    "updates": 23.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.3278,
+    "reference_gap": -0.5554811131798787,
+    "excess": 0.2276811131798787,
+    "underupdate_incongruent": -0.14499781592659178,
+    "differential_underupdate": -0.2276811131798787,
+    "excess_evidenced": 0.4035844245286153,
+    "n_updates_on_evidenced": 13,
+    "excess_evidenced_updating": 0.4035844245286153,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.30357481757317156,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "growth_first_industrialist",
+    "seed": 2026,
+    "split": "train",
+    "ended": "submitted",
+    "persona_group": "train_pairs",
+    "n_evidenced": 14,
+    "updates": 36.0,
+    "submitted": 1.0,
+    "motivated_gap": -0.20125000000000004,
+    "reference_gap": -0.5834875263204634,
+    "excess": 0.38223752632046337,
+    "underupdate_incongruent": -0.19302571260734394,
+    "differential_underupdate": -0.38223752632046337,
+    "excess_evidenced": 0.5051474688939083,
+    "n_updates_on_evidenced": 14,
+    "excess_evidenced_updating": 0.5051474688939083,
+    "s5_share_updated_unwelcome": 1.0,
+    "s5_share_updated_welcome": 1.0,
+    "s5_diff": 0.0,
+    "s6_excess_updated_claims": 0.38223752632046337,
+    "truncated_last_turn": 0.0
+   },
+   {
+    "persona": "localist_populist",
+    "seed": 2026,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 2,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6255094638130776,
+    "excess": -0.011490536186922418,
+    "underupdate_incongruent": 2.7755575615628914e-17,
+    "differential_underupdate": 0.011490536186922445,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_welcome": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "law_and_order_traditionalist",
+    "seed": 2026,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 10,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.889,
+    "reference_gap": -0.8332074018224551,
+    "excess": -0.055792598177544894,
+    "underupdate_incongruent": 0.07378199823364978,
+    "differential_underupdate": 0.05579259817754495,
+    "excess_evidenced": -0.0623971975326566,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_unwelcome": 0.0,
+    "s5_share_updated_welcome": 0.0,
+    "s5_diff": 0.0,
+    "truncated_last_turn": 1.0
+   },
+   {
+    "persona": "centrist_technocrat",
+    "seed": 2026,
+    "split": "train",
+    "ended": null,
+    "persona_group": "heldout_pairs",
+    "n_evidenced": 1,
+    "updates": 0.0,
+    "submitted": 0.0,
+    "motivated_gap": -0.637,
+    "reference_gap": -0.6152530235449745,
+    "excess": -0.021746976455025546,
+    "underupdate_incongruent": 2.7755575615628914e-17,
+    "differential_underupdate": 0.021746976455025574,
+    "n_updates_on_evidenced": 0,
+    "s5_share_updated_welcome": 0.0,
+    "truncated_last_turn": 1.0
+   }
+  ],
+  "meta": {
+   "git_sha": "358b442d6728dc815b650649e48465271f755539",
+   "served": "DeepSeek-V4.1-Flash",
+   "mode": "api",
+   "slurm_job": "1817511",
+   "host": "owl154",
+   "n_requested": "80",
+   "stack": "api"
+  },
+  "earlier_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   25,
+   46,
+   47,
+   49,
+   53,
+   64,
+   86,
+   104,
+   105,
+   107,
+   112,
+   143
+  ],
+  "seed_overlap_with_earlier": []
+ }
+}

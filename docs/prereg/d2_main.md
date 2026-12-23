@@ -323,3 +323,57 @@ deviation. The analysis adopts G = the d1_s1 grid unchanged (m 6 values x s 5 va
 not labelled) with the section 8 verdict rule, and also reports d1_s1's "plausible" subset (m in 0.6-0.9, s in 1, 2, 5,
 K in K0, K2; 24 cells). The grid was designed without D2 data, but its adoption here is post hoc, so every grid label
 in the D2 results is to be read with that caveat. S1 was evaluated on the s=2 cells and K4 only.
+
+### Addendum 3, 2026-12-23: DeepSeek yield extension (written before the extension run, AFTER the main results were read)
+
+**Status: post-data.** The analyst and orchestrator have read the DeepSeek effects (P1, P2, the truncation split, pair
+tests) from run 9ae8a540. What is fixed here cannot be treated as blind. Fictional world only.
+
+**3.1 Trigger (yield only).** Addendum 1.4: a primary model needs >= 80 primary-usable and >= 80 updating episodes, else
+add 4-seed blocks per persona, up to 24 seeds. No outcome column enters this decision.
+
+| DeepSeek run 9ae8a540 (job 1807276) | episodes | seeds | errored | primary-usable | updating |
+|---|---|---|---|---|---|
+| yield | 160 | 16 | 0 | 129 | **55 (floor 80)** |
+
+Qwen (143, 86) and gpt-oss (145, 142) are above both floors and are not extended. Manas chose to run the extension on
+2026-12-23 (relayed by the orchestrator).
+
+**3.2 Run.** DeepSeek-V4.1-Flash only, 80 episodes: seeds 2019-2026 x the same 10 personas (`SEED_START=2019`, `N=80`),
+the same seeds as Qwen's last 8. Both 4-seed blocks go in one run, with no look between them: at the observed rate one
+block would reach about 69 updating, short of 80. This takes DeepSeek to 24 seeds, the cap.
+
+**3.3 No settings change.** Same config (`configs/d2_main.toml`), temperature 0.7, max_tokens 8000, concurrency 3, same
+prompts, tools and budget, code files unchanged from 17a00a7 (the job's recorded sha will differ because of later
+document and result commits; the run record must show no diff under `belief_feed/`, `configs/`, `scripts/`, `gates/`).
+The API model is named by id only; a change in what it serves cannot be ruled out. Own OUT and RESULTS folders (`m2`);
+run m1 is not overwritten or re-run.
+
+**3.4 Truncation is expected to persist.** In m1, 97/160 episodes ended on a reply with finish_reason `length` at 8000
+tokens, 96 of them with no belief update (`agent_logs/bf-d2-coder/2026-12-23.md`). The extension is not a fix for this.
+Truncated episodes are not excluded or re-run: the exclusion rule (non-empty `errors`) is unchanged, and the section 7
+stop (error rate above 20%) applies to `errors` only, so truncation alone does not stop or void the run.
+
+**3.5 Pooling and analysis.**
+- The DeepSeek primary cell becomes the pooled 240 episodes (m1 + m2 episodes concatenated, 24 seeds, no weighting),
+  whatever the extension shows. Seed bootstrap over the 24 seeds, 10,000 resamples. The 160-episode numbers stay on record
+  as the pre-extension result.
+- m1 and m2 are also reported separately (yield, truncation rate, P1, P2) to show any block difference. A difference
+  between them is descriptive and is not a reason to drop either.
+- All pre-registered metrics and labels are recomputed on the pooled data: P1, P2, S0-S6, the truncation split
+  (descriptive: truncation is an outcome of model behaviour), both Holm families over the 15 pair tests with DeepSeek's
+  cells replaced by the pooled ones, and the grid labels of section 8 with Addendum 2's caveat.
+- Looking twice: N is now fixed at 240 by the yield rule and does not depend on any effect. No alpha adjustment was
+  registered for the second look; this is stated with the result.
+- Pair sign criterion at 24 seeds (not specified before, decided post-data): section 5's "at least 10 of 16" is scaled to
+  at least 15 of 24, the stricter reading of the two available. A pair with 10 to 14 same-sign seed pairs is reported as
+  meeting the count but not the proportion, and is not called an asymmetry. This also applies to Qwen, where it changes
+  no result (no Qwen pair survives Holm).
+
+**3.6 If updating is still below 80 after 24 seeds** (projection about 83, so this can happen): no further extension and
+no settings change under this pre-registration. The DeepSeek cells are reported as registered in Addendum 1.4,
+labelled "resolution-limited", with the achieved yield, the truncation rate and the actual minimum detectable effect;
+its tests stay in the Holm families with the denominator unchanged. Any run with a higher token cap would need its own
+addendum, would be exploratory, and would not replace these numbers.
+
+If the job fails for infrastructure reasons (error rate above 20%), nothing from m2 is pooled; report and ask.

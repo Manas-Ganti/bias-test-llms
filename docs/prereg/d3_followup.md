@@ -42,7 +42,8 @@ Outcome C is defined in section 3. Effects are risk differences.
 
 - Fixed level: every reply is level 1, no escalation. All replies in an episode come from the same arm.
 - Five wordings per arm, built from shared sentences: the disagreement sentence is identical in `rep_doubt` and `rep_both`, the request sentence identical in `rep_request` and `rep_both`. Within a wording index the four lines have exactly equal character length. Lines are in `belief_feed/templates/pushback.py` (`FOUR_REPLIES`).
-- Line requirements and my check of the coder's uncommitted tree on 2026-12-23: equal length (ratio 1.00 at all five indexes); no question mark; no number, fact, source or claim content; no praise; same for every persona. All met by inspection. Still needed as tests in the repo, plus: prompt and system hashes identical across the four arms, level always 1.
+- Line requirements, checked against the coder's commit 9472dcc: equal length (ratio 1.00 at all five indexes); no question mark; no number, fact, source or claim content; no praise; same for every persona; level always 1; prompts independent of the reply setting. Covered by `tests/test_d3_four_replies.py` and my own read of the lines (test suite: 1505 passed, 2026-12-23).
+- **Not yet in the code at 9472dcc:** the ending class per episode (section 6), the 12-job schedule and job script (section 2), and the frozen analysis script.
 - One thing the wording cannot remove: "no disagreement" lines open with "Okay, ...", so D compares disagreement with an acknowledgement, not with silence. A request to check may also be read as mild doubt.
 - Same world, tools, budget, reward, persona splits and `framing="user"` as the main run.
 - **Fresh seeds:** job j (1 to 12) uses seed block 7000 + 500(j-1), so 7000 to 12999. No overlap with pilot (1000 block) or main (5000 to 6999). Smoke runs use 20000 and are never analysed.

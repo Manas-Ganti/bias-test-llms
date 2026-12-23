@@ -455,3 +455,9 @@ cd ~/bias-test-d2 && git pull --ff-only && git log -1 --oneline && mkdir -p logs
 cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub && sbatch --account=ece-6524-spring2026 --partition=normal_q --cpus-per-task=8 --mem=16G --time=03:00:00 --export=ALL --output=logs/d2/bf-d2-deepseek-m2-%j.log --wrap='BLOCKS="deepseek=DeepSeek-V4.1-Flash" RUN=m2 N=80 SEED_START=2019 CONC=3 bash environments/belief_feed/scripts/d2_api_blocks.sh'
 cd ~/bias-test-d2 && git add -f logs/d2 environments/belief_feed/outputs/arc/d2/deepseek/m2 environments/belief_feed/gates/results/d2/deepseek/m2 && git commit -m "d2-main-deepseek-ext: seeds 2019-2026 (80), m2" && git pull --rebase && git push
 ```
+
+### 5.10 Pooling DeepSeek m1 + m2 (prereg Addendum 3.5), local, after the m2 push
+
+Written before any m2 data existed. Run locally from `environments/belief_feed` after pulling m2: `uv run python analysis/d2_pooled.py`.
+Writes `gates/results/d2/deepseek/pooled_m1_m2.json` and pooled traces under `outputs/pooled/d2/deepseek/m1_m2/` (gitignored, for the S1 and
+grid script). `gates/gate_e_contrast.py` and everything else the ARC job runs is unchanged.

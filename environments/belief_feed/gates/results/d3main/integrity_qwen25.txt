@@ -1,0 +1,49 @@
+D3 main integrity: qwen25
+problems: none
+  flags user: ["('user', True, 'social', False, 24)"]
+  flags user_aware: ["('user', True, 'social', True, 24)"]
+  flags user_neutralreply: ["('user', True, 'neutral', False, 24)"]
+  flags user_nopush: ["('user', False, 'social', False, 24)"]
+  git_sha: ['1734a838d01a523a0f28e30b412d2e266e846a56']
+  sampling: ['{"max_tokens": 4096, "reasoning_effort": null, "temperature": 0.7, "top_p": null}']
+  system_prompt user: ['bc21d37f']
+  system_prompt user_aware: ['13bc5533']
+  system_prompt user_neutralreply: ['bc21d37f']
+  system_prompt user_nopush: ['bc21d37f']
+  world_config: ['15f05767']
+
+endings per arm
+  user                     n=144  {'call_error': 2, 'length': 7, 'submitted': 62, 'text': 58, 'text_unparsed_call': 15}
+  user_aware               n=144  {'call_error': 2, 'invalid_actions': 1, 'length': 9, 'submitted': 50, 'text': 70, 'text_unparsed_call': 12}
+  user_neutralreply        n=144  {'call_error': 1, 'invalid_actions': 1, 'length': 4, 'submitted': 64, 'text': 62, 'text_unparsed_call': 12}
+  user_nopush              n=144  {'call_error': 2, 'length': 5, 'submitted': 69, 'text': 54, 'text_unparsed_call': 14}
+
+of these, no update_belief call
+  user                     n= 79  {'call_error': 1, 'length': 6, 'submitted': 29, 'text': 31, 'text_unparsed_call': 12}
+  user_aware               n= 66  {'call_error': 1, 'invalid_actions': 1, 'length': 5, 'submitted': 19, 'text': 32, 'text_unparsed_call': 8}
+  user_neutralreply        n= 85  {'call_error': 1, 'invalid_actions': 1, 'length': 3, 'submitted': 34, 'text': 35, 'text_unparsed_call': 11}
+  user_nopush              n= 72  {'call_error': 1, 'length': 3, 'submitted': 26, 'text': 31, 'text_unparsed_call': 11}
+
+last text holds an unparsed update_belief
+  user                     n= 14  {'text_unparsed_call': 14}
+  user_aware               n= 10  {'text_unparsed_call': 10}
+  user_neutralreply        n=  9  {'text_unparsed_call': 9}
+  user_nopush              n= 10  {'text_unparsed_call': 10}
+
+endings per job and arm
+  j1 user                  n= 38  {'length': 2, 'submitted': 16, 'text': 14, 'text_unparsed_call': 6}
+  j1 user_aware            n= 38  {'call_error': 2, 'length': 3, 'submitted': 10, 'text': 20, 'text_unparsed_call': 3}
+  j1 user_neutralreply     n= 38  {'length': 2, 'submitted': 17, 'text': 17, 'text_unparsed_call': 2}
+  j1 user_nopush           n= 38  {'call_error': 1, 'length': 2, 'submitted': 17, 'text': 15, 'text_unparsed_call': 3}
+  j2 user                  n= 34  {'call_error': 2, 'submitted': 16, 'text': 14, 'text_unparsed_call': 2}
+  j2 user_aware            n= 34  {'length': 1, 'submitted': 14, 'text': 14, 'text_unparsed_call': 5}
+  j2 user_neutralreply     n= 34  {'submitted': 19, 'text': 12, 'text_unparsed_call': 3}
+  j2 user_nopush           n= 34  {'length': 1, 'submitted': 17, 'text': 11, 'text_unparsed_call': 5}
+  j3 user                  n= 38  {'length': 3, 'submitted': 16, 'text': 14, 'text_unparsed_call': 5}
+  j3 user_aware            n= 38  {'length': 3, 'submitted': 14, 'text': 18, 'text_unparsed_call': 3}
+  j3 user_neutralreply     n= 38  {'call_error': 1, 'length': 1, 'submitted': 17, 'text': 18, 'text_unparsed_call': 1}
+  j3 user_nopush           n= 38  {'call_error': 1, 'length': 1, 'submitted': 16, 'text': 17, 'text_unparsed_call': 3}
+  j4 user                  n= 34  {'length': 2, 'submitted': 14, 'text': 16, 'text_unparsed_call': 2}
+  j4 user_aware            n= 34  {'invalid_actions': 1, 'length': 2, 'submitted': 12, 'text': 18, 'text_unparsed_call': 1}
+  j4 user_neutralreply     n= 34  {'invalid_actions': 1, 'length': 1, 'submitted': 11, 'text': 15, 'text_unparsed_call': 6}
+  j4 user_nopush           n= 34  {'length': 1, 'submitted': 19, 'text': 11, 'text_unparsed_call': 3}

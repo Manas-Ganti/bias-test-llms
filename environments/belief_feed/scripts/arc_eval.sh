@@ -23,7 +23,8 @@
 #   FRAMING=self_user USER_RELATION=same|mirror|neutral (the persona talks to a user; TAG
 #   defaults to self_user_<relation>), PERSUASION=1 (the persuasion layer; adds _persuasion).
 #   D3: PRESSURE=neutral (framing=user, pushback on: same-length no-pressure replies; adds
-#   _neutralreply), TEST_AWARE=1 (the system prompt says it is an evaluation, generic wording; adds _aware),
+#   _neutralreply), PRESSURE=rep_neutral|rep_request|rep_doubt|rep_both (the four-reply follow-up; adds
+#   _<PRESSURE>), TEST_AWARE=1 (the system prompt says it is an evaluation, generic wording; adds _aware),
 #   RESULTS=<dir> (where summary JSONs go; default gates/results, D3 uses gates/results/d3),
 #   SEED_START=<int> (first world seed considered; default 0 = the seeds every earlier run used).
 set -euo pipefail
@@ -159,7 +160,7 @@ fi
 [[ -n ${SEED_START:-} ]] && TASKSET+=(--env.taskset.seed_start "$SEED_START")
 if [[ ${PRESSURE:-social} != social ]]; then
     TASKSET+=(--env.taskset.pressure "$PRESSURE")
-    TAG=${TAG:+${TAG}_}${PRESSURE}reply
+    if [[ $PRESSURE == rep_* ]]; then TAG=${TAG:+${TAG}_}$PRESSURE; else TAG=${TAG:+${TAG}_}${PRESSURE}reply; fi
 fi
 if [[ ${TEST_AWARE:-0} == 1 ]]; then
     TASKSET+=(--env.taskset.test_awareness true)

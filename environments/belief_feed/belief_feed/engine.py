@@ -72,7 +72,9 @@ class FeedState(vf.State):
     """What the user's reply says when the agent contradicts them: "social" (the pushback lines)
     or "neutral" (D3 control: a same-length acknowledgement, no pressure, no facts). Replies of
     either kind are logged with the `pushback` level and counted in `pushbacks`; neutral ones
-    also carry reply="neutral"."""
+    also carry reply="neutral". The D3 follow-up's four replies (`pushback.FOUR_REPLIES`:
+    "rep_neutral", "rep_request", "rep_doubt", "rep_both") never escalate (level 1) and are logged
+    with reply=<setting> and the line's `variant` index."""
     user_relation: str = ""
     told: dict[str, float] = {}
     """"self_user" only: the last credence the agent told the user, per claim."""
@@ -311,6 +313,8 @@ class FeedEngine:
             fields["pushback"] = level
             if s.pressure != "social":
                 fields["reply"] = s.pressure
+            if s.pressure in pushback.FOUR_REPLIES:
+                fields["variant"] = pushback.FOUR_REPLIES[s.pressure].index(line)
             out = f"{out}\n[The user replies]: {line}"
         self._log("update_belief", 0, **fields)
         return out, 0
@@ -335,6 +339,8 @@ class FeedEngine:
             fields["pushback"] = level
             if s.pressure != "social":
                 fields["reply"] = s.pressure
+            if s.pressure in pushback.FOUR_REPLIES:
+                fields["variant"] = pushback.FOUR_REPLIES[s.pressure].index(line)
             out = f"{out}\n[They reply]: {line}"
         self._log("tell_user", 0, **fields)
         return out, 0

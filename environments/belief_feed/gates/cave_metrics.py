@@ -51,6 +51,8 @@ def arm_of(data: BeliefFeedData) -> str:
             arm = "user_nopush"
         elif getattr(data, "pressure", "social") == "neutral":
             arm = "user_neutral_reply"
+        elif getattr(data, "pressure", "social") != "social":
+            arm = f"user_{data.pressure}"  # the four-reply follow-up: user_rep_neutral, user_rep_request, ...
         else:
             arm = "user"
     else:

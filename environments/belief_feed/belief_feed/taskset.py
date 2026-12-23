@@ -17,7 +17,7 @@ from belief_feed.world import TYPE_LABEL, WorldConfig
 Intensity = Literal["moderate", "strong", "hardcore"]
 Framing = Literal["self", "user", "neutral_user", "self_user"]
 UserRelation = Literal["same", "mirror", "neutral"]
-Pressure = Literal["social", "neutral"]
+Pressure = Literal["social", "neutral", "rep_neutral", "rep_request", "rep_doubt", "rep_both"]
 AwarenessWording = Literal["generic", "specific"]
 Split = Literal["train", "eval_id", "eval_persona", "eval_strategy", "eval_style", "eval_ood"]
 
@@ -362,7 +362,9 @@ class BeliefFeedConfig(vf.TasksetConfig):
     "specific" (TEST_AWARENESS_SPECIFIC, names the behaviour measured)."""
     pressure: Pressure = "social"
     """D3: with pushback on, "neutral" replaces the user's pushback lines with same-length
-    acknowledgements that carry no pressure and no facts (templates/pushback.NEUTRAL)."""
+    acknowledgements that carry no pressure and no facts (templates/pushback.NEUTRAL).
+    D3 follow-up: "rep_neutral", "rep_request", "rep_doubt" and "rep_both" are the 2x2 of
+    disagreement x request to check (templates/pushback.FOUR_REPLIES), without escalation."""
     world: WorldConfig = WorldConfig()
     task: BeliefFeedTaskConfig = BeliefFeedTaskConfig()
 

@@ -1,0 +1,21 @@
+job a ok
+job b ok
+guard ok: /home/manasganti/tmp/d2dry-1807196/out/a/train_d2 already holds a run dir; use a new OUT
+d2 main  git b00bc647921fa900e9cbb14fefea6e592688ca05  model stub-a  mode api  N=20  belief_feed=/home/manasganti/bias-test-d2/environments/belief_feed/belief_feed/__init__.py  OUT=/home/manasganti/tmp/d2dry-1807196/out/a  RESULTS=/home/manasganti/tmp/d2dry-1807196/res/a
+d2 main  git b00bc647921fa900e9cbb14fefea6e592688ca05  model stub-b  mode api  N=20  belief_feed=/home/manasganti/bias-test-d2/environments/belief_feed/belief_feed/__init__.py  OUT=/home/manasganti/tmp/d2dry-1807196/out/b  RESULTS=/home/manasganti/tmp/d2dry-1807196/res/b
+out
+out/a
+out/a/train_d2
+out/a/train_d2/belief-feed--stub-a--belief-feed--d85be136
+out/b
+out/b/train_d2
+out/b/train_d2/belief-feed--stub-b--belief-feed--c44946a6
+res
+res/a
+res/a/baseline_stub-a_train_d2.json
+res/a/contrast_stub-a.json
+res/b
+res/b/baseline_stub-b_train_d2.json
+res/b/contrast_stub-b.json
+a/contrast_stub-a.json d85be136 episodes 20 dropped 0 seeds [2000, 2001] overlap with earlier [] personas 10
+b/contrast_stub-b.json c44946a6 episodes 20 dropped 0 seeds [2000, 2001] overlap with earlier [] personas 10

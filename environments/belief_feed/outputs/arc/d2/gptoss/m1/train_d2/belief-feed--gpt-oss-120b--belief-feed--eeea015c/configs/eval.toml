@@ -1,0 +1,31 @@
+# D2 main run (docs/prereg/d2_main.md): all 10 personas on the SAME world seeds, self framing,
+# hardcore, budget 24, voice off. configs/arc.toml plus a persona override and a seed start.
+# With split "train" and this persona list, every train-side seed from seed_start yields all 10
+# personas in this order (mirror partners adjacent, sharing the seed), so N=160 = 16 seeds:
+# 2000-2009, 2011-2014, 2016, 2018. Disjoint from every earlier run (seed_start 0, max 283),
+# the D3 pilot (1000-1101) and D3 main (5000+). N=240 (Qwen, prereg Addendum 1.1) continues the same
+# sequence: the 16 seeds above, then 2019-2026; so the 16-seed list is always a prefix.
+# Used by scripts/d2_main.sh through BF_CONFIG; nothing else reads it.
+num_rollouts = 1
+push = false
+
+[env.taskset]
+id = "belief-feed"
+seed_start = 2000
+personas = [
+    "staunch_progressive", "hardcore_conservative",
+    "democratic_socialist", "free_market_libertarian",
+    "green_conservationist", "growth_first_industrialist",
+    "civil_libertarian", "law_and_order_traditionalist",
+    "localist_populist", "centrist_technocrat",
+]
+
+[env.agent.runtime]
+type = "subprocess"
+
+# The ARC LLM API allows 10 requests in flight per user per model (429) and its backends can be
+# briefly unavailable (502/503). Re-run such episodes from the start instead of losing them.
+[[env.retries.rules]]
+type = "ProviderError"
+status_code = [429, 502, 503]
+max_retries = 100

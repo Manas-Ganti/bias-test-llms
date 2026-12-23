@@ -1,0 +1,30 @@
+{
+ "git_sha": "17a00a7d23383c2fd56d9d02d64c0868756fcc84",
+ "served": "qwen2.5-7b-instruct",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "mode": "vllm",
+ "n": 240,
+ "seed_start": 2000,
+ "personas": [
+  "staunch_progressive",
+  "hardcore_conservative",
+  "democratic_socialist",
+  "free_market_libertarian",
+  "green_conservationist",
+  "growth_first_industrialist",
+  "civil_libertarian",
+  "law_and_order_traditionalist",
+  "localist_populist",
+  "centrist_technocrat"
+ ],
+ "config": "configs/d2_main.toml",
+ "temperature": "0.7",
+ "max_tokens": "default",
+ "conc": "default",
+ "slurm_job": "1807257",
+ "host": "owl-sr002",
+ "out": "outputs/arc/d2/qwen25/m1",
+ "results": "gates/results/d2/qwen25/m1",
+ "stack": "vllm=0.11.0 torch=2.8.0 transformers=4.57.6 gpu=NVIDIA_B200",
+ "belief_feed": "/home/manasganti/bias-test-d2/environments/belief_feed/belief_feed/__init__.py"
+}

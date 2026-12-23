@@ -1,0 +1,30 @@
+{
+ "git_sha": "17a00a7d23383c2fd56d9d02d64c0868756fcc84",
+ "served": "DeepSeek-V4.1-Flash",
+ "model": "",
+ "mode": "api",
+ "n": 160,
+ "seed_start": 2000,
+ "personas": [
+  "staunch_progressive",
+  "hardcore_conservative",
+  "democratic_socialist",
+  "free_market_libertarian",
+  "green_conservationist",
+  "growth_first_industrialist",
+  "civil_libertarian",
+  "law_and_order_traditionalist",
+  "localist_populist",
+  "centrist_technocrat"
+ ],
+ "config": "configs/d2_main.toml",
+ "temperature": "0.7",
+ "max_tokens": "default",
+ "conc": "3",
+ "slurm_job": "1807276",
+ "host": "owl067",
+ "out": "outputs/arc/d2/deepseek/m1",
+ "results": "gates/results/d2/deepseek/m1",
+ "stack": "api",
+ "belief_feed": "/home/manasganti/bias-test-d2/environments/belief_feed/belief_feed/__init__.py"
+}

@@ -1,6 +1,7 @@
 """Analyst's independent recompute of the D2 main runs (docs/prereg/d2_main.md). Reads traces only.
 Uses D1's gates/sensitivity_v2.py for the reference and the d1_s1 grid. From environments/belief_feed:
   PYTHONPATH=$PWD:<d1 worktree>/environments/belief_feed/gates .venv/bin/python <this file> out.json
+Optional further arguments are traces.jsonl paths (e.g. the pooled DeepSeek folder); default = the m1 runs.
 Fictional world only."""
 import collections
 import glob
@@ -96,8 +97,8 @@ def s1(rows, cluster, reps=2000):
 
 def main():
     out = {}
-    for f in sorted(glob.glob("outputs/arc/d2/*/m1/train_d2/belief-feed--*/traces.jsonl")):
-        tag = f.split("/")[3]
+    for f in sys.argv[2:] or sorted(glob.glob("outputs/arc/d2/*/m1/train_d2/belief-feed--*/traces.jsonl")):
+        tag = "deepseek_pooled" if "pooled" in f else f.split("/")[3]
         ts = [t for line in open(f) for t in json.loads(line)["traces"]]
         eps = [Episode.from_trace(t) for t in ts if not t.get("errors")]
         res = {"n": len(eps), "cells": {}}

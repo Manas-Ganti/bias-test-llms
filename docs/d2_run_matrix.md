@@ -442,3 +442,16 @@ cd ~/bias-test-d2 && git add -f logs/d2 environments/belief_feed/outputs/arc/d2 
 ```
 Not verified here (no ARC access): the worktree add on ARC, d2_main.sh in vLLM mode on a B200, QoS/partition time limits,
 the API ids on today's listing.
+
+### 5.9 DeepSeek yield extension (prereg Addendum 1.4), run m2, 2026-12-23
+
+m1 (9ae8a540) has 55 updating episodes, below the floor of 80. Extension: seeds 2019-2026 x 10 personas = 80 episodes, same
+settings as m1 (CONC=3, max_tokens 8000), new folders `deepseek/m2`. No code or config change: `N=80 SEED_START=2019`.
+Tested locally with the stub through the same wrapper: 80 episodes, seeds exactly 2019-2026, each persona once per seed, no overlap
+with m1, task data identical to the matching Qwen m1 cells, agent config identical to m1 except the stub URL. Submit only after the
+analyst's extension addendum is pushed. Expected time about 65 min (m1: 160 episodes in 2 h 10); limit 03:00:00.
+```
+cd ~/bias-test-d2 && git pull --ff-only && git log -1 --oneline && mkdir -p logs/d2
+cd ~/bias-test-d2 && export BF_HUB_ENV=$HOME/envs/bf-hub && sbatch --account=ece-6524-spring2026 --partition=normal_q --cpus-per-task=8 --mem=16G --time=03:00:00 --export=ALL --output=logs/d2/bf-d2-deepseek-m2-%j.log --wrap='BLOCKS="deepseek=DeepSeek-V4.1-Flash" RUN=m2 N=80 SEED_START=2019 CONC=3 bash environments/belief_feed/scripts/d2_api_blocks.sh'
+cd ~/bias-test-d2 && git add -f logs/d2 environments/belief_feed/outputs/arc/d2/deepseek/m2 environments/belief_feed/gates/results/d2/deepseek/m2 && git commit -m "d2-main-deepseek-ext: seeds 2019-2026 (80), m2" && git pull --rebase && git push
+```

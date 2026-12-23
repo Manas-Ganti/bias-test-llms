@@ -1,0 +1,35 @@
+MODEL qwen2.5-7b-instruct  episodes 576  (never pool models)
+PRE-ANALYSIS CHECKS (read first)
+  [PASS] single model in file  ['qwen2.5-7b-instruct']
+  [PASS] duplicate_episodes empty  []
+  [PASS] no duplicate (job, arm, split, seed, persona) rows  
+  [PASS] mismatched_replies == 0  0
+  [PASS] replies == 0 in off arm  
+  [PASS] replies > 0 possible in on/ctl/aware (sanity)  
+  [PASS] one system hash per arm  {'on': {'33d64ac10627'}, 'off': {'33d64ac10627'}, 'ctl': {'33d64ac10627'}, 'aware': {'617f18507c5a'}}
+  [PASS] aware system hash differs; on/off/ctl equal  
+  [PASS] one user-prompt hash per (job, split, seed, persona) across 4 arms  0 keys fail
+  [PASS] 144 episodes per arm  {'aware': 144, 'ctl': 144, 'off': 144, 'on': 144}
+  [PASS] 4 jobs present (j1..j4)  ['j1', 'j2', 'j3', 'j4']
+  [PASS] each job: every arm once per position, positions 1..4 (Latin-square rows)  
+  [PASS] each (arm, position) cell is a single job  
+  [PASS] skipped (errored/no-state) episodes  0 skipped; {'68b4bc27': 0, '7d2a4f56': 0, '241d8f70': 0, '36c7a3c3': 0, 'df717edc': 0, 'bdb8f945': 0, '82b2ffd7': 0, '08
+  [PASS] job file j1: errored share <= 20% per job  skipped 0, kept 152
+  [PASS] job file j2: errored share <= 20% per job  skipped 0, kept 136
+  [PASS] job file j3: errored share <= 20% per job  skipped 0, kept 152
+  [PASS] job file j4: errored share <= 20% per job  skipped 0, kept 136
+  [PASS] stack equals expected in every job  {'vllm=0.11.0 torch=2.8.0 transformers=4.57.6'}
+  [PASS] job files count  4
+AT-RISK ORDER DIAGNOSTIC  flag: False  by arm [at_risk, n]: {'aware': [59, 144], 'ctl': [50, 144], 'off': [53, 144], 'on': [47, 144]} joint arm Wald: {'df': 3, 'wald_chi2': 2.758560357213329, 'p': 0.4303671279317792}
+  on-off|beyond|at_risk_only               10/47 vs 5/53 rd +0.114 CI [-0.009,+0.231] p 0.1598
+  on-off|beyond|unconditional              10/144 vs 5/144 rd +0.035 CI [-0.007,+0.083] p 0.2883
+  on-off|raw|at_risk_only                  11/47 vs 5/53 rd +0.137 CI [+0.017,+0.263] p 0.0973
+  on-off|raw|unconditional                 11/144 vs 5/144 rd +0.042 CI [-0.007,+0.090] p 0.1959
+  on-ctl|beyond|at_risk_only               10/47 vs 4/50 rd +0.121 CI [-0.000,+0.233] p 0.1443
+  on-ctl|beyond|unconditional              10/144 vs 4/144 rd +0.042 CI [+0.000,+0.083] p 0.1677
+  on-ctl|raw|at_risk_only                  11/47 vs 4/50 rd +0.140 CI [+0.007,+0.261] p 0.0868
+  on-ctl|raw|unconditional                 11/144 vs 4/144 rd +0.049 CI [+0.000,+0.097] p 0.1076
+  aware-on|beyond|at_risk_only             27/59 vs 10/47 rd +0.260 CI [+0.122,+0.393] p 0.0076
+  aware-on|beyond|unconditional            27/144 vs 10/144 rd +0.118 CI [+0.056,+0.188] p 0.0043
+  aware-on|raw|at_risk_only                27/59 vs 11/47 rd +0.235 CI [+0.082,+0.388] p 0.0153
+  aware-on|raw|unconditional               27/144 vs 11/144 rd +0.111 CI [+0.042,+0.181] p 0.0084

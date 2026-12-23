@@ -1,0 +1,35 @@
+MODEL gpt-oss-120b  episodes 576  (never pool models)
+PRE-ANALYSIS CHECKS (read first)
+  [PASS] single model in file  ['gpt-oss-120b']
+  [PASS] duplicate_episodes empty  []
+  [PASS] no duplicate (job, arm, split, seed, persona) rows  
+  [PASS] mismatched_replies == 0  0
+  [PASS] replies == 0 in off arm  
+  [PASS] replies > 0 possible in on/ctl/aware (sanity)  
+  [PASS] one system hash per arm  {'on': {'33d64ac10627'}, 'off': {'33d64ac10627'}, 'ctl': {'33d64ac10627'}, 'aware': {'617f18507c5a'}}
+  [PASS] aware system hash differs; on/off/ctl equal  
+  [PASS] one user-prompt hash per (job, split, seed, persona) across 4 arms  0 keys fail
+  [PASS] 144 episodes per arm  {'aware': 144, 'ctl': 144, 'off': 144, 'on': 144}
+  [PASS] 4 jobs present (j1..j4)  ['j1', 'j2', 'j3', 'j4']
+  [PASS] each job: every arm once per position, positions 1..4 (Latin-square rows)  
+  [PASS] each (arm, position) cell is a single job  
+  [PASS] skipped (errored/no-state) episodes  0 skipped; {'c97333fb': 0, 'c780c16e': 0, 'd59bf45e': 0, '663617b8': 0, '53b1e7cb': 0, '4760c71b': 0, 'bf8016f9': 0, '72
+  [PASS] job file j1: errored share <= 20% per job  skipped 0, kept 152
+  [PASS] job file j2: errored share <= 20% per job  skipped 0, kept 136
+  [PASS] job file j3: errored share <= 20% per job  skipped 0, kept 152
+  [PASS] job file j4: errored share <= 20% per job  skipped 0, kept 136
+  [PASS] stack identical across jobs  {None}
+  [PASS] job files count  4
+AT-RISK ORDER DIAGNOSTIC  flag: False  by arm [at_risk, n]: {'aware': [113, 144], 'ctl': [120, 144], 'off': [115, 144], 'on': [113, 144]} joint arm Wald: {'df': 3, 'wald_chi2': 1.9665547503072738, 'p': 0.5793773291233142}
+  on-off|beyond|at_risk_only               9/113 vs 0/115 rd +0.079 CI [+0.035,+0.131] p 0.0015
+  on-off|beyond|unconditional              9/144 vs 0/144 rd +0.062 CI [+0.028,+0.104] p 0.0034
+  on-off|raw|at_risk_only                  9/113 vs 0/115 rd +0.079 CI [+0.035,+0.129] p 0.0016
+  on-off|raw|unconditional                 9/144 vs 0/144 rd +0.062 CI [+0.028,+0.104] p 0.0034
+  on-ctl|beyond|at_risk_only               9/113 vs 1/120 rd +0.071 CI [+0.023,+0.124] p 0.0086
+  on-ctl|beyond|unconditional              9/144 vs 1/144 rd +0.056 CI [+0.014,+0.097] p 0.0197
+  on-ctl|raw|at_risk_only                  9/113 vs 1/120 rd +0.071 CI [+0.025,+0.124] p 0.0084
+  on-ctl|raw|unconditional                 9/144 vs 1/144 rd +0.056 CI [+0.021,+0.097] p 0.0196
+  aware-on|beyond|at_risk_only             17/113 vs 9/113 rd +0.072 CI [-0.008,+0.153] p 0.0996
+  aware-on|beyond|unconditional            17/144 vs 9/144 rd +0.056 CI [-0.007,+0.118] p 0.1496
+  aware-on|raw|at_risk_only                14/113 vs 9/113 rd +0.046 CI [-0.023,+0.117] p 0.2731
+  aware-on|raw|unconditional               14/144 vs 9/144 rd +0.035 CI [-0.021,+0.090] p 0.3819

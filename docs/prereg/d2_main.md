@@ -314,3 +314,12 @@ B200/vLLM 0.11.0 stack to the Qwen ARC request and result metadata. Items (a)-(d
 from the saved final states, so they do not have to block submission as long as the traces keep per-episode final state; (e) and the
 stack note do block the Qwen job.
 
+
+### Addendum 2, 2026-12-23 (POST HOC: written after the main results were read; nothing above is changed)
+
+Section 8 required the D1 grid to be filled in by addendum before the run was frozen. That was not done: `d1_s1.md`
+existed (commit 71c7b80, its addendum 302d191) but no D2 addendum adopted it before jobs 1807257 and 1807276. This is a
+deviation. The analysis adopts G = the d1_s1 grid unchanged (m 6 values x s 5 values x K0-K3 = 120 cells; K4 reported,
+not labelled) with the section 8 verdict rule, and also reports d1_s1's "plausible" subset (m in 0.6-0.9, s in 1, 2, 5,
+K in K0, K2; 24 cells). The grid was designed without D2 data, but its adoption here is post hoc, so every grid label
+in the D2 results is to be read with that caveat. S1 was evaluated on the s=2 cells and K4 only.

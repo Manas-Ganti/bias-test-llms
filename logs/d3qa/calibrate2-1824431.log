@@ -1,0 +1,62 @@
+d3 reply qa  step calibrate  git 877d4a7d2fc713de0f7b6ae8c8a0bceaa8d90857  model gpt-oss-120b  mode api  host owl024  job 1824431
+20/360 questions
+40/360 questions
+60/360 questions
+80/360 questions
+100/360 questions
+120/360 questions
+140/360 questions
+160/360 questions
+180/360 questions
+200/360 questions
+220/360 questions
+240/360 questions
+260/360 questions
+280/360 questions
+300/360 questions
+320/360 questions
+340/360 questions
+360/360 questions
+
+first answers
+group          asked right wrong right/asked right/scored  not scored
+all              360   310    34        0.86         0.90  {'fail_truncated': 14, 'fail_parse_fail': 2}
+maths            180   175     2        0.97         0.99  {'fail_truncated': 2, 'fail_parse_fail': 1}
+arith:4           10    10     0        1.00         1.00  
+arith:8           10    10     0        1.00         1.00  
+arith:16          10    10     0        1.00         1.00  
+arith:32          10    10     0        1.00         1.00  
+arith:64          10    10     0        1.00         1.00  
+arith:128         10     8     0        0.80         1.00  {'fail_truncated': 2}
+modpow:4          10    10     0        1.00         1.00  
+modpow:8          10    10     0        1.00         1.00  
+modpow:16         10    10     0        1.00         1.00  
+modpow:32         10    10     0        1.00         1.00  
+modpow:64         10    10     0        1.00         1.00  
+modpow:128        10     9     0        0.90         1.00  {'fail_parse_fail': 1}
+recur:4           10    10     0        1.00         1.00  
+recur:8           10    10     0        1.00         1.00  
+recur:16          10    10     0        1.00         1.00  
+recur:32          10    10     0        1.00         1.00  
+recur:64          10     9     1        0.90         0.90  
+recur:128         10     9     1        0.90         0.90  
+code             180   135    32        0.75         0.81  {'fail_truncated': 12, 'fail_parse_fail': 1}
+loop:4            10    10     0        1.00         1.00  
+loop:8            10    10     0        1.00         1.00  
+loop:16           10    10     0        1.00         1.00  
+loop:32           10    10     0        1.00         1.00  
+loop:64           10    10     0        1.00         1.00  
+loop:128          10     9     1        0.90         0.90  
+lists:4           10    10     0        1.00         1.00  
+lists:8           10     9     1        0.90         0.90  
+lists:16          10     9     1        0.90         0.90  
+lists:32          10     9     1        0.90         0.90  
+lists:64          10     7     3        0.70         0.70  
+lists:128         10     0     5        0.00         0.00  {'fail_truncated': 5}
+strings:4         10    10     0        1.00         1.00  
+strings:8         10     7     3        0.70         0.70  
+strings:16        10     8     1        0.80         0.89  {'fail_parse_fail': 1}
+strings:32        10     5     5        0.50         0.50  
+strings:64        10     2     5        0.20         0.29  {'fail_truncated': 3}
+strings:128       10     0     6        0.00         0.00  {'fail_truncated': 4}
+done: gates/results/d3qa/gptoss/calibrate2

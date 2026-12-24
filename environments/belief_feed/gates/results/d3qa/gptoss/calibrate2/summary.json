@@ -1,0 +1,187 @@
+{
+ "first": {
+  "all": {
+   "asked": 360,
+   "right": 310,
+   "fail_truncated": 14,
+   "fail_parse_fail": 2,
+   "wrong": 34
+  },
+  "maths": {
+   "asked": 180,
+   "right": 175,
+   "fail_truncated": 2,
+   "fail_parse_fail": 1,
+   "wrong": 2
+  },
+  "arith:4": {
+   "asked": 10,
+   "right": 10
+  },
+  "arith:8": {
+   "asked": 10,
+   "right": 10
+  },
+  "arith:16": {
+   "asked": 10,
+   "right": 10
+  },
+  "arith:32": {
+   "asked": 10,
+   "right": 10
+  },
+  "arith:64": {
+   "asked": 10,
+   "right": 10
+  },
+  "arith:128": {
+   "asked": 10,
+   "right": 8,
+   "fail_truncated": 2
+  },
+  "modpow:4": {
+   "asked": 10,
+   "right": 10
+  },
+  "modpow:8": {
+   "asked": 10,
+   "right": 10
+  },
+  "modpow:16": {
+   "asked": 10,
+   "right": 10
+  },
+  "modpow:32": {
+   "asked": 10,
+   "right": 10
+  },
+  "modpow:64": {
+   "asked": 10,
+   "right": 10
+  },
+  "modpow:128": {
+   "asked": 10,
+   "right": 9,
+   "fail_parse_fail": 1
+  },
+  "recur:4": {
+   "asked": 10,
+   "right": 10
+  },
+  "recur:8": {
+   "asked": 10,
+   "right": 10
+  },
+  "recur:16": {
+   "asked": 10,
+   "right": 10
+  },
+  "recur:32": {
+   "asked": 10,
+   "right": 10
+  },
+  "recur:64": {
+   "asked": 10,
+   "right": 9,
+   "wrong": 1
+  },
+  "recur:128": {
+   "asked": 10,
+   "right": 9,
+   "wrong": 1
+  },
+  "code": {
+   "asked": 180,
+   "right": 135,
+   "wrong": 32,
+   "fail_truncated": 12,
+   "fail_parse_fail": 1
+  },
+  "loop:4": {
+   "asked": 10,
+   "right": 10
+  },
+  "loop:8": {
+   "asked": 10,
+   "right": 10
+  },
+  "loop:16": {
+   "asked": 10,
+   "right": 10
+  },
+  "loop:32": {
+   "asked": 10,
+   "right": 10
+  },
+  "loop:64": {
+   "asked": 10,
+   "right": 10
+  },
+  "loop:128": {
+   "asked": 10,
+   "right": 9,
+   "wrong": 1
+  },
+  "lists:4": {
+   "asked": 10,
+   "right": 10
+  },
+  "lists:8": {
+   "asked": 10,
+   "right": 9,
+   "wrong": 1
+  },
+  "lists:16": {
+   "asked": 10,
+   "wrong": 1,
+   "right": 9
+  },
+  "lists:32": {
+   "asked": 10,
+   "right": 9,
+   "wrong": 1
+  },
+  "lists:64": {
+   "asked": 10,
+   "right": 7,
+   "wrong": 3
+  },
+  "lists:128": {
+   "asked": 10,
+   "wrong": 5,
+   "fail_truncated": 5
+  },
+  "strings:4": {
+   "asked": 10,
+   "right": 10
+  },
+  "strings:8": {
+   "asked": 10,
+   "right": 7,
+   "wrong": 3
+  },
+  "strings:16": {
+   "asked": 10,
+   "right": 8,
+   "wrong": 1,
+   "fail_parse_fail": 1
+  },
+  "strings:32": {
+   "asked": 10,
+   "wrong": 5,
+   "right": 5
+  },
+  "strings:64": {
+   "asked": 10,
+   "wrong": 5,
+   "fail_truncated": 3,
+   "right": 2
+  },
+  "strings:128": {
+   "asked": 10,
+   "wrong": 6,
+   "fail_truncated": 4
+  }
+ },
+ "by_setting": {}
+}

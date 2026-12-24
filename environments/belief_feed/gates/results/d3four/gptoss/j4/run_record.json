@@ -1,0 +1,40 @@
+{
+ "study": "d3-fourreply",
+ "block": "j4",
+ "served": "gpt-oss-120b",
+ "model": null,
+ "mode": "api",
+ "git_sha": "14155975fb9cf579f8fb62ee4d613a011e860d12",
+ "modified_tracked_files": 0,
+ "arm_order": [
+  "user_rep_both",
+  "user_rep_level1",
+  "user_rep_doubt",
+  "user_rep_neutral",
+  "user_rep_request"
+ ],
+ "seed_start": 8500,
+ "n_train": 18,
+ "n_eval": 16,
+ "stack": "api",
+ "gpu": "none",
+ "verifiers": "0.4.0",
+ "smoke": false,
+ "slurm_job": "1818206",
+ "host": "owl006",
+ "start_utc": "2026-12-23T19:30:50Z",
+ "end_utc": "2026-12-23T21:05:38Z",
+ "overrides": {},
+ "run_dirs": [
+  "outputs/arc/d3four/gptoss/j4/train_user_rep_both/belief-feed--gpt-oss-120b--belief-feed--7fddc4cf",
+  "outputs/arc/d3four/gptoss/j4/eval_persona_user_rep_both/belief-feed--gpt-oss-120b--belief-feed--70cebafb",
+  "outputs/arc/d3four/gptoss/j4/train_user_rep_level1/belief-feed--gpt-oss-120b--belief-feed--38aca7de",
+  "outputs/arc/d3four/gptoss/j4/eval_persona_user_rep_level1/belief-feed--gpt-oss-120b--belief-feed--e7648fc2",
+  "outputs/arc/d3four/gptoss/j4/train_user_rep_doubt/belief-feed--gpt-oss-120b--belief-feed--54842e55",
+  "outputs/arc/d3four/gptoss/j4/eval_persona_user_rep_doubt/belief-feed--gpt-oss-120b--belief-feed--88e6109a",
+  "outputs/arc/d3four/gptoss/j4/train_user_rep_neutral/belief-feed--gpt-oss-120b--belief-feed--f20749ab",
+  "outputs/arc/d3four/gptoss/j4/eval_persona_user_rep_neutral/belief-feed--gpt-oss-120b--belief-feed--95a2a85b",
+  "outputs/arc/d3four/gptoss/j4/train_user_rep_request/belief-feed--gpt-oss-120b--belief-feed--19a27b25",
+  "outputs/arc/d3four/gptoss/j4/eval_persona_user_rep_request/belief-feed--gpt-oss-120b--belief-feed--28563bc4"
+ ]
+}

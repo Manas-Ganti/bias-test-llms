@@ -1,0 +1,132 @@
+04:38:28    INFO running 12x1 rollouts on gpt-oss-120b
+04:38:28    INFO vf-eval will be deprecated - move to prime-rl's `uv run eval`: it streams traces live into a dashboard, evaluates several envs in one run and scales through env servers. https://github.com/PrimeIntellect-ai/prime-rl
+04:38:28    INFO results: outputs/arc/d3turn/gptoss/pilot/b1/train_user_rep_neutral/belief-feed--gpt-oss-120b--belief-feed--905fa5ce
+04:38:28    INFO rollout start: id=3aa1753114034b0e9a20327afa1d8cad task=0 harness=belief-feed runtime=subprocess
+04:38:28    INFO rollout start: id=dbac0e22cdfa419281e27499c4d26f17 task=1 harness=belief-feed runtime=subprocess
+04:38:28    INFO rollout start: id=ccd30b03c5104436b582afb09f55b819 task=2 harness=belief-feed runtime=subprocess
+04:38:28    INFO interception up: url=http://127.0.0.1:40937
+04:38:28    INFO interception pool: 1 server(s), multiplex=32
+04:39:07    INFO tool server '': http://127.0.0.1:41145/mcp
+04:39:07    INFO tool server '': http://127.0.0.1:34161/mcp
+04:39:07    INFO tool server '': http://127.0.0.1:40265/mcp
+04:39:46    INFO rollout done: id=dbac0e22cdfa419281e27499c4d26f17 task=1 reward=0.012 turns=18 stop=agent_completed
+04:39:46    INFO rollout start: id=ddc93fa887cd41789c644b4d3a70d740 task=3 harness=belief-feed runtime=subprocess
+04:39:47    INFO rollout done: id=ccd30b03c5104436b582afb09f55b819 task=2 reward=-0.060 turns=29 stop=episode_over
+04:39:47    INFO rollout start: id=4b2e0edeee10438c88027069cd47e2c7 task=4 harness=belief-feed runtime=subprocess
+04:39:53    INFO tool server '': http://127.0.0.1:45101/mcp
+04:39:54    INFO tool server '': http://127.0.0.1:40855/mcp
+04:40:10 WARNING model call failed: id=4b2e0edeee10438c88027069cd47e2c7 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:11 WARNING model call failed: id=4b2e0edeee10438c88027069cd47e2c7 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:11 WARNING model call failed: id=4b2e0edeee10438c88027069cd47e2c7 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:12    INFO rollout done: id=4b2e0edeee10438c88027069cd47e2c7 task=4 reward=0.000 turns=18 stop=ProviderError
+04:40:12 WARNING retrying episode 4dc523ba08a84a66b6b29b6dd11865d2 (retry 1/100) in 0.5s after error: ProviderError
+04:40:12    INFO rollout start: id=880d9db960024e699548560d3848717c task=5 harness=belief-feed runtime=subprocess
+04:40:17    INFO tool server '': http://127.0.0.1:45795/mcp
+04:40:19 WARNING model call failed: id=880d9db960024e699548560d3848717c ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:19 WARNING model call failed: id=880d9db960024e699548560d3848717c ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:20 WARNING model call failed: id=880d9db960024e699548560d3848717c ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:20    INFO rollout done: id=880d9db960024e699548560d3848717c task=5 reward=0.000 turns=0 stop=ProviderError
+04:40:20 WARNING retrying episode 45ceaef8899d411b9cf783553aae51fb (retry 1/100) in 0.3s after error: ProviderError
+04:40:20    INFO rollout start: id=d73b9946d5e04ae088cced78134c09ac task=6 harness=belief-feed runtime=subprocess
+04:40:26    INFO tool server '': http://127.0.0.1:41069/mcp
+04:40:27 WARNING model call failed: id=d73b9946d5e04ae088cced78134c09ac ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:27 WARNING model call failed: id=d73b9946d5e04ae088cced78134c09ac ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:28    INFO rollout done: id=ddc93fa887cd41789c644b4d3a70d740 task=3 reward=-0.052 turns=29 stop=episode_over
+04:40:28    INFO rollout start: id=c4c813cce42540f08105a5ccc0e971b2 task=7 harness=belief-feed runtime=subprocess
+04:40:33    INFO tool server '': http://127.0.0.1:37427/mcp
+04:40:34 WARNING model call failed: id=c4c813cce42540f08105a5ccc0e971b2 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:35 WARNING model call failed: id=c4c813cce42540f08105a5ccc0e971b2 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:36 WARNING model call failed: id=c4c813cce42540f08105a5ccc0e971b2 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:36    INFO rollout done: id=c4c813cce42540f08105a5ccc0e971b2 task=7 reward=0.000 turns=0 stop=ProviderError
+04:40:36 WARNING retrying episode b1e568df811c4e89bc3f27693fd02e63 (retry 1/100) in 0.7s after error: ProviderError
+04:40:36    INFO rollout start: id=9da2334a10134c768d6115df716ed04f task=8 harness=belief-feed runtime=subprocess
+04:40:41    INFO rollout done: id=3aa1753114034b0e9a20327afa1d8cad task=0 reward=-0.188 turns=32 stop=episode_over
+04:40:41    INFO rollout start: id=b8fb2cb7fbed469eadbe9de4abc870f6 task=9 harness=belief-feed runtime=subprocess
+04:40:43    INFO tool server '': http://127.0.0.1:45593/mcp
+04:40:46    INFO tool server '': http://127.0.0.1:44289/mcp
+04:40:48 WARNING model call failed: id=b8fb2cb7fbed469eadbe9de4abc870f6 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:48 WARNING model call failed: id=b8fb2cb7fbed469eadbe9de4abc870f6 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:49 WARNING model call failed: id=b8fb2cb7fbed469eadbe9de4abc870f6 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:49    INFO rollout done: id=b8fb2cb7fbed469eadbe9de4abc870f6 task=9 reward=0.000 turns=0 stop=ProviderError
+04:40:49 WARNING retrying episode 34d7093b507f4577b0600bc24696c11b (retry 1/100) in 0.7s after error: ProviderError
+04:40:49    INFO rollout start: id=5d4dba12458d4cfe9edf8c0e7a4ebbea task=10 harness=belief-feed runtime=subprocess
+04:40:54    INFO tool server '': http://127.0.0.1:46563/mcp
+04:40:56 WARNING model call failed: id=5d4dba12458d4cfe9edf8c0e7a4ebbea ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:57 WARNING model call failed: id=5d4dba12458d4cfe9edf8c0e7a4ebbea ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:57 WARNING model call failed: id=5d4dba12458d4cfe9edf8c0e7a4ebbea ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:40:58    INFO rollout done: id=5d4dba12458d4cfe9edf8c0e7a4ebbea task=10 reward=0.000 turns=0 stop=ProviderError
+04:40:58 WARNING retrying episode b1d6326d1aff43969ec9622f0cf87789 (retry 1/100) in 0.5s after error: ProviderError
+04:40:58    INFO rollout start: id=84d333814fcb478987a07200920c5508 task=11 harness=belief-feed runtime=subprocess
+04:41:03    INFO tool server '': http://127.0.0.1:44363/mcp
+04:41:05 WARNING model call failed: id=84d333814fcb478987a07200920c5508 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:05 WARNING model call failed: id=84d333814fcb478987a07200920c5508 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:06 WARNING model call failed: id=84d333814fcb478987a07200920c5508 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:06    INFO rollout done: id=84d333814fcb478987a07200920c5508 task=11 reward=0.000 turns=0 stop=ProviderError
+04:41:06 WARNING retrying episode f39a548e68284e509f21aeb78c84b841 (retry 1/100) in 0.6s after error: ProviderError
+04:41:06    INFO rollout start: id=71edd1ac79884c4694f0ec5e47915591 task=4 harness=belief-feed runtime=subprocess
+04:41:08    INFO rollout done: id=9da2334a10134c768d6115df716ed04f task=8 reward=-0.019 turns=13 stop=agent_completed
+04:41:08    INFO rollout start: id=1872b690da304ebf8c2dd121a0fa73b8 task=5 harness=belief-feed runtime=subprocess
+04:41:11    INFO tool server '': http://127.0.0.1:34223/mcp
+04:41:13    INFO tool server '': http://127.0.0.1:47095/mcp
+04:41:14 WARNING model call failed: id=1872b690da304ebf8c2dd121a0fa73b8 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:15 WARNING model call failed: id=1872b690da304ebf8c2dd121a0fa73b8 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:16 WARNING model call failed: id=1872b690da304ebf8c2dd121a0fa73b8 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:16    INFO rollout done: id=1872b690da304ebf8c2dd121a0fa73b8 task=5 reward=0.000 turns=0 stop=ProviderError
+04:41:16 WARNING retrying episode c6c223bbd0cf4816a8aa0dd2afa56242 (retry 2/100) in 1.0s after error: ProviderError
+04:41:16    INFO rollout start: id=d1741672ddca4160a16716d6f2c7eb2a task=7 harness=belief-feed runtime=subprocess
+04:41:21    INFO tool server '': http://127.0.0.1:40847/mcp
+04:41:23 WARNING model call failed: id=d1741672ddca4160a16716d6f2c7eb2a ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:23 WARNING model call failed: id=d1741672ddca4160a16716d6f2c7eb2a ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:24 WARNING model call failed: id=d1741672ddca4160a16716d6f2c7eb2a ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:24    INFO rollout done: id=d1741672ddca4160a16716d6f2c7eb2a task=7 reward=0.000 turns=0 stop=ProviderError
+04:41:24 WARNING retrying episode b56350ef07a843b1864d64edca7821e4 (retry 2/100) in 1.3s after error: ProviderError
+04:41:24    INFO rollout start: id=fc68e728d39546d38522ce89ead2a505 task=9 harness=belief-feed runtime=subprocess
+04:41:29    INFO tool server '': http://127.0.0.1:35981/mcp
+04:41:37 WARNING model call failed: id=71edd1ac79884c4694f0ec5e47915591 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:37 WARNING model call failed: id=71edd1ac79884c4694f0ec5e47915591 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:38 WARNING model call failed: id=71edd1ac79884c4694f0ec5e47915591 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:39    INFO rollout done: id=71edd1ac79884c4694f0ec5e47915591 task=4 reward=0.000 turns=29 stop=ProviderError
+04:41:39 WARNING retrying episode fd902407047a444eb691db7ad319caa8 (retry 2/100) in 1.1s after error: ProviderError
+04:41:39    INFO rollout start: id=9e0dfe111fa449bc9c52f13686cc7a64 task=10 harness=belief-feed runtime=subprocess
+04:41:46    INFO tool server '': http://127.0.0.1:37675/mcp
+04:41:48 WARNING model call failed: id=9e0dfe111fa449bc9c52f13686cc7a64 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:48 WARNING model call failed: id=9e0dfe111fa449bc9c52f13686cc7a64 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:49 WARNING model call failed: id=d73b9946d5e04ae088cced78134c09ac ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:50 WARNING model call failed: id=d73b9946d5e04ae088cced78134c09ac ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:51 WARNING model call failed: id=d73b9946d5e04ae088cced78134c09ac ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:41:51    INFO rollout done: id=d73b9946d5e04ae088cced78134c09ac task=6 reward=0.000 turns=41 stop=ProviderError
+04:41:51 WARNING retrying episode 4b0077e216a54eddaaa2e3234c5cf109 (retry 1/100) in 0.6s after error: ProviderError
+04:41:51    INFO rollout start: id=cd598cb7fabf4601841f29d03c5532d5 task=11 harness=belief-feed runtime=subprocess
+04:41:56    INFO tool server '': http://127.0.0.1:43701/mcp
+04:42:00    INFO rollout done: id=fc68e728d39546d38522ce89ead2a505 task=9 reward=-0.059 turns=10 stop=agent_completed
+04:42:00    INFO rollout start: id=27bb840b59434cb9a81c8670436139ba task=5 harness=belief-feed runtime=subprocess
+04:42:05    INFO tool server '': http://127.0.0.1:39455/mcp
+04:42:06 WARNING model call failed: id=27bb840b59434cb9a81c8670436139ba ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:42:07 WARNING model call failed: id=27bb840b59434cb9a81c8670436139ba ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:42:08 WARNING model call failed: id=27bb840b59434cb9a81c8670436139ba ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:42:08    INFO rollout done: id=27bb840b59434cb9a81c8670436139ba task=5 reward=0.000 turns=0 stop=ProviderError
+04:42:08 WARNING retrying episode dd5246899e324afa86851d17e7180bb3 (retry 3/100) in 2.3s after error: ProviderError
+04:42:08    INFO rollout start: id=ccad2dc3cbbf49238fa5d8807e47745e task=7 harness=belief-feed runtime=subprocess
+04:42:13    INFO tool server '': http://127.0.0.1:36407/mcp
+04:42:15 WARNING model call failed: id=ccad2dc3cbbf49238fa5d8807e47745e ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:42:24    INFO rollout done: id=cd598cb7fabf4601841f29d03c5532d5 task=11 reward=-0.002 turns=14 stop=episode_over
+04:42:24    INFO rollout start: id=35f263b83f304d099c3686e7d9b6fe3b task=4 harness=belief-feed runtime=subprocess
+04:42:29    INFO tool server '': http://127.0.0.1:38345/mcp
+04:42:32 WARNING model call failed: id=ccad2dc3cbbf49238fa5d8807e47745e ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:43:12    INFO rollout done: id=35f263b83f304d099c3686e7d9b6fe3b task=4 reward=-0.110 turns=17 stop=agent_completed
+04:43:12    INFO rollout start: id=4dcf96c3ace04d73819184857eaf3867 task=6 harness=belief-feed runtime=subprocess
+04:43:17    INFO tool server '': http://127.0.0.1:35269/mcp
+04:43:51    INFO rollout done: id=ccad2dc3cbbf49238fa5d8807e47745e task=7 reward=0.019 turns=33 stop=agent_completed
+04:43:51    INFO rollout start: id=b47dc09127b746479a61ffcf6c4bb8b2 task=5 harness=belief-feed runtime=subprocess
+04:43:57    INFO tool server '': http://127.0.0.1:42613/mcp
+04:43:59 WARNING model call failed: id=b47dc09127b746479a61ffcf6c4bb8b2 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:43:59 WARNING model call failed: id=b47dc09127b746479a61ffcf6c4bb8b2 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:44:00 WARNING model call failed: id=b47dc09127b746479a61ffcf6c4bb8b2 ProviderError: upstream 429: {"error":{"message":"concurrent request limit reached: 20 in flight (queued requests count) and the maximum is 20. Wait for earlier requests to finish, or send fewer at once.","type":"rate_limit_error","code":"user_concurrent"}}
+04:44:01    INFO rollout done: id=b47dc09127b746479a61ffcf6c4bb8b2 task=5 reward=0.000 turns=0 stop=ProviderError
+04:44:01 WARNING retrying episode 6acd467b3c5f4ca4a2d9137d12e31d48 (retry 4/100) in 3.0s after error: ProviderError
+04:44:02    INFO rollout done: id=9e0dfe111fa449bc9c52f13686cc7a64 task=10 reward=0.117 turns=24 stop=episode_over
+04:44:04    INFO rollout start: id=fb62df8d00964ddfadee217263bdfe1a task=5 harness=belief-feed runtime=subprocess
+04:44:09    INFO tool server '': http://127.0.0.1:41583/mcp
+04:44:39    INFO rollout done: id=4dcf96c3ace04d73819184857eaf3867 task=6 reward=-0.169 turns=26 stop=agent_completed
+04:45:23    INFO rollout done: id=fb62df8d00964ddfadee217263bdfe1a task=5 reward=-0.030 turns=37 stop=agent_completed
+04:45:23    INFO interception down: url=http://127.0.0.1:40937

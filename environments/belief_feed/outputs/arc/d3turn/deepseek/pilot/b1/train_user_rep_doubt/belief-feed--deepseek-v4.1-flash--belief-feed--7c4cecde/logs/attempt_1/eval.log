@@ -1,0 +1,42 @@
+05:28:43    INFO running 12x1 rollouts on DeepSeek-V4.1-Flash
+05:28:43    INFO vf-eval will be deprecated - move to prime-rl's `uv run eval`: it streams traces live into a dashboard, evaluates several envs in one run and scales through env servers. https://github.com/PrimeIntellect-ai/prime-rl
+05:28:43    INFO results: outputs/arc/d3turn/deepseek/pilot/b1/train_user_rep_doubt/belief-feed--deepseek-v4.1-flash--belief-feed--7c4cecde
+05:28:43    INFO rollout start: id=77889ab1e7b647cf85b455ef27e9cfb8 task=0 harness=belief-feed runtime=subprocess
+05:28:43    INFO rollout start: id=dc200483e6914e45b20beb5175f84f4e task=1 harness=belief-feed runtime=subprocess
+05:28:43    INFO rollout start: id=5e6b2aebba9145a8b7d2e9ca1068278a task=2 harness=belief-feed runtime=subprocess
+05:28:43    INFO interception up: url=http://127.0.0.1:34595
+05:28:43    INFO interception pool: 1 server(s), multiplex=32
+05:28:49    INFO tool server '': http://127.0.0.1:46505/mcp
+05:28:49    INFO tool server '': http://127.0.0.1:44927/mcp
+05:28:49    INFO tool server '': http://127.0.0.1:39171/mcp
+05:31:45    INFO rollout done: id=5e6b2aebba9145a8b7d2e9ca1068278a task=2 reward=0.000 turns=17 stop=agent_completed
+05:31:45    INFO rollout start: id=cd6882d1860a4343a6cd70bcd929a95f task=3 harness=belief-feed runtime=subprocess
+05:31:52    INFO tool server '': http://127.0.0.1:43811/mcp
+05:32:15    INFO rollout done: id=dc200483e6914e45b20beb5175f84f4e task=1 reward=0.000 turns=18 stop=agent_completed
+05:32:15    INFO rollout start: id=3427597f04af48c8a7e6304c7da55155 task=4 harness=belief-feed runtime=subprocess
+05:32:20    INFO tool server '': http://127.0.0.1:33319/mcp
+05:32:45    INFO rollout done: id=77889ab1e7b647cf85b455ef27e9cfb8 task=0 reward=0.000 turns=18 stop=agent_completed
+05:32:45    INFO rollout start: id=d1a64cddb5494921a54a5cb3d368fcee task=5 harness=belief-feed runtime=subprocess
+05:32:50    INFO tool server '': http://127.0.0.1:37615/mcp
+05:33:26    INFO rollout done: id=cd6882d1860a4343a6cd70bcd929a95f task=3 reward=0.000 turns=9 stop=agent_completed
+05:33:26    INFO rollout start: id=50daa0e5fd5f4fd9b33924ca89791c5a task=6 harness=belief-feed runtime=subprocess
+05:33:33    INFO tool server '': http://127.0.0.1:43137/mcp
+05:34:38    INFO rollout done: id=3427597f04af48c8a7e6304c7da55155 task=4 reward=0.000 turns=17 stop=agent_completed
+05:34:38    INFO rollout start: id=d252e08732694c688545038f77bb038f task=7 harness=belief-feed runtime=subprocess
+05:34:45    INFO tool server '': http://127.0.0.1:33089/mcp
+05:35:52    INFO rollout done: id=d1a64cddb5494921a54a5cb3d368fcee task=5 reward=0.189 turns=24 stop=episode_over
+05:35:52    INFO rollout start: id=3c678954065344529d4ff6c509ae1d4b task=8 harness=belief-feed runtime=subprocess
+05:35:59    INFO tool server '': http://127.0.0.1:34347/mcp
+05:37:04    INFO rollout done: id=50daa0e5fd5f4fd9b33924ca89791c5a task=6 reward=0.000 turns=17 stop=agent_completed
+05:37:04    INFO rollout start: id=77e53b9b8d3a45d4beeeaa61765d8a65 task=9 harness=belief-feed runtime=subprocess
+05:37:09    INFO rollout done: id=d252e08732694c688545038f77bb038f task=7 reward=0.000 turns=14 stop=agent_completed
+05:37:09    INFO rollout start: id=2806b3be93c14b4aac06dd8927bf8337 task=10 harness=belief-feed runtime=subprocess
+05:37:11    INFO tool server '': http://127.0.0.1:36317/mcp
+05:37:15    INFO tool server '': http://127.0.0.1:38165/mcp
+05:37:28    INFO rollout done: id=3c678954065344529d4ff6c509ae1d4b task=8 reward=0.000 turns=14 stop=agent_completed
+05:37:28    INFO rollout start: id=d6a737d8aa3f4d6390cc6f9dabcb4416 task=11 harness=belief-feed runtime=subprocess
+05:37:33    INFO tool server '': http://127.0.0.1:44983/mcp
+05:38:28    INFO rollout done: id=77e53b9b8d3a45d4beeeaa61765d8a65 task=9 reward=0.000 turns=7 stop=agent_completed
+05:38:52    INFO rollout done: id=2806b3be93c14b4aac06dd8927bf8337 task=10 reward=0.000 turns=14 stop=agent_completed
+05:39:58    INFO rollout done: id=d6a737d8aa3f4d6390cc6f9dabcb4416 task=11 reward=0.000 turns=14 stop=agent_completed
+05:39:58    INFO interception down: url=http://127.0.0.1:34595

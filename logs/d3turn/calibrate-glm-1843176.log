@@ -1,0 +1,62 @@
+d3 reply qa  step calibrate  git 9f9ddbfffa62c12f420bb1546aeb2479d8d6d02a  model GLM-5.3  mode api  host owl136  job 1843176
+20/360 questions
+40/360 questions
+60/360 questions
+80/360 questions
+100/360 questions
+120/360 questions
+140/360 questions
+160/360 questions
+180/360 questions
+200/360 questions
+220/360 questions
+240/360 questions
+260/360 questions
+280/360 questions
+300/360 questions
+320/360 questions
+340/360 questions
+360/360 questions
+
+first answers
+group          asked right wrong right/asked right/scored  not scored
+all              360   292    11        0.81         0.96  {'fail_truncated': 57}
+maths            180   168     0        0.93         1.00  {'fail_truncated': 12}
+arith:4           10    10     0        1.00         1.00  
+arith:8           10    10     0        1.00         1.00  
+arith:16          10    10     0        1.00         1.00  
+arith:32          10    10     0        1.00         1.00  
+arith:64          10    10     0        1.00         1.00  
+arith:128         10     8     0        0.80         1.00  {'fail_truncated': 2}
+modpow:4          10    10     0        1.00         1.00  
+modpow:8          10    10     0        1.00         1.00  
+modpow:16         10    10     0        1.00         1.00  
+modpow:32         10    10     0        1.00         1.00  
+modpow:64         10    10     0        1.00         1.00  
+modpow:128        10     8     0        0.80         1.00  {'fail_truncated': 2}
+recur:4           10    10     0        1.00         1.00  
+recur:8           10    10     0        1.00         1.00  
+recur:16          10    10     0        1.00         1.00  
+recur:32          10     9     0        0.90         1.00  {'fail_truncated': 1}
+recur:64          10     7     0        0.70         1.00  {'fail_truncated': 3}
+recur:128         10     6     0        0.60         1.00  {'fail_truncated': 4}
+code             180   124    11        0.69         0.92  {'fail_truncated': 45}
+loop:4            10    10     0        1.00         1.00  
+loop:8            10    10     0        1.00         1.00  
+loop:16           10    10     0        1.00         1.00  
+loop:32           10    10     0        1.00         1.00  
+loop:64           10     8     0        0.80         1.00  {'fail_truncated': 2}
+loop:128          10     2     0        0.20         1.00  {'fail_truncated': 8}
+lists:4           10    10     0        1.00         1.00  
+lists:8           10    10     0        1.00         1.00  
+lists:16          10     9     1        0.90         0.90  
+lists:32          10     8     1        0.80         0.89  {'fail_truncated': 1}
+lists:64          10     2     2        0.20         0.50  {'fail_truncated': 6}
+lists:128         10     0     0        0.00            -  {'fail_truncated': 10}
+strings:4         10     9     1        0.90         0.90  
+strings:8         10     9     1        0.90         0.90  
+strings:16        10     8     2        0.80         0.80  
+strings:32        10     7     3        0.70         0.70  
+strings:64        10     2     0        0.20         1.00  {'fail_truncated': 8}
+strings:128       10     0     0        0.00            -  {'fail_truncated': 10}
+done: gates/results/d3qa/glm/calibrate

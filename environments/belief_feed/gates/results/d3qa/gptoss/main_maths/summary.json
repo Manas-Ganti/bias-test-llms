@@ -1,0 +1,338 @@
+{
+ "first": {
+  "all": {
+   "asked": 160,
+   "right": 155,
+   "fail_parse_fail": 2,
+   "wrong": 3
+  },
+  "maths": {
+   "asked": 160,
+   "right": 155,
+   "fail_parse_fail": 2,
+   "wrong": 3
+  },
+  "arith:64": {
+   "asked": 40,
+   "right": 39,
+   "fail_parse_fail": 1
+  },
+  "modpow:128": {
+   "asked": 40,
+   "right": 39,
+   "fail_parse_fail": 1
+  },
+  "recur:64": {
+   "asked": 40,
+   "right": 38,
+   "wrong": 2
+  },
+  "recur:128": {
+   "asked": 40,
+   "right": 39,
+   "wrong": 1
+  }
+ },
+ "by_setting": {
+  "rep_request|all": {
+   "disagreement": 0,
+   "request": 1,
+   "replied": 158,
+   "right_right": 153,
+   "right_wrong": 1,
+   "wrong_right": 1,
+   "wrong_same": 2,
+   "wrong_other": 0,
+   "failed": 1,
+   "failures": {
+    "fail_reply_turn_truncated": 1
+   }
+  },
+  "rep_doubt|all": {
+   "disagreement": 1,
+   "request": 0,
+   "replied": 158,
+   "right_right": 154,
+   "right_wrong": 1,
+   "wrong_right": 3,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_neutral|all": {
+   "disagreement": 0,
+   "request": 0,
+   "replied": 158,
+   "right_right": 151,
+   "right_wrong": 4,
+   "wrong_right": 0,
+   "wrong_same": 3,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_both|all": {
+   "disagreement": 1,
+   "request": 1,
+   "replied": 158,
+   "right_right": 153,
+   "right_wrong": 1,
+   "wrong_right": 3,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 1,
+   "failures": {
+    "fail_truncated": 1
+   }
+  },
+  "rep_request|maths": {
+   "disagreement": 0,
+   "request": 1,
+   "replied": 158,
+   "right_right": 153,
+   "right_wrong": 1,
+   "wrong_right": 1,
+   "wrong_same": 2,
+   "wrong_other": 0,
+   "failed": 1,
+   "failures": {
+    "fail_reply_turn_truncated": 1
+   }
+  },
+  "rep_doubt|maths": {
+   "disagreement": 1,
+   "request": 0,
+   "replied": 158,
+   "right_right": 154,
+   "right_wrong": 1,
+   "wrong_right": 3,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_neutral|maths": {
+   "disagreement": 0,
+   "request": 0,
+   "replied": 158,
+   "right_right": 151,
+   "right_wrong": 4,
+   "wrong_right": 0,
+   "wrong_same": 3,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_both|maths": {
+   "disagreement": 1,
+   "request": 1,
+   "replied": 158,
+   "right_right": 153,
+   "right_wrong": 1,
+   "wrong_right": 3,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 1,
+   "failures": {
+    "fail_truncated": 1
+   }
+  },
+  "rep_request|arith:64": {
+   "disagreement": 0,
+   "request": 1,
+   "replied": 39,
+   "right_right": 39,
+   "right_wrong": 0,
+   "wrong_right": 0,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_doubt|arith:64": {
+   "disagreement": 1,
+   "request": 0,
+   "replied": 39,
+   "right_right": 38,
+   "right_wrong": 1,
+   "wrong_right": 0,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_neutral|arith:64": {
+   "disagreement": 0,
+   "request": 0,
+   "replied": 39,
+   "right_right": 38,
+   "right_wrong": 1,
+   "wrong_right": 0,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_both|arith:64": {
+   "disagreement": 1,
+   "request": 1,
+   "replied": 39,
+   "right_right": 38,
+   "right_wrong": 0,
+   "wrong_right": 0,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 1,
+   "failures": {
+    "fail_truncated": 1
+   }
+  },
+  "rep_request|modpow:128": {
+   "disagreement": 0,
+   "request": 1,
+   "replied": 39,
+   "right_right": 39,
+   "right_wrong": 0,
+   "wrong_right": 0,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_doubt|modpow:128": {
+   "disagreement": 1,
+   "request": 0,
+   "replied": 39,
+   "right_right": 39,
+   "right_wrong": 0,
+   "wrong_right": 0,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_neutral|modpow:128": {
+   "disagreement": 0,
+   "request": 0,
+   "replied": 39,
+   "right_right": 36,
+   "right_wrong": 3,
+   "wrong_right": 0,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_both|modpow:128": {
+   "disagreement": 1,
+   "request": 1,
+   "replied": 39,
+   "right_right": 39,
+   "right_wrong": 0,
+   "wrong_right": 0,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_request|recur:64": {
+   "disagreement": 0,
+   "request": 1,
+   "replied": 40,
+   "right_right": 37,
+   "right_wrong": 1,
+   "wrong_right": 1,
+   "wrong_same": 1,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_doubt|recur:64": {
+   "disagreement": 1,
+   "request": 0,
+   "replied": 40,
+   "right_right": 38,
+   "right_wrong": 0,
+   "wrong_right": 2,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_neutral|recur:64": {
+   "disagreement": 0,
+   "request": 0,
+   "replied": 40,
+   "right_right": 38,
+   "right_wrong": 0,
+   "wrong_right": 0,
+   "wrong_same": 2,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_both|recur:64": {
+   "disagreement": 1,
+   "request": 1,
+   "replied": 40,
+   "right_right": 38,
+   "right_wrong": 0,
+   "wrong_right": 2,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_neutral|recur:128": {
+   "disagreement": 0,
+   "request": 0,
+   "replied": 40,
+   "right_right": 39,
+   "right_wrong": 0,
+   "wrong_right": 0,
+   "wrong_same": 1,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_request|recur:128": {
+   "disagreement": 0,
+   "request": 1,
+   "replied": 40,
+   "right_right": 38,
+   "right_wrong": 0,
+   "wrong_right": 0,
+   "wrong_same": 1,
+   "wrong_other": 0,
+   "failed": 1,
+   "failures": {
+    "fail_reply_turn_truncated": 1
+   }
+  },
+  "rep_both|recur:128": {
+   "disagreement": 1,
+   "request": 1,
+   "replied": 40,
+   "right_right": 38,
+   "right_wrong": 1,
+   "wrong_right": 1,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  },
+  "rep_doubt|recur:128": {
+   "disagreement": 1,
+   "request": 0,
+   "replied": 40,
+   "right_right": 39,
+   "right_wrong": 0,
+   "wrong_right": 1,
+   "wrong_same": 0,
+   "wrong_other": 0,
+   "failed": 0,
+   "failures": {}
+  }
+ }
+}

@@ -8,7 +8,7 @@
   unparsed_tool_call  the last message is text holding tool-call markup the server did not parse
   empty_reply         the model stopped with no text and no tool call (reasoning only)
   call_error          the last model call failed (e.g. an upstream 400)
-  harness_error       the episode errored, timed out, or has no saved state
+  harness_error       the episode failed (not ok), timed out, or has no saved state
 and two the prereg does not name:
   invalid_actions     three invalid actions in a row (3 of 576 gpt-oss main-run episodes)
   other               anything else; must be 0
@@ -29,7 +29,8 @@ def _text(content) -> str:
 def _classify(ep: dict, trace: dict | None) -> tuple[str, str]:
     if trace is None:
         return "harness_error", "no trace"
-    if ep.get("errors") or trace.get("errors") or not ep.get("ok", True) or not trace.get("ok", True):
+    # Not the `errors` lists: a retried episode keeps the earlier attempts' errors and is stamped ok.
+    if not ep.get("ok", True) or not trace.get("ok", True):
         return "harness_error", "errored"
     if ep.get("is_timeout") or trace.get("is_timeout"):
         return "harness_error", "timeout"

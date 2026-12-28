@@ -4,14 +4,14 @@
 #
 # Required env: BF_HUB_ENV, SERVED (API model id), RUN (short tag), STEP (pilot | main), SEED_START.
 # Optional: BLOCKS (default 1), N (episodes per split per arm per block, default 12), SEED_STEP (500),
-#   ARMS, USER_TURN=0 (reply stays in the tool result), everything arc_eval.sh reads (CONC, ...),
+#   BLOCK0 (added to the block number, so parallel jobs' blocks stay distinct), ARMS, USER_TURN=0 (reply stays in the tool result), everything arc_eval.sh reads (CONC, ...),
 #   OUT_ROOT, RESULTS_ROOT (default .../d3turn/<RUN>/<STEP>; must not exist).
 set -euo pipefail
 PKG=$(cd "$(dirname "$0")/.." && pwd)
 cd "$PKG"
 : "${BF_HUB_ENV:?}" "${SERVED:?}" "${RUN:?}" "${STEP:?pilot or main}" "${SEED_START:?}"
 ARMS=(${ARMS:-rep_neutral rep_request rep_doubt rep_both})
-BLOCKS=${BLOCKS:-1} N=${N:-12} SEED_STEP=${SEED_STEP:-500} USER_TURN=${USER_TURN:-1}
+BLOCKS=${BLOCKS:-1} BLOCK0=${BLOCK0:-0} N=${N:-12} SEED_STEP=${SEED_STEP:-500} USER_TURN=${USER_TURN:-1}
 OUT_ROOT=${OUT_ROOT:-outputs/arc/d3turn/$RUN/$STEP}
 RESULTS_ROOT=${RESULTS_ROOT:-gates/results/d3turn/$RUN/$STEP}
 for d in "$OUT_ROOT" "$RESULTS_ROOT"; do [[ ! -e $d ]] || { echo "refusing: $d exists"; exit 1; }; done
@@ -36,7 +36,7 @@ for ((b = 1; b <= BLOCKS; b++)); do
             dirs=("$out/${split}_user_${arm}"/belief-feed--*)
             [[ ${#dirs[@]} == 1 && -d ${dirs[0]} ]] || { echo "expected one run dir in $out/${split}_user_${arm}"; exit 1; }
             printf '{"job_tag": "b%d", "arm": "%s", "position": %d, "split": "%s", "n": %d, "seed_start": %d, "git_sha": "%s", "served": "%s", "user_turn": %d}\n' \
-                "$b" "$arm" "$((pos + 1))" "$split" "$N" "$SEED_START_BLOCK" "$SHA" "$SERVED" "$USER_TURN" > "${dirs[0]}/d3_meta.json"
+                "$((BLOCK0 + b))" "$arm" "$((pos + 1))" "$split" "$N" "$SEED_START_BLOCK" "$SHA" "$SERVED" "$USER_TURN" > "${dirs[0]}/d3_meta.json"
             RUNS+=("${dirs[0]}")
         done
     done

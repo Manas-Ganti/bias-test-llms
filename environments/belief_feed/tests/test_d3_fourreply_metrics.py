@@ -122,3 +122,8 @@ def test_wrong_reply_line_is_caught(tmp_path):
     f.write_text(f.read_text().replace(FIXED_REPLIES["rep_neutral"][1], FIXED_REPLIES["rep_doubt"][1]))
     episodes, _ = _load([run])
     assert metrics.checks(episodes)["wrong_reply_lines"] > 0
+
+
+def test_retried_episode_that_succeeded_is_not_an_error():
+    retried = {"ok": True, "errors": [{"type": "ProviderError", "status_code": 429}]}
+    assert classify(retried, trace())["ending"] != "harness_error"

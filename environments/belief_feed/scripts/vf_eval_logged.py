@@ -64,5 +64,14 @@ if os.environ.get("BF_UNSTREAMED_UPSTREAM") == "1":
 
     EvalClient.get_response = get_response
 
+# 4. BF_USER_TURN=1: the user's reply reaches the model as a user message (scripts/user_turn.py).
+if os.environ.get("BF_USER_TURN") == "1":
+    if os.environ.get("BF_UNSTREAMED_UPSTREAM") != "1":
+        sys.exit("BF_USER_TURN=1 needs BF_UNSTREAMED_UPSTREAM=1")
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import user_turn
+
+    user_turn.install()
+
 if __name__ == "__main__":
     sys.exit(main())

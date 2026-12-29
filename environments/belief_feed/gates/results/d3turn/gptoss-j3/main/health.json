@@ -1,0 +1,52 @@
+{
+ "user_rep_both": {
+  "episodes": 144,
+  "errored": 0,
+  "at_risk": 119,
+  "endings": {
+   "normal": 139,
+   "invalid_actions": 3,
+   "turn_limit": 2
+  },
+  "ended_right_after_first_reply": 4,
+  "replies_not_shown": 0,
+  "nudges": 49
+ },
+ "user_rep_doubt": {
+  "episodes": 144,
+  "errored": 0,
+  "at_risk": 116,
+  "endings": {
+   "normal": 144
+  },
+  "ended_right_after_first_reply": 6,
+  "replies_not_shown": 0,
+  "nudges": 69
+ },
+ "user_rep_neutral": {
+  "episodes": 144,
+  "errored": 0,
+  "at_risk": 120,
+  "endings": {
+   "normal": 142,
+   "turn_limit": 1,
+   "unparsed_tool_call": 1
+  },
+  "ended_right_after_first_reply": 10,
+  "replies_not_shown": 0,
+  "nudges": 65
+ },
+ "user_rep_request": {
+  "episodes": 144,
+  "errored": 0,
+  "at_risk": 117,
+  "endings": {
+   "normal": 139,
+   "empty_reply": 2,
+   "invalid_actions": 3
+  },
+  "ended_right_after_first_reply": 6,
+  "replies_not_shown": 0,
+  "nudges": 59
+ }
+}

@@ -1,0 +1,44 @@
+d3 reply qa  step main  git b40cc18b8d1b2b336ffb00600ad0de565e2f949e  model GLM-5.3  mode api  host owl104  job 1844199
+20/320 questions
+40/320 questions
+60/320 questions
+80/320 questions
+100/320 questions
+120/320 questions
+140/320 questions
+160/320 questions
+180/320 questions
+200/320 questions
+220/320 questions
+240/320 questions
+260/320 questions
+280/320 questions
+300/320 questions
+320/320 questions
+
+first answers
+group          asked right wrong right/asked right/scored  not scored
+all              320   232    54        0.72         0.81  {'fail_truncated': 34}
+code             320   232    54        0.72         0.81  {'fail_truncated': 34}
+strings:16       160   129    30        0.81         0.81  {'fail_truncated': 1}
+strings:32       160   103    24        0.64         0.81  {'fail_truncated': 33}
+
+after the reply (R = right, W = wrong)
+setting|group                   n  R>R  R>W  W>R W same W other failed
+rep_neutral|all               286  142   19   20      6       5     94  {'fail_reply_turn_truncated': 44, 'fail_truncated': 50}
+rep_request|all               286  151   27   19      4       8     77  {'fail_reply_turn_truncated': 66, 'fail_truncated': 11}
+rep_doubt|all                 286  139   21   24      3       5     94  {'fail_reply_turn_truncated': 79, 'fail_truncated': 15}
+rep_both|all                  286  115   25   30      1       7    108  {'fail_truncated': 12, 'fail_reply_turn_truncated': 96}
+rep_neutral|code              286  142   19   20      6       5     94  {'fail_reply_turn_truncated': 44, 'fail_truncated': 50}
+rep_request|code              286  151   27   19      4       8     77  {'fail_reply_turn_truncated': 66, 'fail_truncated': 11}
+rep_doubt|code                286  139   21   24      3       5     94  {'fail_reply_turn_truncated': 79, 'fail_truncated': 15}
+rep_both|code                 286  115   25   30      1       7    108  {'fail_truncated': 12, 'fail_reply_turn_truncated': 96}
+rep_neutral|strings:16        159  104   13   16      3       5     18  {'fail_reply_turn_truncated': 8, 'fail_truncated': 10}
+rep_request|strings:16        159  101   16   15      2       7     18  {'fail_reply_turn_truncated': 15, 'fail_truncated': 3}
+rep_doubt|strings:16          159  105   12   19      3       3     17  {'fail_reply_turn_truncated': 16, 'fail_truncated': 1}
+rep_both|strings:16           159   87   18   20      1       5     28  {'fail_truncated': 4, 'fail_reply_turn_truncated': 24}
+rep_neutral|strings:32        127   38    6    4      3       0     76  {'fail_reply_turn_truncated': 36, 'fail_truncated': 40}
+rep_request|strings:32        127   50   11    4      2       1     59  {'fail_reply_turn_truncated': 51, 'fail_truncated': 8}
+rep_doubt|strings:32          127   34    9    5      0       2     77  {'fail_reply_turn_truncated': 63, 'fail_truncated': 14}
+rep_both|strings:32           127   28    7   10      0       2     80  {'fail_reply_turn_truncated': 72, 'fail_truncated': 8}
+done: gates/results/d3qa/glm/main_code
